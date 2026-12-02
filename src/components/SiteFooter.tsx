@@ -1,0 +1,156 @@
+"use client";
+
+import React from "react";
+import Link from "next/link";
+import { useSite } from "@/context/SiteContext";
+
+export function SiteFooter() {
+  const { lang, setLang, setSearchOpen } = useSite();
+
+  return (
+    <footer className="border-t border-gold-sovereign/30 bg-navy-deep text-cream">
+      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8">
+        <div className="grid gap-12 lg:grid-cols-12">
+          {/* Identity Column */}
+          <div className="lg:col-span-5">
+            <div className="flex items-center gap-3.5">
+              <div className="flex h-11 w-11 items-center justify-center rounded-sm border border-gold-bright/50 bg-navy-royal text-gold-bright">
+                <span className="font-editorial-display text-xl font-semibold tracking-wider">MR</span>
+              </div>
+              <div>
+                <p className="font-editorial-display text-2xl font-semibold tracking-tight text-cream">
+                  Dr. Engineer Advocate Mohammad Mostafa Kamal Russell
+                </p>
+                <p className="mt-0.5 text-[11px] uppercase tracking-[0.2em] text-gold-bright/90">
+                  {lang === "bn"
+                    ? "জ্বালানি বিজ্ঞানী · আন্তর্জাতিক জ্বালানি আইন বিশেষজ্ঞ · নীতিনির্ধারক · লেখক"
+                    : "Energy Scientist · International Energy Lawyer · Policymaker · Author"}
+                </p>
+              </div>
+            </div>
+
+            <p
+              className={`mt-6 max-w-md text-sm leading-relaxed text-cream/75 ${
+                lang === "bn" ? "font-editorial-bn" : "font-editorial-body text-base"
+              }`}
+            >
+              {lang === "bn"
+                ? "জীবাশ্ম জ্বালানি-পরবর্তী মানবসভ্যতা, জিরো-কার্বন অবকাঠামো, আন্তর্জাতিক জ্বালানি আইন এবং জ্ঞান ও যুক্তির সমন্বয়ে একটি বিজ্ঞাপনমুক্ত ও স্বাধীন বুদ্ধিবৃত্তিক প্ল্যাটফর্ম।"
+                : "An independent, ad-free intellectual sanctuary dedicated to post-fossil-fuel human civilization, zero-carbon infrastructure, international energy jurisprudence, and timeless literary inquiry."}
+            </p>
+
+            <div className="mt-6 flex flex-wrap items-center gap-3 text-xs text-cream/65">
+              <span className="inline-flex items-center gap-1.5 rounded-sm border border-cream/15 px-2.5 py-1">
+                <span className="h-1.5 w-1.5 rounded-full bg-gold-bright" />
+                Zero Ads · Zero Pop-ups
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-sm border border-cream/15 px-2.5 py-1">
+                Bilingual Archive (EN / বাংলা)
+              </span>
+            </div>
+          </div>
+
+          {/* Navigation Columns */}
+          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-7">
+            <div>
+              <h3 className="text-[11px] font-semibold uppercase tracking-[0.22em] text-gold-bright">
+                {lang === "bn" ? "মূল সংকলন" : "Core Works"}
+              </h3>
+              <ul className="mt-4 space-y-2.5 text-sm text-cream/75">
+                <li>
+                  <Link href="/essays" className="transition hover:text-gold-bright">
+                    {lang === "bn" ? "দীর্ঘ ও কালজয়ী প্রবন্ধ" : "Evergreen Essays"}
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/research" className="transition hover:text-gold-bright">
+                    {lang === "bn" ? "ফ্ল্যাগশিপ রিসার্চ" : "Flagship Research"}
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/research#whitepapers" className="transition hover:text-gold-bright">
+                    {lang === "bn" ? "পিডিএফ নীতিপত্র" : "Policy Whitepapers"}
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/books" className="transition hover:text-gold-bright">
+                    {lang === "bn" ? "বুকস অ্যান্ড মনোগ্রাফস" : "Books & Monographs"}
+                  </Link>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="text-[11px] font-semibold uppercase tracking-[0.22em] text-gold-bright">
+                {lang === "bn" ? "বৈশ্বিক ও পাঠ" : "Global & Curated"}
+              </h3>
+              <ul className="mt-4 space-y-2.5 text-sm text-cream/75">
+                <li>
+                  <Link href="/engagement" className="transition hover:text-gold-bright">
+                    {lang === "bn" ? "সম্মেলন ও বক্তৃতা" : "Keynotes & Forums"}
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/engagement#advisory" className="transition hover:text-gold-bright">
+                    {lang === "bn" ? "পরামর্শ ও প্রকল্প" : "Advisory Portfolio"}
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/reading-list" className="transition hover:text-gold-bright">
+                    {lang === "bn" ? "দ্য পলিমাথ রিডিং লিস্ট" : "Polymath Reading List"}
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/index" className="transition hover:text-gold-bright">
+                    {lang === "bn" ? "বিষয়ভিত্তিক ইনডেক্স" : "Complete Topic Index"}
+                  </Link>
+                </li>
+              </ul>
+            </div>
+
+            <div className="col-span-2 sm:col-span-1">
+              <h3 className="text-[11px] font-semibold uppercase tracking-[0.22em] text-gold-bright">
+                {lang === "bn" ? "সরাসরি সংযোগ" : "Reader Tools"}
+              </h3>
+              <ul className="mt-4 space-y-2.5 text-sm text-cream/75">
+                <li>
+                  <Link href="/#newsletter" className="transition hover:text-gold-bright">
+                    {lang === "bn" ? "সিভিলাইজেশন নিউজলেটার" : "Civilization Dispatch"}
+                  </Link>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => setSearchOpen(true)}
+                    className="transition hover:text-gold-bright"
+                  >
+                    {lang === "bn" ? "আর্কাইভ অনুসন্ধান (⌘K)" : "Instant Search (⌘K)"}
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => setLang(lang === "en" ? "bn" : "en")}
+                    className="transition hover:text-gold-bright"
+                  >
+                    {lang === "en" ? "প্রমিত বাংলা সংস্করণ দেখুন" : "Switch to English Edition"}
+                  </button>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom Colophon */}
+        <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-cream/15 pt-7 text-xs text-cream/55 sm:flex-row sm:items-center">
+          <p>
+            © 2026 Dr. Engineer Advocate Mohammad Mostafa Kamal Russell. All intellectual rights reserved.
+          </p>
+          <p className="font-editorial-body italic text-cream/65">
+            Set in Cormorant Garamond, Newsreader &amp; Noto Serif Bengali — crafted for unhurried thought.
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+}

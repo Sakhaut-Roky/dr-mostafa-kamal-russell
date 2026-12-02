@@ -1,26 +1,166 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-cream: #FAF8F3;
+  --bg-parchment: #F3EEE3;
+  --bg-ivory: #FFFDF9;
+  --navy-deep: #0A192F;
+  --navy-royal: #122644;
+  --navy-slate: #35475E;
+  --navy-muted: #5C6D82;
+  --gold-sovereign: #B58E43;
+  --gold-bright: #D4AF61;
+  --gold-soft: rgba(181, 142, 67, 0.12);
+  --border-hairline: #E5DEC9;
+  --border-strong: #D6CCA9;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-cream: var(--bg-cream);
+  --color-parchment: var(--bg-parchment);
+  --color-ivory: var(--bg-ivory);
+  --color-navy-deep: var(--navy-deep);
+  --color-navy-royal: var(--navy-royal);
+  --color-navy-slate: var(--navy-slate);
+  --color-navy-muted: var(--navy-muted);
+  --color-gold-sovereign: var(--gold-sovereign);
+  --color-gold-bright: var(--gold-bright);
+  --color-border-hairline: var(--border-hairline);
+  --color-border-strong: var(--border-strong);
+
+  --font-display: var(--font-cormorant), Georgia, serif;
+  --font-serif: var(--font-newsreader), Georgia, serif;
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-bengali: var(--font-noto-bengali), "Noto Serif Bengali", Georgia, serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-cream);
+  color: var(--navy-deep);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-cream);
+  color: var(--navy-deep);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: rgba(181, 142, 67, 0.24);
+  color: var(--navy-deep);
+}
+
+/* Editorial subtle paper atmosphere */
+.editorial-paper {
+  background-color: var(--bg-cream);
+  background-image:
+    radial-gradient(at 15% 10%, rgba(181, 142, 67, 0.06) 0px, transparent 48%),
+    radial-gradient(at 85% 20%, rgba(10, 25, 47, 0.04) 0px, transparent 52%);
+}
+
+.navy-blueprint {
+  background-color: var(--navy-deep);
+  background-image:
+    radial-gradient(circle at 80% 15%, rgba(212, 175, 97, 0.14) 0%, transparent 45%),
+    linear-gradient(rgba(212, 175, 97, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(212, 175, 97, 0.05) 1px, transparent 1px);
+  background-size: 100% 100%, 32px 32px, 32px 32px;
+}
+
+/* Typography helpers */
+.font-editorial-display {
+  font-family: var(--font-cormorant), Georgia, serif;
+}
+
+.font-editorial-body {
+  font-family: var(--font-newsreader), Georgia, serif;
+}
+
+.font-editorial-bn {
+  font-family: var(--font-noto-bengali), "Noto Serif Bengali", Georgia, serif;
+}
+
+/* Drop cap for long-form essays */
+.essay-dropcap::first-letter {
+  float: left;
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: 4.1rem;
+  line-height: 0.82;
+  padding-top: 0.25rem;
+  padding-right: 0.65rem;
+  padding-bottom: 0.1rem;
+  color: var(--gold-sovereign);
+  font-weight: 600;
+}
+
+/* 3D Hardcover Book Presentation */
+.book-stage {
+  perspective: 1100px;
+}
+
+.book-3d {
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateY(-22deg) rotateX(4deg);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.55s ease;
+}
+
+.book-stage:hover .book-3d,
+.book-stage.is-active .book-3d {
+  transform: rotateY(-8deg) rotateX(1deg) translateY(-6px);
+}
+
+.book-spine {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 28px;
+  height: 100%;
+  transform-origin: left center;
+  transform: rotateY(90deg) translateX(-28px);
+}
+
+.book-pages {
+  position: absolute;
+  top: 4px;
+  right: 0;
+  width: 24px;
+  height: calc(100% - 8px);
+  transform-origin: right center;
+  transform: rotateY(-90deg) translateX(24px);
+  background: repeating-linear-gradient(
+    90deg,
+    #f6f1e4 0px,
+    #f6f1e4 2px,
+    #dfd6c0 2px,
+    #dfd6c0 3px
+  );
+  box-shadow: inset 0 0 8px rgba(10, 25, 47, 0.16);
+}
+
+.book-shadow {
+  background: radial-gradient(ellipse at center, rgba(10, 25, 47, 0.28) 0%, rgba(10, 25, 47, 0) 70%);
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-cream);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CFC5AA;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold-sovereign);
 }

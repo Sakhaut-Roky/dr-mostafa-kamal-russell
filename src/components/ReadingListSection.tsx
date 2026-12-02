@@ -1,0 +1,145 @@
+"use client";
+
+import React, { useState } from "react";
+import Link from "next/link";
+import { Bookmark, Quote, ArrowUpRight } from "lucide-react";
+import { useSite } from "@/context/SiteContext";
+import { curatedReadingList, type ReadingDiscipline } from "@/data/readingList";
+
+const DISCIPLINES: ("All" | ReadingDiscipline)[] = [
+  "All",
+  "Science & Energy",
+  "Law & Statecraft",
+  "Philosophy & Sufism",
+  "World Literature",
+];
+
+export function ReadingListSection({ compact = false }: { compact?: boolean }) {
+  const { lang } = useSite();
+  const [discipline, setDiscipline] = useState<"All" | ReadingDiscipline>("All");
+
+  const filtered = curatedReadingList.filter(
+    (b) => discipline === "All" || b.discipline === discipline
+  );
+
+  const visibleBooks = compact ? filtered.slice(0, 6) : filtered;
+
+  return (
+    <section
+      id="reading-list"
+      className="border-b border-border-hairline bg-parchment/45 py-20 sm:py-24"
+    >
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        {/* Header */}
+        <div className="flex flex-col justify-between gap-6 border-b border-border-hairline pb-8 md:flex-row md:items-end">
+          <div className="max-w-3xl">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-gold-sovereign">
+              {lang === "bn"
+                ? "০৬ · দ্য পলিমাথ রিডিং লিস্ট"
+                : "06 · THE POLYMATH READING LIST"}
+            </p>
+            <h2
+              className={`mt-2.5 text-3xl font-semibold tracking-tight text-navy-deep sm:text-4xl lg:text-[2.7rem] ${
+                lang === "bn" ? "font-editorial-bn text-2xl sm:text-4xl" : "font-editorial-display"
+              }`}
+            >
+              {lang === "bn"
+                ? "যে বইগুলো আমার চিন্তাকে গড়ে তুলেছে"
+                : "Curated Reading & Intellectual Influences"}
+            </h2>
+            <p
+              className={`mt-3 text-base leading-relaxed text-navy-slate ${
+                lang === "bn" ? "font-editorial-bn" : "font-editorial-body text-lg"
+              }`}
+            >
+              {lang === "bn"
+                ? "বিজ্ঞান, দর্শন, আইন এবং বিশ্বসাহিত্যের নির্বাচিত কালজয়ী গ্রন্থসমূহ—সংক্ষিপ্ত রিভিউ ও ব্যক্তিগত পাঠ-অভিজ্ঞতাসহ।"
+                : "An annotated library of enduring books across science, jurisprudence, mysticism, and world literature that have shaped my worldview."}
+            </p>
+          </div>
+          {compact && (
+            <Link
+              href="/reading-list"
+              className="inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-navy-deep underline decoration-gold-sovereign underline-offset-4 hover:text-gold-sovereign"
+            >
+              <span>{lang === "bn" ? "সম্পূর্ণ পাঠতালিকা" : "Full Curated Library"}</span>
+              <ArrowUpRight className="h-4 w-4" />
+            </Link>
+          )}
+        </div>
+
+        {/* Discipline Filter Chips */}
+        <div className="mt-8 flex flex-wrap gap-2">
+          {DISCIPLINES.map((item) => (
+            <button
+              key={item}
+              type="button"
+              onClick={() => setDiscipline(item)}
+              className={`rounded-sm px-3.5 py-2 text-xs font-medium transition ${
+                discipline === item
+                  ? "bg-navy-deep text-gold-bright"
+                  : "border border-border-hairline bg-ivory text-navy-slate hover:border-gold-sovereign"
+              }`}
+            >
+              {item}
+            </button>
+          ))}
+        </div>
+
+        {/* Books Grid */}
+        <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {visibleBooks.map((book) => (
+            <article
+              key={book.id}
+              id={book.id}
+              className="group relative flex flex-col justify-between overflow-hidden rounded-sm border border-border-hairline bg-ivory p-6 pl-8 transition hover:border-gold-sovereign/70 hover:shadow-md"
+            >
+              {/* Colored Tactile Book Spine Strip */}
+              <div
+                aria-hidden="true"
+                className="absolute inset-y-0 left-0 w-2.5 transition-all group-hover:w-3"
+                style={{ backgroundColor: book.spineColor }}
+              />
+
+              <div>
+                <div className="flex items-center justify-between text-xs">
+                  <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-gold-sovereign">
+                    <Bookmark className="h-3 w-3" />
+                    {lang === "bn" ? book.disciplineBn : book.discipline}
+                  </span>
+                  <span className="font-mono text-[11px] text-navy-muted">{book.year}</span>
+                </div>
+
+                <h3 className="mt-3 font-editorial-display text-2xl font-semibold leading-snug text-navy-deep">
+                  {book.title}
+                </h3>
+                <p className="mt-0.5 text-xs font-medium text-navy-muted">by {book.author}</p>
+
+                <p
+                  className={`mt-4 text-sm leading-relaxed text-navy-slate ${
+                    lang === "bn" ? "font-editorial-bn" : "font-editorial-body text-[15px]"
+                  }`}
+                >
+                  {lang === "bn" ? book.russellReviewBn : book.russellReview}
+                </p>
+              </div>
+
+              <div className="mt-5 border-t border-border-hairline pt-4">
+                <div className="flex items-start gap-2">
+                  <Quote className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gold-sovereign" />
+                  <p className="font-editorial-body text-xs italic leading-relaxed text-navy-deep">
+                    &ldquo;{book.keyQuote}&rdquo;
+                  </p>
+                </div>
+                <p className="mt-3 text-[11px] text-navy-muted">
+                  <span className="font-semibold text-navy-royal">Why read: </span>
+                  {book.whyRead}
+                </p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
