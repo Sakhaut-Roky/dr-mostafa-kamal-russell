@@ -215,7 +215,7 @@ export function ResearchSection({ compact = false }: { compact?: boolean }) {
 
           {/* Active Framework Deep Dossier */}
           <div className="lg:col-span-7">
-            <div className="flex h-full flex-col justify-between rounded-sm border border-border-strong bg-ivory shadow-sm">
+            <div className="editorial-frame flex h-full flex-col justify-between rounded-sm border border-border-strong bg-ivory shadow-md">
               {/* Top Navy Blueprint Header */}
               <div className="navy-blueprint rounded-t-sm border-b border-gold-sovereign/30 p-6 text-cream sm:p-8">
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -345,7 +345,7 @@ export function ResearchSection({ compact = false }: { compact?: boolean }) {
                 <article
                   key={wp.id}
                   id={wp.id}
-                  className="flex flex-col justify-between rounded-sm border border-border-hairline bg-ivory p-6 transition hover:border-gold-sovereign/60 hover:shadow-md"
+                  className="editorial-frame flex flex-col justify-between rounded-sm border border-border-hairline bg-ivory p-6 transition hover:-translate-y-0.5 hover:border-gold-sovereign/70 hover:shadow-lg"
                 >
                   <div>
                     <div className="flex flex-wrap items-center justify-between gap-2 text-xs">

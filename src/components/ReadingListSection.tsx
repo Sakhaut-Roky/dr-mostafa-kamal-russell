@@ -92,12 +92,12 @@ export function ReadingListSection({ compact = false }: { compact?: boolean }) {
             <article
               key={book.id}
               id={book.id}
-              className="group relative flex flex-col justify-between overflow-hidden rounded-sm border border-border-hairline bg-ivory p-6 pl-8 transition hover:border-gold-sovereign/70 hover:shadow-md"
+              className="editorial-frame group relative flex flex-col justify-between overflow-hidden rounded-sm border border-border-hairline bg-ivory p-6 pl-9 transition hover:-translate-y-0.5 hover:border-gold-sovereign/75 hover:shadow-lg"
             >
-              {/* Colored Tactile Book Spine Strip */}
+              {/* Colored Tactile Hardcover Spine Strip with Gold Emboss Line */}
               <div
                 aria-hidden="true"
-                className="absolute inset-y-0 left-0 w-2.5 transition-all group-hover:w-3"
+                className="absolute inset-y-0 left-0 w-3 border-r border-gold-bright/35 transition-all group-hover:w-3.5"
                 style={{ backgroundColor: book.spineColor }}
               />
 

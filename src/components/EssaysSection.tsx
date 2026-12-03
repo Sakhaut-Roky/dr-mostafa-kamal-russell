@@ -150,7 +150,7 @@ export function EssaysSection({ compact = false }: { compact?: boolean }) {
 
         {/* Featured Lead Essay */}
         {featuredEssay && (
-          <article className="mt-10 overflow-hidden rounded-sm border border-border-strong bg-cream shadow-sm transition hover:border-gold-sovereign">
+          <article className="editorial-frame mt-10 overflow-hidden rounded-sm border border-border-strong bg-cream shadow-md transition hover:border-gold-sovereign">
             <div className="grid lg:grid-cols-12">
               <div className="p-7 sm:p-10 lg:col-span-8">
                 <div className="flex flex-wrap items-center gap-3 text-xs">
@@ -259,7 +259,7 @@ export function EssaysSection({ compact = false }: { compact?: boolean }) {
           {displayedRemaining.map((essay) => (
             <article
               key={essay.slug}
-              className="group flex flex-col justify-between rounded-sm border border-border-hairline bg-cream/65 p-6 transition hover:border-gold-sovereign/70 hover:bg-cream hover:shadow-md"
+              className="editorial-frame group flex flex-col justify-between rounded-sm border border-border-hairline bg-cream/75 p-6 transition hover:-translate-y-0.5 hover:border-gold-sovereign/75 hover:bg-cream hover:shadow-lg"
             >
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs">

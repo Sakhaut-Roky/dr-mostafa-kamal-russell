@@ -55,8 +55,18 @@ export function NewsletterSection() {
   return (
     <section id="newsletter" className="navy-blueprint relative overflow-hidden py-20 text-cream sm:py-24">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="relative rounded-sm border border-gold-bright/35 bg-navy-deep/85 p-8 shadow-2xl sm:p-12 lg:p-14">
-          <div className="pointer-events-none absolute inset-3 border border-gold-bright/15" />
+        <div className="relative rounded-sm border border-gold-bright/45 bg-navy-deep/90 p-8 shadow-2xl sm:p-12 lg:p-14">
+          <div className="pointer-events-none absolute inset-3 border border-gold-bright/20" />
+          <div className="pointer-events-none absolute inset-4 border border-gold-bright/10" />
+
+          {/* Top Centered Embossed Gold Wax-Seal Crest */}
+          <div className="relative z-10 -mt-14 mb-6 flex justify-center sm:-mt-16">
+            <div className="flex h-16 w-16 items-center justify-center rounded-full border-2 border-gold-bright bg-navy-deep shadow-xl ring-4 ring-navy-deep">
+              <div className="flex h-12 w-12 items-center justify-center rounded-full border border-gold-bright/60 bg-gradient-to-br from-[#D8B464] via-[#B48B3B] to-[#8C6724] text-navy-deep shadow-inner">
+                <span className="font-editorial-display text-lg font-bold tracking-wider">MR</span>
+              </div>
+            </div>
+          </div>
 
           <div className="relative z-10 grid items-center gap-10 lg:grid-cols-12">
             {/* Editorial Pitch */}
@@ -67,7 +77,7 @@ export function NewsletterSection() {
                   : "07 · THE RUSSELL CIVILIZATION NEWSLETTER"}
               </p>
               <h2
-                className={`mt-3 text-3xl font-semibold leading-tight text-cream sm:text-4xl ${
+                className={`mt-3 text-3xl font-semibold leading-tight text-cream sm:text-4xl lg:text-[2.6rem] ${
                   lang === "bn" ? "font-editorial-bn text-2xl sm:text-4xl" : "font-editorial-display"
                 }`}
               >
@@ -89,7 +99,7 @@ export function NewsletterSection() {
                 <button
                   type="button"
                   onClick={() => setSampleOpen(true)}
-                  className="inline-flex items-center gap-1.5 rounded-sm border border-gold-bright/40 bg-gold-bright/10 px-3.5 py-2 font-medium text-gold-bright transition hover:bg-gold-bright/20"
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-sm border border-gold-bright/45 bg-gold-bright/12 px-4 py-2 font-medium text-gold-bright transition hover:bg-gold-bright/22"
                 >
                   <Eye className="h-3.5 w-3.5" />
                   <span>
@@ -106,7 +116,7 @@ export function NewsletterSection() {
             {/* Subscription Form */}
             <div className="lg:col-span-5">
               {subscribed ? (
-                <div className="rounded-sm border border-gold-bright/40 bg-navy-royal/70 p-7 text-center">
+                <div className="rounded-sm border border-gold-bright/40 bg-navy-royal/75 p-7 text-center">
                   <CheckCircle2 className="mx-auto h-10 w-10 text-gold-bright" />
                   <h3 className="mt-3 font-editorial-display text-2xl font-semibold text-cream">
                     {lang === "bn" ? "স্বাগতম, সুধী পাঠক" : "Welcome to the Dispatch"}
@@ -126,7 +136,7 @@ export function NewsletterSection() {
               ) : (
                 <form
                   onSubmit={handleSubmit}
-                  className="space-y-4 rounded-sm border border-cream/15 bg-navy-royal/60 p-6"
+                  className="space-y-4 rounded-sm border border-gold-bright/25 bg-navy-royal/65 p-6 shadow-inner"
                 >
                   <div>
                     <label
@@ -179,7 +189,7 @@ export function NewsletterSection() {
                           key={opt.id}
                           type="button"
                           onClick={() => setEdition(opt.id)}
-                          className={`rounded-sm border py-2 text-xs font-medium transition ${
+                          className={`cursor-pointer rounded-sm border py-2 text-xs font-medium transition ${
                             edition === opt.id
                               ? "border-gold-bright bg-gold-bright text-navy-deep"
                               : "border-cream/20 bg-navy-deep/70 text-cream/75 hover:border-gold-bright/50"
@@ -196,7 +206,7 @@ export function NewsletterSection() {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="flex w-full items-center justify-center gap-2 rounded-sm bg-gold-bright px-5 py-3 text-sm font-semibold text-navy-deep transition hover:bg-[#e1be72] disabled:opacity-60"
+                    className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-sm bg-gradient-to-r from-[#D5AF5C] via-[#E5C478] to-[#CFA54F] px-5 py-3 text-sm font-semibold text-navy-deep shadow-md transition hover:brightness-105 disabled:opacity-60"
                   >
                     <Mail className="h-4 w-4" />
                     <span className={lang === "bn" ? "font-editorial-bn" : ""}>
@@ -223,7 +233,7 @@ export function NewsletterSection() {
           onClick={() => setSampleOpen(false)}
         >
           <div
-            className="max-h-[82vh] w-full max-w-2xl overflow-y-auto rounded-sm border border-gold-sovereign/50 bg-ivory p-7 text-navy-deep shadow-2xl sm:p-9"
+            className="max-h-[82vh] w-full max-w-2xl overflow-y-auto rounded-sm border border-gold-sovereign/50 bg-[#FFFBF2] p-7 text-navy-deep shadow-2xl sm:p-10"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-4 border-b border-border-hairline pb-4">

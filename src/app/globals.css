@@ -1,18 +1,19 @@
 @import "tailwindcss";
 
 :root {
-  --bg-cream: #FAF8F3;
-  --bg-parchment: #F3EEE3;
-  --bg-ivory: #FFFDF9;
-  --navy-deep: #0A192F;
-  --navy-royal: #122644;
-  --navy-slate: #35475E;
-  --navy-muted: #5C6D82;
-  --gold-sovereign: #B58E43;
-  --gold-bright: #D4AF61;
-  --gold-soft: rgba(181, 142, 67, 0.12);
-  --border-hairline: #E5DEC9;
-  --border-strong: #D6CCA9;
+  --bg-cream: #FAF7F0;
+  --bg-parchment: #F2ECE0;
+  --bg-ivory: #FFFDF8;
+  --navy-deep: #071324;
+  --navy-royal: #0F2341;
+  --navy-slate: #33465E;
+  --navy-muted: #5B6C82;
+  --gold-sovereign: #B68D3E;
+  --gold-bright: #DDB866;
+  --gold-pale: #F1E3C1;
+  --gold-soft: rgba(182, 141, 62, 0.12);
+  --border-hairline: #E4DCC6;
+  --border-strong: #D2C5A1;
 }
 
 @theme inline {
@@ -25,6 +26,7 @@
   --color-navy-muted: var(--navy-muted);
   --color-gold-sovereign: var(--gold-sovereign);
   --color-gold-bright: var(--gold-bright);
+  --color-gold-pale: var(--gold-pale);
   --color-border-hairline: var(--border-hairline);
   --color-border-strong: var(--border-strong);
 
@@ -50,25 +52,60 @@ body {
 }
 
 ::selection {
-  background-color: rgba(181, 142, 67, 0.24);
+  background-color: rgba(182, 141, 62, 0.25);
   color: var(--navy-deep);
 }
 
-/* Editorial subtle paper atmosphere */
+/* Luxury Fine Paper Atmosphere + Subtle Grain */
 .editorial-paper {
   background-color: var(--bg-cream);
   background-image:
-    radial-gradient(at 15% 10%, rgba(181, 142, 67, 0.06) 0px, transparent 48%),
-    radial-gradient(at 85% 20%, rgba(10, 25, 47, 0.04) 0px, transparent 52%);
+    radial-gradient(ellipse 70% 50% at 14% 8%, rgba(182, 141, 62, 0.085) 0%, transparent 60%),
+    radial-gradient(ellipse 65% 55% at 88% 18%, rgba(7, 19, 36, 0.045) 0%, transparent 58%),
+    linear-gradient(180deg, rgba(255, 253, 248, 0.7) 0%, rgba(250, 247, 240, 1) 100%);
 }
 
 .navy-blueprint {
   background-color: var(--navy-deep);
   background-image:
-    radial-gradient(circle at 80% 15%, rgba(212, 175, 97, 0.14) 0%, transparent 45%),
-    linear-gradient(rgba(212, 175, 97, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(212, 175, 97, 0.05) 1px, transparent 1px);
-  background-size: 100% 100%, 32px 32px, 32px 32px;
+    radial-gradient(circle at 82% 14%, rgba(221, 184, 102, 0.16) 0%, transparent 48%),
+    radial-gradient(circle at 12% 88%, rgba(24, 58, 107, 0.4) 0%, transparent 52%),
+    linear-gradient(rgba(221, 184, 102, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(221, 184, 102, 0.055) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 34px 34px, 34px 34px;
+}
+
+/* Museum Gold Corner-Bracket Frame */
+.editorial-frame {
+  position: relative;
+}
+.editorial-frame::before,
+.editorial-frame::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  border-color: rgba(182, 141, 62, 0.55);
+  transition: width 0.35s ease, height 0.35s ease, border-color 0.35s ease;
+}
+.editorial-frame::before {
+  top: 8px;
+  left: 8px;
+  border-top: 1px solid;
+  border-left: 1px solid;
+}
+.editorial-frame::after {
+  bottom: 8px;
+  right: 8px;
+  border-bottom: 1px solid;
+  border-right: 1px solid;
+}
+.editorial-frame:hover::before,
+.editorial-frame:hover::after {
+  width: 22px;
+  height: 22px;
+  border-color: rgba(182, 141, 62, 0.9);
 }
 
 /* Typography helpers */
@@ -84,66 +121,175 @@ body {
   font-family: var(--font-noto-bengali), "Noto Serif Bengali", Georgia, serif;
 }
 
+/* Metallic Gold Gradient Text */
+.text-gold-foil {
+  background: linear-gradient(135deg, #9C7428 0%, #D9B462 45%, #B58A3A 75%, #E7CA83 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Editorial Rule with Centered Diamond Ornament */
+.ornament-rule {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.ornament-rule::before,
+.ornament-rule::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(182, 141, 62, 0.45), transparent);
+}
+
 /* Drop cap for long-form essays */
 .essay-dropcap::first-letter {
   float: left;
   font-family: var(--font-cormorant), Georgia, serif;
-  font-size: 4.1rem;
-  line-height: 0.82;
+  font-size: 4.35rem;
+  line-height: 0.8;
   padding-top: 0.25rem;
-  padding-right: 0.65rem;
+  padding-right: 0.7rem;
   padding-bottom: 0.1rem;
   color: var(--gold-sovereign);
   font-weight: 600;
 }
 
-/* 3D Hardcover Book Presentation */
+/* Subtle Luxury Animations */
+@keyframes slowOrbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes slowOrbitReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes subtlePulse {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.22);
+  }
+}
+
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.animate-orbit-slow {
+  animation: slowOrbit 44s linear infinite;
+  transform-origin: center;
+}
+
+.animate-orbit-reverse {
+  animation: slowOrbitReverse 58s linear infinite;
+  transform-origin: center;
+}
+
+.animate-pulse-pin {
+  animation: subtlePulse 2.8s ease-in-out infinite;
+}
+
+.animate-float-gentle {
+  animation: floatGentle 6s ease-in-out infinite;
+}
+
+/* 3D Hardcover Book Presentation with Gold Foil Light Sheen */
 .book-stage {
-  perspective: 1100px;
+  perspective: 1200px;
 }
 
 .book-3d {
   position: relative;
   transform-style: preserve-3d;
-  transform: rotateY(-22deg) rotateX(4deg);
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.55s ease;
+  transform: rotateY(-24deg) rotateX(4deg);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.6s ease;
+  box-shadow: -12px 18px 34px -8px rgba(7, 19, 36, 0.38);
 }
 
 .book-stage:hover .book-3d,
 .book-stage.is-active .book-3d {
-  transform: rotateY(-8deg) rotateX(1deg) translateY(-6px);
+  transform: rotateY(-8deg) rotateX(1deg) translateY(-8px) scale(1.02);
+  box-shadow: -6px 24px 44px -10px rgba(7, 19, 36, 0.48);
+}
+
+.book-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 248, 224, 0.14) 46%,
+    rgba(255, 255, 255, 0.04) 54%,
+    transparent 75%
+  );
+  transform: translateX(-100%);
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.book-stage:hover .book-sheen,
+.book-stage.is-active .book-sheen {
+  transform: translateX(100%);
 }
 
 .book-spine {
   position: absolute;
   top: 0;
   left: 0;
-  width: 28px;
+  width: 30px;
   height: 100%;
   transform-origin: left center;
-  transform: rotateY(90deg) translateX(-28px);
+  transform: rotateY(90deg) translateX(-30px);
+  box-shadow: inset -4px 0 8px rgba(0, 0, 0, 0.35), inset 2px 0 3px rgba(255, 255, 255, 0.12);
 }
 
 .book-pages {
   position: absolute;
   top: 4px;
   right: 0;
-  width: 24px;
+  width: 26px;
   height: calc(100% - 8px);
   transform-origin: right center;
-  transform: rotateY(-90deg) translateX(24px);
+  transform: rotateY(-90deg) translateX(26px);
   background: repeating-linear-gradient(
     90deg,
-    #f6f1e4 0px,
-    #f6f1e4 2px,
-    #dfd6c0 2px,
-    #dfd6c0 3px
+    #f8f3e6 0px,
+    #f8f3e6 2px,
+    #dfd5bd 2px,
+    #dfd5bd 3px
   );
-  box-shadow: inset 0 0 8px rgba(10, 25, 47, 0.16);
+  box-shadow: inset 0 0 10px rgba(7, 19, 36, 0.18);
 }
 
 .book-shadow {
-  background: radial-gradient(ellipse at center, rgba(10, 25, 47, 0.28) 0%, rgba(10, 25, 47, 0) 70%);
+  background: radial-gradient(ellipse at center, rgba(7, 19, 36, 0.32) 0%, rgba(7, 19, 36, 0) 72%);
+  transition: transform 0.6s ease, opacity 0.6s ease;
+}
+
+.book-stage:hover .book-shadow,
+.book-stage.is-active .book-shadow {
+  transform: scale(0.92);
+  opacity: 0.72;
 }
 
 /* Custom subtle scrollbars */
@@ -157,7 +303,7 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #CFC5AA;
+  background: #CCC0A2;
   border-radius: 9999px;
 }
 

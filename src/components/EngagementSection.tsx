@@ -15,11 +15,26 @@ import {
 } from "lucide-react";
 import { useSite } from "@/context/SiteContext";
 import { keynoteEvents, advisoryProjects } from "@/data/engagement";
+import { EditorialReveal } from "@/components/EditorialReveal";
+
+const FORUM_PINS = [
+  { id: "oxford-mineral-governance", city: "Oxford", x: 145, y: 74, labelPos: "top" as const },
+  { id: "geneva-energy-law-symposium", city: "Geneva", x: 185, y: 92, labelPos: "bottom" as const },
+  { id: "dhaka-global-energy-forum", city: "Dhaka", x: 408, y: 138, labelPos: "bottom" as const },
+  { id: "beijing-energy-congress", city: "Beijing", x: 486, y: 86, labelPos: "top" as const },
+];
 
 export function EngagementSection({ compact = false }: { compact?: boolean }) {
   const { lang } = useSite();
   const [activeTab, setActiveTab] = useState<"keynotes" | "advisory">("keynotes");
   const [openSlidesId, setOpenSlidesId] = useState<string | null>(keynoteEvents[0].id);
+  const [highlightedEventId, setHighlightedEventId] = useState<string>(keynoteEvents[0].id);
+
+  const handlePinSelect = (eventId: string) => {
+    setActiveTab("keynotes");
+    setHighlightedEventId(eventId);
+    setOpenSlidesId(eventId);
+  };
 
   return (
     <section id="engagement" className="border-b border-border-hairline bg-cream py-20 sm:py-24">
@@ -62,12 +77,164 @@ export function EngagementSection({ compact = false }: { compact?: boolean }) {
           )}
         </div>
 
+        {/* Interactive Eurasian-Global Meridian Corridor Map */}
+        <EditorialReveal>
+          <div className="navy-blueprint mt-9 overflow-hidden rounded-sm border border-gold-sovereign/40 p-5 text-cream shadow-lg sm:p-7">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-gold-bright/20 pb-3">
+              <span className="inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-gold-bright">
+                <Globe2 className="h-3.5 w-3.5" />
+                {lang === "bn"
+                  ? "আন্তর্জাতিক বক্তৃতা ও পরামর্শ মানচিত্র (শহর নির্বাচন করুন)"
+                  : "GLOBAL DIALOGUE CORRIDOR · SELECT A FORUM NODE"}
+              </span>
+              <span className="font-mono text-[10px] text-cream/65">
+                OXFORD · GENEVA · DHAKA · BEIJING
+              </span>
+            </div>
+
+            <div className="mt-4 grid items-center gap-6 lg:grid-cols-12">
+              <div className="lg:col-span-8">
+                <svg
+                  viewBox="0 0 620 200"
+                  className="h-44 w-full sm:h-48"
+                  role="img"
+                  aria-label="Global speaking corridor linking Oxford, Geneva, Dhaka, and Beijing"
+                >
+                  {/* Meridian & Parallel Latitude Lines */}
+                  {[40, 80, 120, 160].map((y) => (
+                    <line
+                      key={y}
+                      x1="20"
+                      y1={y}
+                      x2="600"
+                      y2={y}
+                      stroke="#DDB866"
+                      strokeOpacity="0.12"
+                      strokeDasharray="3 5"
+                    />
+                  ))}
+                  {[100, 200, 300, 400, 500].map((x) => (
+                    <line
+                      key={x}
+                      x1={x}
+                      y1="15"
+                      x2={x}
+                      y2="185"
+                      stroke="#DDB866"
+                      strokeOpacity="0.1"
+                    />
+                  ))}
+
+                  {/* Subtle Stylized Continental Contour Silhouettes (Eurasia & UK) */}
+                  <path
+                    d="M 110 85 Q 150 52 215 62 T 340 58 T 490 66 Q 535 84 525 118 Q 470 128 430 152 Q 395 162 372 135 Q 315 112 245 116 Q 175 112 122 104 Z"
+                    fill="#DDB866"
+                    fillOpacity="0.07"
+                    stroke="#DDB866"
+                    strokeOpacity="0.22"
+                    strokeWidth="1"
+                  />
+
+                  {/* Connecting Clean-Energy & Jurisprudence Arcs */}
+                  <path
+                    d="M 145 74 Q 165 62 185 92"
+                    fill="none"
+                    stroke="#DDB866"
+                    strokeWidth="1.4"
+                    strokeDasharray="4 3"
+                  />
+                  <path
+                    d="M 185 92 Q 295 45 408 138"
+                    fill="none"
+                    stroke="#DDB866"
+                    strokeWidth="1.6"
+                  />
+                  <path
+                    d="M 408 138 Q 455 100 486 86"
+                    fill="none"
+                    stroke="#DDB866"
+                    strokeWidth="1.6"
+                  />
+                  <path
+                    d="M 185 92 Q 335 28 486 86"
+                    fill="none"
+                    stroke="#FAF7F0"
+                    strokeOpacity="0.28"
+                    strokeDasharray="3 4"
+                  />
+
+                  {/* Interactive City Forum Pins */}
+                  {FORUM_PINS.map((pin) => {
+                    const isSelected = highlightedEventId === pin.id;
+                    return (
+                      <g
+                        key={pin.id}
+                        onClick={() => handlePinSelect(pin.id)}
+                        className="cursor-pointer"
+                      >
+                        <circle
+                          cx={pin.x}
+                          cy={pin.y}
+                          r={isSelected ? 14 : 9}
+                          fill="#DDB866"
+                          fillOpacity={isSelected ? 0.28 : 0.14}
+                          className={isSelected ? "animate-pulse-pin" : ""}
+                        />
+                        <circle
+                          cx={pin.x}
+                          cy={pin.y}
+                          r={isSelected ? 5.5 : 4}
+                          fill={isSelected ? "#FAF7F0" : "#DDB866"}
+                          stroke="#071324"
+                          strokeWidth="1.5"
+                        />
+                        <text
+                          x={pin.x}
+                          y={pin.labelPos === "top" ? pin.y - 16 : pin.y + 22}
+                          textAnchor="middle"
+                          fill={isSelected ? "#DDB866" : "#FAF7F0"}
+                          fontSize="10.5"
+                          fontWeight={isSelected ? "700" : "500"}
+                          letterSpacing="1.4"
+                        >
+                          {pin.city.toUpperCase()}
+                        </text>
+                      </g>
+                    );
+                  })}
+                </svg>
+              </div>
+
+              {/* Active Pin Keynote Spotlight */}
+              <div className="rounded-sm border border-gold-bright/25 bg-navy-royal/70 p-4 lg:col-span-4">
+                {(() => {
+                  const ev =
+                    keynoteEvents.find((k) => k.id === highlightedEventId) ?? keynoteEvents[0];
+                  return (
+                    <>
+                      <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-gold-bright">
+                        {ev.location} · {ev.date}
+                      </p>
+                      <p className="mt-1.5 font-editorial-display text-xl font-semibold leading-snug text-cream">
+                        {lang === "bn" ? ev.eventBn : ev.event}
+                      </p>
+                      <p className="mt-2 font-editorial-body text-xs italic leading-relaxed text-cream/80">
+                        &ldquo;{ev.keyQuote}&rdquo;
+                      </p>
+                    </>
+                  );
+                })()}
+              </div>
+            </div>
+          </div>
+        </EditorialReveal>
+
         {/* Clean Dual-Mode Switcher */}
         <div className="mt-8 flex flex-wrap gap-3">
           <button
             type="button"
             onClick={() => setActiveTab("keynotes")}
-            className={`inline-flex items-center gap-2 rounded-sm px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] transition ${
+            className={`inline-flex cursor-pointer items-center gap-2 rounded-sm px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] transition ${
               activeTab === "keynotes"
                 ? "bg-navy-deep text-gold-bright shadow-sm"
                 : "border border-border-hairline bg-ivory text-navy-slate hover:border-gold-sovereign"
@@ -84,7 +251,7 @@ export function EngagementSection({ compact = false }: { compact?: boolean }) {
           <button
             type="button"
             onClick={() => setActiveTab("advisory")}
-            className={`inline-flex items-center gap-2 rounded-sm px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] transition ${
+            className={`inline-flex cursor-pointer items-center gap-2 rounded-sm px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] transition ${
               activeTab === "advisory"
                 ? "bg-navy-deep text-gold-bright shadow-sm"
                 : "border border-border-hairline bg-ivory text-navy-slate hover:border-gold-sovereign"
@@ -104,11 +271,17 @@ export function EngagementSection({ compact = false }: { compact?: boolean }) {
           <div className="mt-8 grid gap-6 md:grid-cols-2">
             {keynoteEvents.map((ev) => {
               const slidesOpen = openSlidesId === ev.id;
+              const isHighlighted = highlightedEventId === ev.id;
               return (
                 <article
                   key={ev.id}
                   id={ev.id}
-                  className="flex flex-col justify-between rounded-sm border border-border-hairline bg-ivory p-6 transition hover:border-gold-sovereign/60 hover:shadow-md"
+                  onMouseEnter={() => setHighlightedEventId(ev.id)}
+                  className={`editorial-frame flex flex-col justify-between rounded-sm border bg-ivory p-6 transition hover:shadow-md ${
+                    isHighlighted
+                      ? "border-gold-sovereign shadow-sm"
+                      : "border-border-hairline hover:border-gold-sovereign/60"
+                  }`}
                 >
                   <div>
                     <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
@@ -165,7 +338,7 @@ export function EngagementSection({ compact = false }: { compact?: boolean }) {
                     <button
                       type="button"
                       onClick={() => setOpenSlidesId(slidesOpen ? null : ev.id)}
-                      className="inline-flex items-center gap-1.5 rounded-sm border border-border-strong bg-cream px-3.5 py-2 text-xs font-medium text-navy-deep transition hover:border-gold-sovereign"
+                      className="inline-flex cursor-pointer items-center gap-1.5 rounded-sm border border-border-strong bg-cream px-3.5 py-2 text-xs font-medium text-navy-deep transition hover:border-gold-sovereign"
                     >
                       <Presentation className="h-3.5 w-3.5 text-gold-sovereign" />
                       <span>{slidesOpen ? "Hide Slide Outline" : "View Slide Deck Outline"}</span>
@@ -193,7 +366,7 @@ export function EngagementSection({ compact = false }: { compact?: boolean }) {
             {advisoryProjects.map((proj) => (
               <article
                 key={proj.id}
-                className="flex flex-col justify-between rounded-sm border border-border-hairline bg-ivory p-6 transition hover:border-gold-sovereign/60 hover:shadow-md"
+                className="editorial-frame flex flex-col justify-between rounded-sm border border-border-hairline bg-ivory p-6 transition hover:border-gold-sovereign/60 hover:shadow-md"
               >
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2">
