@@ -151,6 +151,18 @@ export function SiteFooter() {
           </p>
         </div>
       </div>
+
+      {/* Bottom Centered Brand Promotion Strip */}
+      <div className="border-t border-gold-bright/20 bg-[#050E1B] px-5 py-4 text-center">
+        <div className="mx-auto inline-flex items-center justify-center gap-2.5 text-xs tracking-[0.18em] uppercase text-cream/65">
+          <span className="h-1 w-1 rotate-45 bg-gold-bright/80" />
+          <span>Powered by</span>
+          <span className="font-semibold tracking-[0.22em] text-gold-bright transition hover:text-cream">
+            DEV SOLUTIONS BD
+          </span>
+          <span className="h-1 w-1 rotate-45 bg-gold-bright/80" />
+        </div>
+      </div>
     </footer>
   );
 }
