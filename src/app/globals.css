@@ -213,6 +213,73 @@ body {
   animation: floatGentle 6s ease-in-out infinite;
 }
 
+/* DEV SOLUTIONS BD Highlight Motion Suite */
+@keyframes goldTextShimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+@keyframes badgeBorderGlow {
+  0%, 100% {
+    box-shadow: 0 0 14px rgba(221, 184, 102, 0.22), inset 0 0 10px rgba(221, 184, 102, 0.08);
+    border-color: rgba(221, 184, 102, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 28px rgba(221, 184, 102, 0.52), inset 0 0 16px rgba(221, 184, 102, 0.16);
+    border-color: rgba(246, 224, 155, 0.9);
+  }
+}
+
+@keyframes promoSheenSweep {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+  }
+  45%, 100% {
+    transform: translateX(260%) skewX(-22deg);
+  }
+}
+
+.dev-promo-badge {
+  position: relative;
+  overflow: hidden;
+  animation: badgeBorderGlow 3.2s ease-in-out infinite;
+}
+
+.dev-promo-badge::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 244, 204, 0.26),
+    transparent
+  );
+  animation: promoSheenSweep 3.8s cubic-bezier(0.25, 0.8, 0.25, 1) infinite;
+}
+
+.dev-promo-text {
+  background: linear-gradient(
+    90deg,
+    #D6AC52 0%,
+    #FFF2C2 25%,
+    #E6BE68 50%,
+    #FFF2C2 75%,
+    #D6AC52 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: goldTextShimmer 3.2s linear infinite;
+}
+
 /* 3D Hardcover Book Presentation with Gold Foil Light Sheen */
 .book-stage {
   perspective: 1200px;

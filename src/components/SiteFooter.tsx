@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { useSite } from "@/context/SiteContext";
 
 export function SiteFooter() {
@@ -153,15 +154,24 @@ export function SiteFooter() {
       </div>
 
       {/* Bottom Centered Brand Promotion Strip */}
-      <div className="border-t border-gold-bright/20 bg-[#050E1B] px-5 py-4 text-center">
-        <div className="mx-auto inline-flex items-center justify-center gap-2.5 text-xs tracking-[0.18em] uppercase text-cream/65">
-          <span className="h-1 w-1 rotate-45 bg-gold-bright/80" />
-          <span>Powered by</span>
-          <span className="font-semibold tracking-[0.22em] text-gold-bright transition hover:text-cream">
-            DEV SOLUTIONS BD
+      <div className="border-t border-gold-bright/25 bg-[#050E1B] px-5 py-6 text-center">
+        <a
+          href="https://www.devsolutionsbd.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Powered by DEV SOLUTIONS BD — Visit website"
+          className="dev-promo-badge group inline-flex items-center justify-center gap-3 rounded-sm border bg-gradient-to-r from-[#0A1A32] via-[#112747] to-[#0A1A32] px-6 py-2.5 transition-transform duration-300 hover:scale-[1.04]"
+        >
+          <span className="h-2 w-2 rounded-full bg-gold-bright animate-pulse-pin" />
+          <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-cream/75">
+            Powered by
           </span>
-          <span className="h-1 w-1 rotate-45 bg-gold-bright/80" />
-        </div>
+          <strong className="dev-promo-text text-sm font-extrabold uppercase tracking-[0.24em] sm:text-base">
+            DEV SOLUTIONS BD
+          </strong>
+          <ArrowUpRight className="h-4 w-4 text-gold-bright transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          <span className="h-2 w-2 rounded-full bg-gold-bright animate-pulse-pin" />
+        </a>
       </div>
     </footer>
   );
