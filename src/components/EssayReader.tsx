@@ -14,11 +14,13 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { useSite } from "@/context/SiteContext";
-import { essays, type Essay } from "@/data/essays";
+import { useEssays } from "@/context/EssaysContext";
+import type { Essay } from "@/data/essays";
 import { AudioNarrationPlayer } from "@/components/AudioNarrationPlayer";
 
 export function EssayReader({ essay }: { essay: Essay }) {
   const { lang, setLang, showToast } = useSite();
+  const { publishedEssays } = useEssays();
   const [fontSize, setFontSize] = useState<"sm" | "md" | "lg">("md");
   const [focusMode, setFocusMode] = useState(false);
   const [progress, setProgress] = useState(0);
@@ -45,7 +47,7 @@ export function EssayReader({ essay }: { essay: Essay }) {
     [essay, lang]
   );
 
-  const related = essays
+  const related = publishedEssays
     .filter((e) => e.slug !== essay.slug)
     .sort((a, b) => (a.category === essay.category ? -1 : b.category === essay.category ? 1 : 0))
     .slice(0, 2);
@@ -273,6 +275,7 @@ export function EssayReader({ essay }: { essay: Essay }) {
                 alt={essay.coverAlt}
                 fill
                 priority
+                unoptimized={essay.coverImage.startsWith("data:")}
                 sizes="(max-width: 1024px) 100vw, 768px"
                 className="object-cover object-top"
               />

@@ -5,7 +5,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { Search, ArrowUpRight, Hash } from "lucide-react";
 import { useSite } from "@/context/SiteContext";
-import { essays } from "@/data/essays";
+import { useEssays } from "@/context/EssaysContext";
+import type { Essay } from "@/data/essays";
 import { researchFrameworks, policyWhitepapers } from "@/data/research";
 import { publishedBooks } from "@/data/books";
 import { keynoteEvents } from "@/data/engagement";
@@ -57,7 +58,7 @@ function getTopicThumbnail(topic: string): string {
   return "/images/russell/scholar-portrait.jpg";
 }
 
-function buildTopicIndex(): IndexItem[] {
+function buildTopicIndex(liveEssays: Essay[]): IndexItem[] {
   const map = new Map<string, { title: string; kind: string; href: string }[]>();
 
   const add = (topic: string, entry: { title: string; kind: string; href: string }) => {
@@ -69,7 +70,7 @@ function buildTopicIndex(): IndexItem[] {
     }
   };
 
-  essays.forEach((e) => {
+  liveEssays.forEach((e) => {
     e.tags.forEach((tag) =>
       add(tag, { title: e.title, kind: `Essay · ${e.readTimeLabel}`, href: `/essays/${e.slug}` })
     );
@@ -110,8 +111,6 @@ function buildTopicIndex(): IndexItem[] {
     .sort((a, b) => a.topic.localeCompare(b.topic));
 }
 
-const ALL_TOPICS = buildTopicIndex();
-
 const QUICK_FILTERS = [
   "All",
   "Green Hydrogen",
@@ -124,17 +123,20 @@ const QUICK_FILTERS = [
 
 export default function TopicIndexPage() {
   const { lang } = useSite();
+  const { publishedEssays } = useEssays();
   const [filter, setFilter] = useState("");
+
+  const allTopics = useMemo(() => buildTopicIndex(publishedEssays), [publishedEssays]);
 
   const filtered = useMemo(() => {
     const q = filter.trim().toLowerCase();
-    if (!q) return ALL_TOPICS;
-    return ALL_TOPICS.filter(
+    if (!q) return allTopics;
+    return allTopics.filter(
       (group) =>
         group.topic.toLowerCase().includes(q) ||
         group.entries.some((e) => e.title.toLowerCase().includes(q))
     );
-  }, [filter]);
+  }, [allTopics, filter]);
 
   return (
     <section className="bg-cream py-14 sm:py-20">
@@ -217,7 +219,7 @@ export default function TopicIndexPage() {
                   />
                 </div>
                 <div className="flex items-center justify-between border-t border-gold-bright/20 px-4 py-2 font-mono text-[10px] uppercase tracking-[0.18em] text-gold-bright">
-                  <span>{ALL_TOPICS.length} INDEXED SUBJECTS</span>
+                  <span>{allTopics.length} INDEXED SUBJECTS</span>
                   <span className="text-cream/70">VISUAL ARCHIVE</span>
                 </div>
               </div>

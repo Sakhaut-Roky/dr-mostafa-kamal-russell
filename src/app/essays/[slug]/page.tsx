@@ -1,8 +1,7 @@
 import React, { Suspense } from "react";
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 import { essays, getEssayBySlug } from "@/data/essays";
-import { EssayReader } from "@/components/EssayReader";
+import { DynamicEssayLoader } from "@/components/DynamicEssayLoader";
 
 export function generateStaticParams() {
   return essays.map((e) => ({ slug: e.slug }));
@@ -16,7 +15,11 @@ export async function generateMetadata({
   const { slug } = await params;
   const essay = getEssayBySlug(slug);
   if (!essay) {
-    return { title: "Essay Not Found" };
+    return {
+      title: "Essay — Dr. Mohammad Mostafa Kamal Russell",
+      description:
+        "Long-form bilingual essay from the intellectual archive of Dr. Engineer Advocate Mohammad Mostafa Kamal Russell.",
+    };
   }
   return {
     title: `${essay.title} — Dr. Mohammad Mostafa Kamal Russell`,
@@ -26,11 +29,8 @@ export async function generateMetadata({
 
 async function EssayContent({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const essay = getEssayBySlug(slug);
-  if (!essay) {
-    notFound();
-  }
-  return <EssayReader essay={essay} />;
+  const staticEssay = getEssayBySlug(slug);
+  return <DynamicEssayLoader slug={slug} initialEssay={staticEssay} />;
 }
 
 export default function EssayDetailPage({

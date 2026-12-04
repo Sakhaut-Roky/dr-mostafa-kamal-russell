@@ -5,10 +5,12 @@ import Link from "next/link";
 import Image from "next/image";
 import { Clock, Headphones, ArrowRight, ArrowUpRight, Languages } from "lucide-react";
 import { useSite } from "@/context/SiteContext";
-import { essays, ESSAY_CATEGORIES, type EssayCategory } from "@/data/essays";
+import { useEssays } from "@/context/EssaysContext";
+import { ESSAY_CATEGORIES, type EssayCategory } from "@/data/essays";
 
 export function EssaysSection({ compact = false }: { compact?: boolean }) {
   const { lang, setLang } = useSite();
+  const { publishedEssays: essays } = useEssays();
   const [selectedCategory, setSelectedCategory] = useState<"All" | EssayCategory>("All");
 
   const filtered = essays.filter(
@@ -226,6 +228,7 @@ export function EssaysSection({ compact = false }: { compact?: boolean }) {
                     src={featuredEssay.coverImage}
                     alt={featuredEssay.coverAlt}
                     fill
+                    unoptimized={featuredEssay.coverImage.startsWith("data:")}
                     sizes="(max-width: 1024px) 100vw, 520px"
                     className="object-cover object-top"
                   />
@@ -263,6 +266,7 @@ export function EssaysSection({ compact = false }: { compact?: boolean }) {
                     src={essay.coverImage}
                     alt={essay.coverAlt}
                     fill
+                    unoptimized={essay.coverImage.startsWith("data:")}
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 400px"
                     className="object-cover object-[50%_20%] transition-transform duration-700 group-hover:scale-[1.04]"
                   />

@@ -5,7 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Search, X, ArrowUpRight } from "lucide-react";
 import { useSite } from "@/context/SiteContext";
-import { essays } from "@/data/essays";
+import { useEssays } from "@/context/EssaysContext";
 import { researchFrameworks, policyWhitepapers } from "@/data/research";
 import { publishedBooks } from "@/data/books";
 import { keynoteEvents } from "@/data/engagement";
@@ -24,17 +24,7 @@ interface SearchEntry {
   meta: string;
 }
 
-const ALL_ENTRIES: SearchEntry[] = [
-  ...essays.map((e) => ({
-    id: `essay-${e.slug}`,
-    kind: "Essay" as const,
-    title: e.title,
-    subtitle: `${e.category} · ${e.titleBn}`,
-    href: `/essays/${e.slug}`,
-    image: e.coverImage,
-    meta: e.readTimeLabel,
-    searchBlob: `${e.title} ${e.titleBn} ${e.subtitle} ${e.subtitleBn} ${e.excerpt} ${e.excerptBn} ${e.category} ${e.categoryBn} ${e.tags.join(" ")}`.toLowerCase(),
-  })),
+const STATIC_ENTRIES: SearchEntry[] = [
   ...researchFrameworks.map((f) => ({
     id: `fw-${f.id}`,
     kind: "Framework" as const,
@@ -108,9 +98,27 @@ const SUGGESTED_TOPICS = [
 
 export function SearchModal() {
   const { searchOpen, setSearchOpen, lang } = useSite();
+  const { publishedEssays } = useEssays();
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<ResultKind | "All">("All");
   const inputRef = useRef<HTMLInputElement>(null);
+
+  const allEntries = useMemo<SearchEntry[]>(
+    () => [
+      ...publishedEssays.map((e) => ({
+        id: `essay-${e.slug}`,
+        kind: "Essay" as const,
+        title: e.title,
+        subtitle: `${e.category} · ${e.titleBn}`,
+        href: `/essays/${e.slug}`,
+        image: e.coverImage,
+        meta: e.readTimeLabel,
+        searchBlob: `${e.title} ${e.titleBn} ${e.subtitle} ${e.subtitleBn} ${e.excerpt} ${e.excerptBn} ${e.category} ${e.categoryBn} ${e.tags.join(" ")}`.toLowerCase(),
+      })),
+      ...STATIC_ENTRIES,
+    ],
+    [publishedEssays]
+  );
 
   const handleClose = () => {
     setQuery("");
@@ -127,12 +135,14 @@ export function SearchModal() {
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return ALL_ENTRIES.filter((entry) => {
-      if (filter !== "All" && entry.kind !== filter) return false;
-      if (!q) return true;
-      return entry.searchBlob.includes(q);
-    }).slice(0, 14);
-  }, [query, filter]);
+    return allEntries
+      .filter((entry) => {
+        if (filter !== "All" && entry.kind !== filter) return false;
+        if (!q) return true;
+        return entry.searchBlob.includes(q);
+      })
+      .slice(0, 14);
+  }, [allEntries, query, filter]);
 
   if (!searchOpen) return null;
 
@@ -257,6 +267,7 @@ export function SearchModal() {
                       alt={item.title}
                       width={48}
                       height={40}
+                      unoptimized={item.image.startsWith("data:")}
                       className="h-full w-full object-cover object-top"
                     />
                   </div>

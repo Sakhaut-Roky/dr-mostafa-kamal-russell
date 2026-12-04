@@ -144,6 +144,11 @@ export function SiteFooter() {
                     {lang === "en" ? "প্রমিত বাংলা সংস্করণ দেখুন" : "Switch to English Edition"}
                   </button>
                 </li>
+                <li>
+                  <Link href="/admin" className="text-gold-bright/90 transition hover:text-cream">
+                    {lang === "bn" ? "অ্যাডমিন স্টুডিও (পোস্ট লিখুন)" : "Editorial Admin Studio →"}
+                  </Link>
+                </li>
               </ul>
             </div>
           </div>
