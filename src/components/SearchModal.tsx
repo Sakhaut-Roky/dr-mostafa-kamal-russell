@@ -90,6 +90,7 @@ const ALL_ENTRIES: SearchEntry[] = [
 
 const SUGGESTED_TOPICS = [
   "Green Hydrogen",
+  "Pink Hydrogen",
   "Principia Energetica",
   "Carbon Economy",
   "International Law",

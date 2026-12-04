@@ -21,15 +21,15 @@ const POLYMATH_LENSES = [
   {
     id: "energy",
     icon: FlaskConical,
-    label: "Energy Science",
-    labelBn: "জ্বালানি বিজ্ঞান",
+    label: "Green & Pink Hydrogen",
+    labelBn: "গ্রিন ও পিংক হাইড্রোজেন",
     quote:
-      "Architecting a post-fossil-fuel human civilization through green hydrogen, hydrogen plasma cells, and zero-carbon civic infrastructure.",
+      "Architecting a post-fossil-fuel human civilization through dual hydrogen pathways—renewable Green Hydrogen and nuclear-coupled baseload Pink Hydrogen—alongside zero-carbon civic infrastructure.",
     quoteBn:
-      "গ্রিন হাইড্রোজেন, হাইড্রোজেন প্লাজমা সেল এবং জিরো-কার্বন নাগরিক অবকাঠামোর মাধ্যমে জীবাশ্ম জ্বালানি-পরবর্তী মানবসভ্যতার রূপরেখা নির্মাণ।",
-    linkHref: "/research#the-proton-paradigm",
-    linkLabel: "Explore The Proton Paradigm",
-    linkLabelBn: "দ্য প্রোটন প্যারাডাইম দেখুন",
+      "নবায়নযোগ্য গ্রিন হাইড্রোজেন এবং পারমাণবিক-সংযুক্ত বেসলোড পিংক হাইড্রোজেনের দ্বৈত শক্তির সমন্বয়ে জীবাশ্ম জ্বালানি-পরবর্তী মানবসভ্যতা ও জিরো-কার্বন অবকাঠামো নির্মাণ।",
+    linkHref: "/research#hydrogen-department",
+    linkLabel: "Explore Green & Pink Hydrogen",
+    linkLabelBn: "গ্রিন ও পিংক হাইড্রোজেন বিভাগ দেখুন",
   },
   {
     id: "law",
@@ -73,12 +73,12 @@ const POLYMATH_LENSES = [
 ];
 
 const PRESTIGE_STRIP = [
+  "Green Hydrogen Division",
+  "Pink Hydrogen Division",
   "Principia Energetica",
-  "The Proton Paradigm",
-  "Beijing Energy Congress",
-  "Geneva Energy Law Symposium",
-  "Carbon Economy of Bangladesh",
-  "Bilingual Archive (EN · বাংলা)",
+  "Global H₂ Hydrogen Summit",
+  "Power Energy International Research Centre",
+  "The Global Polymath",
 ];
 
 export function SignatureHero() {
@@ -101,7 +101,7 @@ export function SignatureHero() {
               : "INDEPENDENT INTELLECTUAL & RESEARCH ARCHIVE · VOL. I (2026)"}
           </span>
           <span className="hidden text-navy-muted sm:inline">
-            DHAKA · LONDON · GENEVA · BEIJING
+            BUET · PH.D. (ENERGY &amp; GEORESOURCES) · THE GLOBAL POLYMATH
           </span>
           <span className="text-gold-sovereign">
             {lang === "bn" ? "বিজ্ঞাপনমুক্ত · অ্যালগরিদমমুক্ত" : "AD-FREE · ALGORITHM-FREE"}
@@ -125,7 +125,7 @@ export function SignatureHero() {
 
             {/* Monumental Name */}
             <h1
-              className={`mt-6 text-4xl font-semibold leading-[1.04] tracking-tight text-navy-deep sm:text-5xl lg:text-[3.75rem] ${
+              className={`mt-6 text-4xl font-semibold leading-[1.04] tracking-tight text-navy-deep sm:text-5xl lg:text-[3.7rem] ${
                 lang === "bn"
                   ? "font-editorial-bn leading-[1.22] text-3xl sm:text-5xl"
                   : "font-editorial-display"
@@ -257,98 +257,64 @@ export function SignatureHero() {
             </div>
           </div>
 
-          {/* Right Bespoke Architectural Frontispiece Plate */}
+          {/* Right Official Framed Executive Portrait of Dr. Russell */}
           <div className="lg:col-span-5">
-            <div className="relative mx-auto max-w-[460px]">
-              {/* Subtle gold decorative backdrop frame offset */}
+            <div className="relative mx-auto max-w-[450px]">
+              {/* Antique gold offset architectural frame */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -bottom-3 -right-3 inset-0 rounded-sm border border-gold-sovereign/40"
+                className="pointer-events-none absolute -bottom-3 -right-3 inset-0 rounded-sm border border-gold-sovereign/50"
               />
 
-              <div className="relative overflow-hidden rounded-sm border border-gold-sovereign/60 bg-navy-deep shadow-2xl">
-                {/* Museum Editorial Illustration */}
-                <div className="relative aspect-[4/5] w-full overflow-hidden">
+              <div className="relative overflow-hidden rounded-sm border border-gold-sovereign/65 bg-navy-deep shadow-2xl">
+                {/* Clean Top Caption Bar (Never overlaps hair/head) */}
+                <div className="flex items-center justify-between border-b border-gold-bright/25 bg-navy-deep px-4 py-2.5">
+                  <span className="font-mono text-[9.5px] uppercase tracking-[0.2em] text-gold-bright">
+                    OFFICIAL PORTRAIT · POLYMATH ARCHIVE
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 font-mono text-[9.5px] text-cream/75">
+                    <span className="h-1.5 w-1.5 rounded-full bg-gold-bright animate-pulse-pin" />
+                    H₂ · LEX
+                  </span>
+                </div>
+
+                <div className="relative aspect-[3/4] w-full overflow-hidden">
                   <Image
-                    src="/images/hero-civilization.jpg"
-                    alt="Post-fossil zero-carbon civilization architectural plate depicting neoclassical colonnades, brass armillary sphere, and green hydrogen glass domes"
+                    src="/images/russell/hero-portrait.jpg"
+                    alt="Dr. Engineer Advocate Mohammad Mostafa Kamal Russell — Official Executive Portrait"
                     fill
                     priority
-                    sizes="(max-width: 1024px) 100vw, 460px"
-                    className="object-cover transition-transform duration-1000 hover:scale-[1.03]"
+                    sizes="(max-width: 1024px) 100vw, 450px"
+                    className="object-cover object-top transition-transform duration-1000 hover:scale-[1.03]"
                   />
 
-                  {/* Subtle top-to-bottom luxury gradient vignette */}
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-deep via-navy-deep/35 to-navy-deep/15" />
-
-                  {/* Top Plate Caption Badge */}
-                  <div className="absolute left-4 right-4 top-4 flex items-center justify-between">
-                    <span className="rounded-sm border border-gold-bright/45 bg-navy-deep/80 px-2.5 py-1 font-mono text-[9.5px] uppercase tracking-[0.22em] text-gold-bright backdrop-blur-sm">
-                      PLATE I · PRINCIPIA ENERGETICA
-                    </span>
-                    {/* Subtle animated orbital emblem */}
-                    <svg
-                      viewBox="0 0 44 44"
-                      className="h-10 w-10 rounded-full bg-navy-deep/75 p-1 backdrop-blur-sm"
-                      aria-hidden="true"
-                    >
-                      <circle
-                        cx="22"
-                        cy="22"
-                        r="18"
-                        fill="none"
-                        stroke="#DDB866"
-                        strokeOpacity="0.45"
-                        strokeDasharray="3 3"
-                        className="animate-orbit-slow"
-                      />
-                      <circle
-                        cx="22"
-                        cy="22"
-                        r="12"
-                        fill="none"
-                        stroke="#FAF7F0"
-                        strokeOpacity="0.35"
-                        className="animate-orbit-reverse"
-                      />
-                      <text
-                        x="22"
-                        y="25"
-                        textAnchor="middle"
-                        fill="#DDB866"
-                        fontSize="8.5"
-                        fontFamily="Georgia, serif"
-                        fontWeight="600"
-                      >
-                        H₂
-                      </text>
-                    </svg>
-                  </div>
+                  {/* Subtle gold-navy vignette at bottom for legibility */}
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-deep via-navy-deep/20 to-transparent" />
 
                   {/* Frosted Bottom Intellectual Dossier Plaque */}
-                  <div className="absolute inset-x-4 bottom-4 rounded-sm border border-gold-bright/35 bg-navy-deep/88 p-4 text-cream backdrop-blur-md">
-                    <div className="grid grid-cols-3 divide-x divide-gold-bright/20 text-center">
+                  <div className="absolute inset-x-4 bottom-4 rounded-sm border border-gold-bright/40 bg-navy-deep/88 p-4 text-cream backdrop-blur-md">
+                    <div className="grid grid-cols-3 divide-x divide-gold-bright/25 text-center">
                       <div className="px-2">
-                        <p className="font-editorial-display text-2xl font-semibold text-gold-bright">
-                          4
+                        <p className="font-editorial-display text-xl font-semibold text-emerald-400">
+                          Green H₂
                         </p>
-                        <p className="text-[10px] uppercase tracking-wider text-cream/70">
-                          {lang === "bn" ? "মৌলিক তত্ত্ব" : "Frameworks"}
+                        <p className="text-[9.5px] uppercase tracking-wider text-cream/70">
+                          {lang === "bn" ? "নবায়নযোগ্য" : "Renewable"}
                         </p>
                       </div>
                       <div className="px-2">
-                        <p className="font-editorial-display text-2xl font-semibold text-gold-bright">
-                          4+3
+                        <p className="font-editorial-display text-xl font-semibold text-pink-300">
+                          Pink H₂
                         </p>
-                        <p className="text-[10px] uppercase tracking-wider text-cream/70">
-                          {lang === "bn" ? "প্রকাশিত বই" : "Monographs"}
+                        <p className="text-[9.5px] uppercase tracking-wider text-cream/70">
+                          {lang === "bn" ? "পারমাণবিক" : "Nuclear SMR"}
                         </p>
                       </div>
                       <div className="px-2">
-                        <p className="font-editorial-display text-2xl font-semibold text-gold-bright">
+                        <p className="font-editorial-display text-xl font-semibold text-gold-bright">
                           EN·বাং
                         </p>
-                        <p className="text-[10px] uppercase tracking-wider text-cream/70">
+                        <p className="text-[9.5px] uppercase tracking-wider text-cream/70">
                           {lang === "bn" ? "দ্বিভাষিক" : "Bilingual"}
                         </p>
                       </div>
@@ -356,13 +322,13 @@ export function SignatureHero() {
 
                     <div className="mt-3 flex items-center justify-between border-t border-gold-bright/20 pt-2.5 text-[11px]">
                       <span className="text-cream/75">
-                        {lang === "bn" ? "চলমান ফ্ল্যাগশিপ গবেষণা" : "Flagship Treatise"}
+                        {lang === "bn" ? "হাইড্রোজেন রিসার্চ বিভাগ" : "Dual Hydrogen Department"}
                       </span>
                       <Link
-                        href="/research#principia-energetica"
+                        href="/research#hydrogen-department"
                         className="font-semibold text-gold-bright underline decoration-gold-bright/40 underline-offset-4 hover:text-cream"
                       >
-                        Principia Energetica →
+                        Green &amp; Pink H₂ →
                       </Link>
                     </div>
                   </div>
@@ -375,11 +341,11 @@ export function SignatureHero() {
 
       {/* Bottom Institutional & Works Prestige Ribbon */}
       <div className="border-t border-border-hairline bg-navy-deep py-3.5 text-cream">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-7 gap-y-2 px-5 text-[11px] font-medium tracking-[0.16em] uppercase text-cream/80 sm:justify-between sm:px-8">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-6 gap-y-2 px-5 text-[10.5px] font-medium uppercase tracking-[0.16em] text-cream/85 sm:justify-between sm:px-8">
           {PRESTIGE_STRIP.map((item, idx) => (
             <span key={item} className="inline-flex items-center gap-2.5">
               {idx > 0 && <span className="hidden h-1 w-1 rotate-45 bg-gold-bright sm:inline-block" />}
-              <span className="hover:text-gold-bright transition-colors">{item}</span>
+              <span className="transition-colors hover:text-gold-bright">{item}</span>
             </span>
           ))}
         </div>

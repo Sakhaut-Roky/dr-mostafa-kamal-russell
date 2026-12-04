@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {
   Globe2,
   MapPin,
@@ -39,9 +40,9 @@ export function EngagementSection({ compact = false }: { compact?: boolean }) {
   return (
     <section id="engagement" className="border-b border-border-hairline bg-cream py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        {/* Header */}
-        <div className="flex flex-col justify-between gap-6 border-b border-border-hairline pb-8 md:flex-row md:items-end">
-          <div className="max-w-3xl">
+        {/* Header with Global H2 Summit Photo */}
+        <div className="grid items-center gap-8 border-b border-border-hairline pb-10 lg:grid-cols-12">
+          <div className="lg:col-span-7">
             <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-gold-sovereign">
               {lang === "bn"
                 ? "০৫ · ইন্টারন্যাশনাল মিডিয়া, স্পিকিং ও অ্যাডভাইজরি"
@@ -62,19 +63,37 @@ export function EngagementSection({ compact = false }: { compact?: boolean }) {
               }`}
             >
               {lang === "bn"
-                ? "বেইজিং, জেনেভা, অক্সফোর্ড ও ঢাকার আন্তর্জাতিক ফোরামে মূল বক্তৃতা, প্রেজেন্টেশন আর্কাইভ এবং মেগা-স্কেল গ্রিন হাইড্রোজেন ও কার্বন-মুক্ত প্রকল্পের কনসেপচুয়াল ওভারভিউ।"
-                : "Keynote addresses at international energy congresses, presentation outlines, and conceptual overviews of mega-scale zero-carbon infrastructure and energy-law advisory."}
+                ? "গ্লোবাল হাইড্রোজেন সামিট, বেইজিং, জেনেভা, অক্সফোর্ড ও ঢাকার আন্তর্জাতিক ফোরামে মূল বক্তৃতা এবং ২০০ মেগাওয়াট গ্রিন হাইড্রোজেন ও পিংক হাইড্রোজেন প্রকল্পের প্রকৌশল ও আইনি পোর্টফোলিও।"
+                : "Keynote addresses at the Global H2 Hydrogen Summit, Beijing, Geneva, Oxford, and Dhaka—paired with conceptual engineering blueprints for 200 MW Green Hydrogen and nuclear Pink Hydrogen corridors."}
             </p>
+            {compact && (
+              <Link
+                href="/engagement"
+                className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-navy-deep underline decoration-gold-sovereign underline-offset-4 hover:text-gold-sovereign"
+              >
+                <span>{lang === "bn" ? "সম্পূর্ণ গ্লোবাল আর্কাইভ" : "Full Global Dossier"}</span>
+                <ArrowUpRight className="h-4 w-4" />
+              </Link>
+            )}
           </div>
-          {compact && (
-            <Link
-              href="/engagement"
-              className="inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-navy-deep underline decoration-gold-sovereign underline-offset-4 hover:text-gold-sovereign"
-            >
-              <span>{lang === "bn" ? "সম্পূর্ণ গ্লোবাল আর্কাইভ" : "Full Global Dossier"}</span>
-              <ArrowUpRight className="h-4 w-4" />
-            </Link>
-          )}
+
+          <div className="lg:col-span-5">
+            <div className="editorial-frame overflow-hidden rounded-sm border border-gold-sovereign/45 bg-navy-deep shadow-lg">
+              <div className="relative aspect-[16/9] w-full">
+                <Image
+                  src="/images/russell/global-hydrogen-summit.jpg"
+                  alt="Dr. Mohammad Mostafa Kamal Russell speaking at the Global H2 Hydrogen Summit"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 480px"
+                  className="object-cover object-top"
+                />
+              </div>
+              <div className="flex items-center justify-between px-4 py-2 text-[10px] font-mono uppercase tracking-[0.18em] text-gold-bright">
+                <span>GLOBAL H₂ HYDROGEN SUMMIT</span>
+                <span className="text-cream/70">KEYNOTE DIPLOMACY</span>
+              </div>
+            </div>
+          </div>
         </div>
 
         {/* Interactive Eurasian-Global Meridian Corridor Map */}
@@ -277,13 +296,23 @@ export function EngagementSection({ compact = false }: { compact?: boolean }) {
                   key={ev.id}
                   id={ev.id}
                   onMouseEnter={() => setHighlightedEventId(ev.id)}
-                  className={`editorial-frame flex flex-col justify-between rounded-sm border bg-ivory p-6 transition hover:shadow-md ${
+                  className={`editorial-frame flex flex-col justify-between overflow-hidden rounded-sm border bg-ivory transition hover:shadow-md ${
                     isHighlighted
                       ? "border-gold-sovereign shadow-sm"
                       : "border-border-hairline hover:border-gold-sovereign/60"
                   }`}
                 >
                   <div>
+                    <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-border-hairline bg-navy-deep">
+                      <Image
+                        src={ev.image}
+                        alt={ev.event}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 560px"
+                        className="object-cover object-top"
+                      />
+                    </div>
+                    <div className="p-6">
                     <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                       <span className="inline-flex items-center gap-1.5 font-semibold uppercase tracking-[0.16em] text-gold-sovereign">
                         <MapPin className="h-3.5 w-3.5" />
@@ -332,9 +361,10 @@ export function EngagementSection({ compact = false }: { compact?: boolean }) {
                         </ul>
                       </div>
                     )}
+                    </div>
                   </div>
 
-                  <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-border-hairline pt-4">
+                  <div className="mx-6 mb-6 flex flex-wrap items-center justify-between gap-2 border-t border-border-hairline pt-4">
                     <button
                       type="button"
                       onClick={() => setOpenSlidesId(slidesOpen ? null : ev.id)}
@@ -366,9 +396,19 @@ export function EngagementSection({ compact = false }: { compact?: boolean }) {
             {advisoryProjects.map((proj) => (
               <article
                 key={proj.id}
-                className="editorial-frame flex flex-col justify-between rounded-sm border border-border-hairline bg-ivory p-6 transition hover:border-gold-sovereign/60 hover:shadow-md"
+                className="editorial-frame flex flex-col justify-between overflow-hidden rounded-sm border border-border-hairline bg-ivory transition hover:border-gold-sovereign/60 hover:shadow-md"
               >
                 <div>
+                  <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-border-hairline bg-navy-deep">
+                    <Image
+                      src={proj.image}
+                      alt={proj.title}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 560px"
+                      className="object-cover object-top"
+                    />
+                  </div>
+                  <div className="p-6">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-gold-sovereign">
                       {proj.code}
@@ -408,9 +448,10 @@ export function EngagementSection({ compact = false }: { compact?: boolean }) {
                       </div>
                     ))}
                   </div>
+                  </div>
                 </div>
 
-                <div className="mt-6 rounded-sm border border-gold-sovereign/30 bg-cream px-4 py-2.5 text-xs font-medium text-navy-deep">
+                <div className="mx-6 mb-6 rounded-sm border border-gold-sovereign/30 bg-cream px-4 py-2.5 text-xs font-medium text-navy-deep">
                   <span className="text-gold-sovereign">Projected Impact: </span>
                   {proj.impactMetric}
                 </div>

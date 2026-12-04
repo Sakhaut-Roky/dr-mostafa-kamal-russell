@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {
   Download,
   Copy,
@@ -11,89 +12,19 @@ import {
   FileText,
   ArrowUpRight,
   Sparkles,
+  Leaf,
+  Atom,
+  ArrowRight,
+  CheckCircle2,
 } from "lucide-react";
 import { useSite } from "@/context/SiteContext";
 import {
+  hydrogenDivisions,
   researchFrameworks,
   policyWhitepapers,
-  type ResearchFramework,
 } from "@/data/research";
 import { triggerWhitepaperDownload } from "@/lib/pdfGenerator";
-
-function FrameworkSchematic({ type }: { type: ResearchFramework["diagramType"] }) {
-  if (type === "principia") {
-    return (
-      <svg viewBox="0 0 260 120" className="h-28 w-full" aria-hidden="true">
-        <line x1="20" y1="95" x2="240" y2="95" stroke="#D4AF61" strokeOpacity="0.4" />
-        <line x1="35" y1="20" x2="35" y2="105" stroke="#D4AF61" strokeOpacity="0.4" />
-        <path
-          d="M 35 88 Q 95 82 140 52 T 235 24"
-          fill="none"
-          stroke="#D4AF61"
-          strokeWidth="2"
-        />
-        <path
-          d="M 35 40 Q 105 55 155 72 T 235 90"
-          fill="none"
-          stroke="#FAF8F3"
-          strokeOpacity="0.35"
-          strokeDasharray="4 3"
-          strokeWidth="1.4"
-        />
-        <circle cx="140" cy="52" r="4" fill="#D4AF61" />
-        <text x="148" y="48" fill="#FAF8F3" fontSize="8" letterSpacing="0.8">
-          EROI PARITY NODE
-        </text>
-        <text x="235" y="18" textAnchor="end" fill="#D4AF61" fontSize="7.5">
-          ZERO-CARBON SURPLUS
-        </text>
-        <text x="235" y="108" textAnchor="end" fill="#FAF8F3" fillOpacity="0.55" fontSize="7">
-          TIME HORIZON (2026–2050)
-        </text>
-      </svg>
-    );
-  }
-  if (type === "proton") {
-    return (
-      <svg viewBox="0 0 260 120" className="h-28 w-full" aria-hidden="true">
-        <rect x="24" y="28" width="54" height="64" rx="2" fill="none" stroke="#D4AF61" strokeOpacity="0.6" />
-        <text x="51" y="56" textAnchor="middle" fill="#FAF8F3" fontSize="8">H₂O + e⁻</text>
-        <text x="51" y="70" textAnchor="middle" fill="#D4AF61" fontSize="7">ANODE</text>
-        <rect x="104" y="22" width="52" height="76" rx="2" fill="#D4AF61" fillOpacity="0.14" stroke="#D4AF61" />
-        <text x="130" y="55" textAnchor="middle" fill="#D4AF61" fontSize="8.5" fontWeight="600">PLASMA</text>
-        <text x="130" y="68" textAnchor="middle" fill="#FAF8F3" fontSize="7">H⁺ MEMBRANE</text>
-        <rect x="182" y="28" width="54" height="64" rx="2" fill="none" stroke="#D4AF61" strokeOpacity="0.6" />
-        <text x="209" y="56" textAnchor="middle" fill="#FAF8F3" fontSize="8">PURE H₂</text>
-        <text x="209" y="70" textAnchor="middle" fill="#D4AF61" fontSize="7">78% COGEN</text>
-        <line x1="78" y1="60" x2="104" y2="60" stroke="#D4AF61" strokeWidth="1.5" />
-        <line x1="156" y1="60" x2="182" y2="60" stroke="#D4AF61" strokeWidth="1.5" />
-      </svg>
-    );
-  }
-  if (type === "infrastructure") {
-    return (
-      <svg viewBox="0 0 260 120" className="h-28 w-full" aria-hidden="true">
-        <polygon points="130,18 215,52 130,86 45,52" fill="#D4AF61" fillOpacity="0.12" stroke="#D4AF61" />
-        <polygon points="130,36 190,60 130,84 70,60" fill="none" stroke="#FAF8F3" strokeOpacity="0.4" />
-        <circle cx="130" cy="52" r="5" fill="#D4AF61" />
-        <text x="130" y="106" textAnchor="middle" fill="#FAF8F3" fillOpacity="0.75" fontSize="7.5" letterSpacing="1.2">
-          BI-DIRECTIONAL MICROGRID × LOW-CARBON CIVIC FABRIC
-        </text>
-      </svg>
-    );
-  }
-  return (
-    <svg viewBox="0 0 260 120" className="h-28 w-full" aria-hidden="true">
-      <circle cx="80" cy="60" r="34" fill="none" stroke="#D4AF61" strokeOpacity="0.65" />
-      <circle cx="180" cy="60" r="34" fill="none" stroke="#FAF8F3" strokeOpacity="0.4" />
-      <path d="M 114 48 L 146 48 M 146 72 L 114 72" stroke="#D4AF61" strokeWidth="1.4" />
-      <text x="80" y="58" textAnchor="middle" fill="#FAF8F3" fontSize="7.5">CLEAN</text>
-      <text x="80" y="69" textAnchor="middle" fill="#D4AF61" fontSize="7">HYDRO-MET</text>
-      <text x="180" y="58" textAnchor="middle" fill="#FAF8F3" fontSize="7.5">CIRCULAR</text>
-      <text x="180" y="69" textAnchor="middle" fill="#D4AF61" fontSize="7">RECOVERY</text>
-    </svg>
-  );
-}
+import { EditorialReveal } from "@/components/EditorialReveal";
 
 export function ResearchSection({ compact = false }: { compact?: boolean }) {
   const { lang, showToast } = useSite();
@@ -122,13 +53,13 @@ export function ResearchSection({ compact = false }: { compact?: boolean }) {
   return (
     <section id="research" className="border-b border-border-hairline bg-cream py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        {/* Section Heading */}
-        <div className="flex flex-col justify-between gap-6 border-b border-border-hairline pb-8 md:flex-row md:items-end">
-          <div className="max-w-3xl">
+        {/* Section Heading with Chapter Portrait of Dr. Russell (S.C.H.O.L.A.R.) */}
+        <div className="grid items-center gap-8 border-b border-border-hairline pb-10 lg:grid-cols-12">
+          <div className="lg:col-span-8">
             <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-gold-sovereign">
               {lang === "bn"
-                ? "০২ · ফ্ল্যাগশিপ রিসার্চ ও নীতিপত্র"
-                : "02 · FLAGSHIP RESEARCH & WHITEPAPERS"}
+                ? "০২ · ফ্ল্যাগশিপ রিসার্চ, হাইড্রোজেন বিভাগ ও নীতিপত্র"
+                : "02 · FLAGSHIP RESEARCH, HYDROGEN DEPARTMENT & WHITEPAPERS"}
             </p>
             <h2
               className={`mt-2.5 text-3xl font-semibold tracking-tight text-navy-deep sm:text-4xl lg:text-[2.7rem] ${
@@ -136,8 +67,8 @@ export function ResearchSection({ compact = false }: { compact?: boolean }) {
               }`}
             >
               {lang === "bn"
-                ? "মৌলিক তাত্ত্বিক মডেল ও ডাউনলোডযোগ্য নীতিপত্র"
-                : "Original Theoretical Models & Citable Policy Briefs"}
+                ? "গ্রিন ও পিংক হাইড্রোজেন বিভাগ, মৌলিক তত্ত্ব ও নীতিপত্র"
+                : "Green & Pink Hydrogen Divisions, Theoretical Models & Policy Briefs"}
             </h2>
             <p
               className={`mt-3 text-base leading-relaxed text-navy-slate ${
@@ -145,23 +76,221 @@ export function ResearchSection({ compact = false }: { compact?: boolean }) {
               }`}
             >
               {lang === "bn"
-                ? "গ্রিন হাইড্রোজেন, হাইড্রোজেন প্লাজমা সেল, জিরো-কার্বন অবকাঠামো এবং আন্তর্জাতিক জ্বালানি আইন নিয়ে মৌলিক গবেষণা কাঠামো ও পিডিএফ পলিসি ব্রিফ।"
-                : "Foundational scientific frameworks and peer-citable policy whitepapers spanning green hydrogen, hydrogen plasma cells, zero-carbon infrastructure, metallurgy, and international energy jurisprudence."}
+                ? "হাইড্রোজেন বিভাগকে দুটি স্বতন্ত্র ধারায় বিভক্ত করা হয়েছে—নবায়নযোগ্য গ্রিন হাইড্রোজেন এবং পারমাণবিক-সমন্বিত পিংক হাইড্রোজেন—এর পাশাপাশি জিরো-কার্বন অবকাঠামো, ন্যানোম্যাটেরিয়াল ও আন্তর্জাতিক জ্বালানি আইনের পিডিএফ নীতিপত্র।"
+                : "Structured around two dedicated Hydrogen Energy Divisions—Renewable Green Hydrogen and Nuclear-Coupled Pink Hydrogen—alongside Principia Energetica, zero-carbon urban grids, nanomaterials, and downloadable PDF policy briefs."}
             </p>
+            {compact && (
+              <Link
+                href="/research"
+                className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-navy-deep underline decoration-gold-sovereign underline-offset-4 hover:text-gold-sovereign"
+              >
+                <span>{lang === "bn" ? "সম্পূর্ণ গবেষণা আর্কাইভ" : "Full Research Archive"}</span>
+                <ArrowUpRight className="h-4 w-4" />
+              </Link>
+            )}
           </div>
-          {compact && (
-            <Link
-              href="/research"
-              className="inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-navy-deep underline decoration-gold-sovereign underline-offset-4 hover:text-gold-sovereign"
-            >
-              <span>{lang === "bn" ? "সম্পূর্ণ গবেষণা আর্কাইভ" : "Full Research Archive"}</span>
-              <ArrowUpRight className="h-4 w-4" />
-            </Link>
-          )}
+
+          {/* Chapter 02 Portrait Card */}
+          <div className="lg:col-span-4">
+            <div className="editorial-frame flex items-center gap-4 rounded-sm border border-border-strong bg-ivory p-3.5 shadow-sm">
+              <div className="relative h-24 w-20 shrink-0 overflow-hidden rounded-sm border border-gold-sovereign/40">
+                <Image
+                  src="/images/russell/scholar-portrait.jpg"
+                  alt="Dr. Mohammad Mostafa Kamal Russell — S.C.H.O.L.A.R. Research Chapter Portrait"
+                  fill
+                  sizes="80px"
+                  className="object-cover object-top"
+                />
+              </div>
+              <div className="min-w-0">
+                <p className="font-mono text-[9.5px] font-semibold uppercase tracking-[0.2em] text-gold-sovereign">
+                  PRINCIPAL INVESTIGATOR
+                </p>
+                <p className="mt-0.5 font-editorial-display text-lg font-semibold leading-snug text-navy-deep">
+                  Dr. M. K. Russell
+                </p>
+                <p className="mt-1 text-[11px] leading-snug text-navy-muted">
+                  Power Energy International Research Centre · Ph.D. Energy &amp; Georesources
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
 
-        {/* Part A: Interactive Flagship Research Frameworks */}
-        <div className="mt-12 grid gap-8 lg:grid-cols-12">
+        {/* Dedicated Dual Hydrogen Department Split: Green Hydrogen vs Pink Hydrogen */}
+        <EditorialReveal>
+          <div id="hydrogen-department" className="mt-12 scroll-mt-24">
+            <div className="mb-6 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+              <div>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-gold-sovereign">
+                  {lang === "bn"
+                    ? "হাইড্রোজেন বিভাগ — দুটি স্বতন্ত্র ধারা"
+                    : "HYDROGEN ENERGY DEPARTMENT · DUAL DIVISIONS"}
+                </p>
+                <h3
+                  className={`mt-1 text-2xl font-semibold text-navy-deep sm:text-3xl ${
+                    lang === "bn" ? "font-editorial-bn" : "font-editorial-display"
+                  }`}
+                >
+                  {lang === "bn"
+                    ? "১. গ্রিন হাইড্রোজেন (Green Hydrogen)  এবং  ২. পিংক হাইড্রোজেন (Pink Hydrogen)"
+                    : "Division I: Green Hydrogen  &  Division II: Pink Hydrogen"}
+                </h3>
+              </div>
+              <span className="text-xs text-navy-muted">
+                {lang === "bn"
+                  ? "নবায়নযোগ্য ও পারমাণবিক ক্লিন হাইড্রোজেনের সমন্বিত রোডম্যাপ"
+                  : "Renewable Electrolysis × Nuclear-Hydrogen Baseload Synergy"}
+              </span>
+            </div>
+
+            <div className="grid gap-7 lg:grid-cols-2">
+              {hydrogenDivisions.map((div) => {
+                const isGreen = div.id === "green-hydrogen";
+                return (
+                  <article
+                    key={div.id}
+                    className={`group overflow-hidden rounded-sm border bg-navy-deep text-cream shadow-xl transition hover:-translate-y-0.5 ${
+                      isGreen ? "border-emerald-500/45" : "border-pink-400/45"
+                    }`}
+                  >
+                    {/* Clean Division Header Bar Above Image */}
+                    <div
+                      className={`flex items-center justify-between border-b px-5 py-2.5 ${
+                        isGreen
+                          ? "border-emerald-500/30 bg-emerald-950/60"
+                          : "border-pink-400/30 bg-pink-950/60"
+                      }`}
+                    >
+                      <span
+                        className={`inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] ${
+                          isGreen ? "text-emerald-300" : "text-pink-200"
+                        }`}
+                      >
+                        {isGreen ? <Leaf className="h-3.5 w-3.5" /> : <Atom className="h-3.5 w-3.5" />}
+                        <span>{lang === "bn" ? div.badgeBn : div.badge}</span>
+                      </span>
+                      <span className="font-mono text-[10px] text-cream/70">
+                        {isGreen ? "RENEWABLE H₂" : "NUCLEAR H₂"}
+                      </span>
+                    </div>
+
+                    {/* Visual Banner with Dr. Russell's Exact Division Photo */}
+                    <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-white/10">
+                      <Image
+                        src={div.image}
+                        alt={div.title}
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 600px"
+                        className="object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
+                      />
+                    </div>
+
+                    {/* Division Body */}
+                    <div className="p-6 sm:p-7">
+                      <h4
+                        className={`text-2xl font-semibold sm:text-3xl ${
+                          isGreen ? "text-emerald-300" : "text-pink-300"
+                        } ${lang === "bn" ? "font-editorial-bn text-xl sm:text-2xl" : "font-editorial-display"}`}
+                      >
+                        {lang === "bn" ? div.titleBn : div.title}
+                      </h4>
+                      <p
+                        className={`mt-1.5 text-xs text-gold-bright/90 ${
+                          lang === "bn" ? "font-editorial-bn text-sm" : "italic"
+                        }`}
+                      >
+                        {lang === "bn" ? div.taglineBn : div.tagline}
+                      </p>
+
+                      <p
+                        className={`mt-4 text-sm leading-relaxed text-cream/80 ${
+                          lang === "bn" ? "font-editorial-bn" : "font-editorial-body text-[15px]"
+                        }`}
+                      >
+                        {lang === "bn" ? div.summaryBn : div.summary}
+                      </p>
+
+                      {/* Technical Specs Strip */}
+                      <div className="mt-5 grid gap-3 rounded-sm border border-white/10 bg-navy-royal/60 p-4 text-xs sm:grid-cols-2">
+                        <div>
+                          <p className="text-[10px] uppercase tracking-wider text-gold-bright">
+                            {lang === "bn" ? "শক্তির উৎস" : "Primary Energy Source"}
+                          </p>
+                          <p className={`mt-0.5 text-cream/90 ${lang === "bn" ? "font-editorial-bn" : ""}`}>
+                            {lang === "bn" ? div.energySourceBn : div.energySource}
+                          </p>
+                        </div>
+                        <div>
+                          <p className="text-[10px] uppercase tracking-wider text-gold-bright">
+                            {lang === "bn" ? "মূল প্রযুক্তি" : "Core Technology"}
+                          </p>
+                          <p className={`mt-0.5 text-cream/90 ${lang === "bn" ? "font-editorial-bn" : ""}`}>
+                            {lang === "bn" ? div.coreTechnologyBn : div.coreTechnology}
+                          </p>
+                        </div>
+                        <div className="sm:col-span-2 border-t border-white/10 pt-2.5">
+                          <span className="text-[10px] uppercase tracking-wider text-gold-bright">
+                            Capacity Factor:{" "}
+                          </span>
+                          <span className="font-mono font-semibold text-cream">{div.capacityFactor}</span>
+                        </div>
+                      </div>
+
+                      {/* Use Cases */}
+                      <ul className="mt-4 space-y-1.5 text-xs text-cream/80">
+                        {(lang === "bn" ? div.primaryUseCasesBn : div.primaryUseCases).map((u) => (
+                          <li key={u} className="flex items-start gap-2">
+                            <CheckCircle2
+                              className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${
+                                isGreen ? "text-emerald-400" : "text-pink-300"
+                              }`}
+                            />
+                            <span className={lang === "bn" ? "font-editorial-bn" : ""}>{u}</span>
+                          </li>
+                        ))}
+                      </ul>
+
+                      {/* Action Buttons */}
+                      <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-white/15 pt-4">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setSelectedId(
+                              isGreen ? "green-hydrogen-division" : "pink-hydrogen-division"
+                            )
+                          }
+                          className={`inline-flex cursor-pointer items-center gap-1.5 rounded-sm px-4 py-2 text-xs font-semibold transition ${
+                            isGreen
+                              ? "bg-emerald-500/20 text-emerald-200 border border-emerald-400/50 hover:bg-emerald-500/30"
+                              : "bg-pink-500/20 text-pink-200 border border-pink-400/50 hover:bg-pink-500/30"
+                          }`}
+                        >
+                          <span>
+                            {lang === "bn" ? "পূর্ণাঙ্গ মডেল দেখুন" : "Inspect Technical Model"}
+                          </span>
+                          <ArrowRight className="h-3.5 w-3.5" />
+                        </button>
+
+                        <Link
+                          href={div.essayLink}
+                          className="inline-flex items-center gap-1.5 text-xs font-medium text-gold-bright underline decoration-gold-bright/40 underline-offset-4 hover:text-cream"
+                        >
+                          <span className={lang === "bn" ? "font-editorial-bn" : ""}>
+                            {lang === "bn" ? "গবেষণা প্রবন্ধ পড়ুন" : "Read Full Essay →"}
+                          </span>
+                        </Link>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        </EditorialReveal>
+
+        {/* Part A: Interactive Flagship Research Frameworks (All 5 with Authentic Photos) */}
+        <div className="mt-16 grid gap-8 lg:grid-cols-12">
           {/* Selector Rail */}
           <div className="flex flex-col gap-3 lg:col-span-5">
             {researchFrameworks.map((fw) => {
@@ -172,51 +301,65 @@ export function ResearchSection({ compact = false }: { compact?: boolean }) {
                   id={fw.id}
                   type="button"
                   onClick={() => setSelectedId(fw.id)}
-                  className={`group rounded-sm border p-5 text-left transition-all ${
+                  className={`group flex cursor-pointer items-center gap-3.5 rounded-sm border p-4 text-left transition-all ${
                     isActive
                       ? "border-navy-deep bg-navy-deep text-cream shadow-lg"
                       : "border-border-hairline bg-ivory text-navy-deep hover:border-gold-sovereign/70"
                   }`}
                 >
-                  <div className="flex items-center justify-between gap-2">
-                    <span
-                      className={`text-[10px] font-semibold uppercase tracking-[0.2em] ${
-                        isActive ? "text-gold-bright" : "text-gold-sovereign"
+                  <div className="relative h-16 w-20 shrink-0 overflow-hidden rounded-sm border border-gold-sovereign/30">
+                    <Image
+                      src={fw.image}
+                      alt={fw.title}
+                      fill
+                      sizes="80px"
+                      className="object-cover object-top"
+                    />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center justify-between gap-2">
+                      <span
+                        className={`truncate text-[9.5px] font-semibold uppercase tracking-[0.16em] ${
+                          fw.hydrogenTrack === "Pink Hydrogen"
+                            ? isActive
+                              ? "text-pink-300"
+                              : "text-pink-700"
+                            : fw.hydrogenTrack === "Green Hydrogen"
+                            ? isActive
+                              ? "text-emerald-300"
+                              : "text-emerald-700"
+                            : isActive
+                            ? "text-gold-bright"
+                            : "text-gold-sovereign"
+                        }`}
+                      >
+                        {fw.code}
+                      </span>
+                    </div>
+                    <h3
+                      className={`mt-1 text-lg font-semibold leading-snug ${
+                        lang === "bn" ? "font-editorial-bn text-base" : "font-editorial-display text-xl"
                       }`}
                     >
-                      {fw.code}
-                    </span>
-                    <span
-                      className={`text-[11px] ${
+                      {lang === "bn" ? fw.titleBn : fw.title}
+                    </h3>
+                    <p
+                      className={`mt-0.5 line-clamp-1 text-xs ${
                         isActive ? "text-cream/70" : "text-navy-muted"
                       }`}
                     >
                       {lang === "bn" ? fw.domainBn : fw.domain}
-                    </span>
+                    </p>
                   </div>
-                  <h3
-                    className={`mt-2 text-xl font-semibold ${
-                      lang === "bn" ? "font-editorial-bn text-lg" : "font-editorial-display text-2xl"
-                    }`}
-                  >
-                    {lang === "bn" ? fw.titleBn : fw.title}
-                  </h3>
-                  <p
-                    className={`mt-1.5 line-clamp-2 text-xs leading-relaxed ${
-                      isActive ? "text-cream/75" : "text-navy-slate"
-                    } ${lang === "bn" ? "font-editorial-bn" : ""}`}
-                  >
-                    {lang === "bn" ? fw.subtitleBn : fw.subtitle}
-                  </p>
                 </button>
               );
             })}
           </div>
 
-          {/* Active Framework Deep Dossier */}
+          {/* Active Framework Deep Dossier with High-Res Chapter Visual */}
           <div className="lg:col-span-7">
             <div className="editorial-frame flex h-full flex-col justify-between rounded-sm border border-border-strong bg-ivory shadow-md">
-              {/* Top Navy Blueprint Header */}
+              {/* Top Navy Blueprint Header + Authentic Research Visual */}
               <div className="navy-blueprint rounded-t-sm border-b border-gold-sovereign/30 p-6 text-cream sm:p-8">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.22em] text-gold-bright">
@@ -243,8 +386,15 @@ export function ResearchSection({ compact = false }: { compact?: boolean }) {
                   {lang === "bn" ? activeFramework.subtitleBn : activeFramework.subtitle}
                 </p>
 
-                <div className="mt-5 rounded-sm border border-gold-bright/20 bg-navy-deep/60 p-3">
-                  <FrameworkSchematic type={activeFramework.diagramType} />
+                {/* Client's Authentic Research Visual Plate */}
+                <div className="relative mt-5 aspect-[16/9] w-full overflow-hidden rounded-sm border border-gold-bright/30 bg-navy-deep">
+                  <Image
+                    src={activeFramework.image}
+                    alt={activeFramework.title}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 680px"
+                    className="object-cover object-top"
+                  />
                 </div>
 
                 <div className="mt-5 grid grid-cols-3 gap-3 border-t border-gold-bright/20 pt-4">
@@ -377,7 +527,6 @@ export function ResearchSection({ compact = false }: { compact?: boolean }) {
                       {lang === "bn" ? wp.abstractBn : wp.abstract}
                     </p>
 
-                    {/* Audience tags */}
                     <div className="mt-4 flex flex-wrap gap-1.5">
                       {wp.audience.map((aud) => (
                         <span
@@ -389,7 +538,6 @@ export function ResearchSection({ compact = false }: { compact?: boolean }) {
                       ))}
                     </div>
 
-                    {/* Expandable Policy Recommendations */}
                     {isOpen && (
                       <div className="mt-5 rounded-sm border border-border-hairline bg-cream/75 p-4">
                         <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-navy-royal">
@@ -411,7 +559,6 @@ export function ResearchSection({ compact = false }: { compact?: boolean }) {
                     )}
                   </div>
 
-                  {/* Action Footer */}
                   <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-border-hairline pt-4">
                     <div className="flex flex-wrap items-center gap-2">
                       <button
@@ -424,7 +571,7 @@ export function ResearchSection({ compact = false }: { compact?: boolean }) {
                               : `Downloading ${wp.refCode} Policy Brief PDF`
                           );
                         }}
-                        className="inline-flex items-center gap-2 rounded-sm bg-navy-deep px-4 py-2 text-xs font-medium text-cream transition hover:bg-navy-royal"
+                        className="inline-flex cursor-pointer items-center gap-2 rounded-sm bg-navy-deep px-4 py-2 text-xs font-medium text-cream transition hover:bg-navy-royal"
                       >
                         <Download className="h-3.5 w-3.5 text-gold-bright" />
                         <span>{lang === "bn" ? "PDF ডাউনলোড করুন" : "Download PDF"}</span>
@@ -433,7 +580,7 @@ export function ResearchSection({ compact = false }: { compact?: boolean }) {
                       <button
                         type="button"
                         onClick={() => handleCopyCitation(wp.id, wp.citationApa, "APA")}
-                        className="inline-flex items-center gap-1.5 rounded-sm border border-border-hairline bg-cream px-3 py-2 text-xs font-medium text-navy-slate transition hover:border-gold-sovereign hover:text-navy-deep"
+                        className="inline-flex cursor-pointer items-center gap-1.5 rounded-sm border border-border-hairline bg-cream px-3 py-2 text-xs font-medium text-navy-slate transition hover:border-gold-sovereign hover:text-navy-deep"
                       >
                         {copiedId === `${wp.id}-APA` ? (
                           <Check className="h-3.5 w-3.5 text-emerald-700" />
@@ -446,7 +593,7 @@ export function ResearchSection({ compact = false }: { compact?: boolean }) {
                       <button
                         type="button"
                         onClick={() => handleCopyCitation(wp.id, wp.citationBibtex, "BibTeX")}
-                        className="inline-flex items-center gap-1.5 rounded-sm border border-border-hairline bg-cream px-3 py-2 text-xs font-medium text-navy-slate transition hover:border-gold-sovereign hover:text-navy-deep"
+                        className="inline-flex cursor-pointer items-center gap-1.5 rounded-sm border border-border-hairline bg-cream px-3 py-2 text-xs font-medium text-navy-slate transition hover:border-gold-sovereign hover:text-navy-deep"
                       >
                         {copiedId === `${wp.id}-BibTeX` ? (
                           <Check className="h-3.5 w-3.5 text-emerald-700" />
@@ -460,7 +607,7 @@ export function ResearchSection({ compact = false }: { compact?: boolean }) {
                     <button
                       type="button"
                       onClick={() => setExpandedWp(isOpen ? null : wp.id)}
-                      className="inline-flex items-center gap-1 text-xs font-medium text-navy-royal hover:text-gold-sovereign"
+                      className="inline-flex cursor-pointer items-center gap-1 text-xs font-medium text-navy-royal hover:text-gold-sovereign"
                     >
                       <span>{isOpen ? "Hide Brief" : "Preview Brief"}</span>
                       {isOpen ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}

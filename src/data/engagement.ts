@@ -6,6 +6,7 @@ export interface KeynoteEvent {
   date: string;
   role: string;
   roleBn: string;
+  image: string;
   title: string;
   titleBn: string;
   summary: string;
@@ -23,6 +24,7 @@ export interface AdvisoryProject {
   scope: string;
   region: string;
   scale: string;
+  image: string;
   summary: string;
   summaryBn: string;
   deliverables: string[];
@@ -32,23 +34,24 @@ export interface AdvisoryProject {
 export const keynoteEvents: KeynoteEvent[] = [
   {
     id: "beijing-energy-congress",
-    event: "Beijing Global Energy Transition Congress",
-    eventBn: "বেইজিং গ্লোবাল এনার্জি ট্রানজিশন কংগ্রেস",
+    event: "Global H2 Hydrogen Summit & Beijing Energy Congress",
+    eventBn: "গ্লোবাল হাইড্রোজেন সামিট ও বেইজিং এনার্জি কংগ্রেস",
     location: "Beijing, China",
     date: "September 2026",
     role: "Plenary Keynote Address",
     roleBn: "প্লেনারি মূল প্রবন্ধ উপস্থাপক",
-    title: "The Proton Paradigm & Post-Fossil Eurasian-South Asian Energy Corridors",
-    titleBn: "দ্য প্রোটন প্যারাডাইম ও ইউরেশিয়া-দক্ষিণ এশিয়া জীবাশ্ম-পরবর্তী জ্বালানি করিডোর",
+    image: "/images/russell/global-hydrogen-summit.jpg",
+    title: "Dual Hydrogen Architecture: Synchronizing Green & Pink Hydrogen Across Eurasian-Asian Corridors",
+    titleBn: "দ্বৈত হাইড্রোজেন কাঠামো: ইউরেশিয়া-এশিয়া করিডোরে গ্রিন ও পিংক হাইড্রোজেনের সমন্বয়",
     summary:
-      "Addressed 1,400+ ministers, energy scientists, and grid architects on synchronizing green hydrogen industrial clusters with enforceable cross-border clean energy treaties.",
+      "Addressed 1,400+ ministers, energy scientists, and grid architects on synchronizing renewable Green Hydrogen hubs and nuclear-coupled Pink Hydrogen SMRs with enforceable cross-border clean energy treaties.",
     summaryBn:
-      "১,৪০০-এর বেশি নীতিনির্ধারক, জ্বালানি বিজ্ঞানী ও গ্রিড স্থপতিদের সামনে গ্রিন হাইড্রোজেন শিল্প ক্লাস্টার এবং আন্তঃসীমান্ত ক্লিন এনার্জি চুক্তির সমন্বয় নিয়ে মূল বক্তব্য প্রদান।",
+      "১,৪০০-এর বেশি নীতিনির্ধারক, জ্বালানি বিজ্ঞানী ও গ্রিড স্থপতিদের সামনে গ্রিন হাইড্রোজেন হাব এবং পারমাণবিক-সংযুক্ত পিংক হাইড্রোজেন SMR-এর সমন্বয় নিয়ে মূল বক্তব্য প্রদান।",
     duration: "42 min Keynote + Q&A",
     slideOutline: [
       "01 · Why the 2030s Belong to Thermodynamic Sovereignty",
-      "02 · Comparative EROI: Imported LNG vs. Coastal Green Hydrogen",
-      "03 · Hydrogen Plasma Cell Modularization for Steel & Ammonia",
+      "02 · Green Hydrogen vs. Pink Hydrogen: Complementary Industrial Roles",
+      "03 · Hydrogen Plasma Cell & HTSE Modularization for Steel & Ammonia",
       "04 · Harmonizing Maritime H2 Carriage Law Across Asian Ports",
       "05 · Blueprint for a Joint Clean Infrastructure Financing Facility",
     ],
@@ -63,12 +66,13 @@ export const keynoteEvents: KeynoteEvent[] = [
     date: "June 2026",
     role: "Distinguished Jurist Speaker",
     roleBn: "বিশিষ্ট আইনজ্ঞ ও মূল বক্তা",
+    image: "/images/russell/speaking-library.jpg",
     title: "Beyond Legacy ISDS: Rewriting Stabilization Clauses for the Net-Zero Century",
     titleBn: "প্রচলিত আইএসডিএস-এর বাইরে: নেট-জিরো শতাব্দীর জন্য জ্বালানি চুক্তি সংস্কার",
     summary:
-      "Presented a reform framework reconciling sovereign climate obligations under the Paris Agreement with fair, bankable protections for renewable infrastructure investors.",
+      "Presented a reform framework reconciling sovereign climate obligations under the Paris Agreement with fair, bankable protections for renewable and hydrogen infrastructure investors.",
     summaryBn:
-      "প্যারিস জলবায়ু চুক্তির অধীনে রাষ্ট্রীয় দায়বদ্ধতা এবং নবায়নযোগ্য জ্বালানি বিনিয়োগকারীদের ন্যায্য সুরক্ষার ভারসাম্যপূর্ণ আইনি সংস্কার কাঠামো উপস্থাপন।",
+      "প্যারিস জলবায়ু চুক্তির অধীনে রাষ্ট্রীয় দায়বদ্ধতা এবং নবায়নযোগ্য ও হাইড্রোজেন বিনিয়োগকারীদের ন্যায্য সুরক্ষার ভারসাম্যপূর্ণ আইনি সংস্কার কাঠামো উপস্থাপন।",
     duration: "38 min Lecture",
     slideOutline: [
       "01 · The Regulatory Chill Crisis in Legacy Energy Treaties",
@@ -87,16 +91,17 @@ export const keynoteEvents: KeynoteEvent[] = [
     date: "March 2026",
     role: "Invited Colloquium Lead",
     roleBn: "আমন্ত্রিত কলোকিয়াম বক্তা",
-    title: "Circular Metallurgy: Preventing a New Colonialism of Critical Minerals",
-    titleBn: "চক্রাকার ধাতুবিদ্যা: ক্রিটিক্যাল খনিজ নিয়ে নতুন উপনিবেশবাদ প্রতিরোধ",
+    image: "/images/russell/nanomaterials-metallurgy.jpg",
+    title: "Nanomaterials & Circular Metallurgy: Preventing a New Colonialism of Critical Minerals",
+    titleBn: "ন্যানোম্যাটেরিয়াল ও চক্রাকার ধাতুবিদ্যা: ক্রিটিক্যাল খনিজ নিয়ে নতুন উপনিবেশবাদ প্রতিরোধ",
     summary:
-      "Explored closed-loop hydrometallurgy and host-state beneficiation treaties as dual safeguards for the global clean-tech supply chain.",
+      "Explored graphene-supported non-precious catalysts, closed-loop hydrometallurgy, and host-state beneficiation treaties as dual safeguards for the global clean-tech supply chain.",
     summaryBn:
-      "বৈশ্বিক ক্লিন-টেক সাপ্লাই চেইনের সুরক্ষায় ক্লোজড-লুপ হাইড্রোমেটালার্জি এবং খনিজসমৃদ্ধ রাষ্ট্রের ন্যায্য অংশীদারিত্ব নিয়ে বিশ্লেষণ।",
+      "গ্রাফিন ন্যানো-ক্যাটালিস্ট, ক্লোজড-লুপ হাইড্রোমেটালার্জি এবং খনিজসমৃদ্ধ রাষ্ট্রের ন্যায্য অংশীদারিত্ব নিয়ে বিশ্লেষণ।",
     duration: "45 min Colloquium",
     slideOutline: [
       "01 · Mineral Intensity of the Net-Zero Transition",
-      "02 · Zero-Liquid-Discharge Hydrometallurgical Circuits",
+      "02 · 2D Nanomaterials Cutting Platinum/Iridium Bottlenecks",
       "03 · Value-Addition Clauses for Resource-Rich Developing Nations",
       "04 · Urban Mining & Transformer/Battery Circularity by 2040",
     ],
@@ -111,17 +116,18 @@ export const keynoteEvents: KeynoteEvent[] = [
     date: "January 2026",
     role: "Chair & Opening Address",
     roleBn: "সভাপতি ও উদ্বোধনী বক্তা",
-    title: "Carbon Economy of Bangladesh: Designing a Sovereign Green Industrial Decade",
-    titleBn: "বাংলাদেশের কার্বন অর্থনীতি: সার্বভৌম সবুজ শিল্প দশকের রূপরেখা",
+    image: "/images/russell/bangladesh-sovereign.jpg",
+    title: "Carbon Economy of Bangladesh: 200 MW Green Hydrogen & Pink Hydrogen Industrial Roadmap",
+    titleBn: "বাংলাদেশের কার্বন অর্থনীতি: ২০০ মেগাওয়াট গ্রিন ও পিংক হাইড্রোজেন শিল্প রোডম্যাপ",
     summary:
-      "Convened industrialists, legal scholars, and engineers to outline an actionable CBAM compliance roadmap and domestic green hydrogen pilot strategy.",
+      "Convened industrialists, legal scholars, and engineers to outline an actionable CBAM compliance roadmap, the 200 MW Rupsha River Green Hydrogen Plant, and SMR-coupled Pink Hydrogen baseload strategy.",
     summaryBn:
-      "শিল্পোদ্যোক্তা, আইনজ্ঞ ও প্রকৌশলীদের সমন্বয়ে সিবিএএম প্রস্তুতি এবং দেশীয় গ্রিন হাইড্রোজেন পাইলট প্রকল্পের কর্মকৌশল নির্ধারণ।",
+      "শিল্পোদ্যোক্তা, আইনজ্ঞ ও প্রকৌশলীদের সমন্বয়ে সিবিএএম প্রস্তুতি, ২০০ মেগাওয়াট রূপসা নদী গ্রিন হাইড্রোজেন প্ল্যান্ট এবং পিংক হাইড্রোজেন কৌশল নির্ধারণ।",
     duration: "50 min Address",
     slideOutline: [
       "01 · Macroeconomic Cost of Fossil Import Dependence",
       "02 · Turning CBAM from Threat into Industrial Catalyst",
-      "03 · Bay of Bengal Offshore Wind & Electrolyzer Synergy",
+      "03 · 200 MW Rupsha River Green Hydrogen & Nuclear Pink Hydrogen Synergy",
       "04 · Legal Roadmap for a National Carbon Registry",
     ],
     keyQuote:
@@ -132,76 +138,80 @@ export const keynoteEvents: KeynoteEvent[] = [
 export const advisoryProjects: AdvisoryProject[] = [
   {
     id: "mega-green-hydrogen-hub",
-    code: "PORTFOLIO 01 · HYDROGEN INFRASTRUCTURE",
-    title: "Mega-Scale Coastal Green Hydrogen & Green Ammonia Hub",
-    titleBn: "মেগা-স্কেল উপকূলীয় গ্রিন হাইড্রোজেন ও গ্রিন অ্যামোনিয়া হাব",
-    scope: "Conceptual Engineering & Regulatory Structuring",
-    region: "Bay of Bengal & South Asian Maritime Corridor",
-    scale: "1.2 GW Electrolyzer Masterplan",
+    code: "PORTFOLIO 01 · GREEN HYDROGEN DIVISION",
+    title: "200 MW Green Hydrogen Energy Power Plant — Rupsha River, Khulna",
+    titleBn: "২০০ মেগাওয়াট গ্রিন হাইড্রোজেন এনার্জি পাওয়ার প্ল্যান্ট — রূপসা নদী, খুলনা",
+    scope: "Master Engineering Design & Regulatory Structuring",
+    region: "Rupsha River Corridor, Khulna, Bangladesh",
+    scale: "200 MW Utility-Scale Green H2 Plant",
+    image: "/images/russell/green-hydrogen-plant-200mw.jpg",
     summary:
-      "Comprehensive conceptual blueprint integrating coastal utility-scale solar/wind, seawater reverse-osmosis desalination, modular PEM/Plasma electrolyzer arrays, and green ammonia synthesis for domestic fertilizer sovereignty and maritime bunkering.",
+      "Full conceptual plant masterplan integrating riverine intake purification, modular PEM/Alkaline electrolysis halls, spherical pressurized hydrogen storage tanks, solar PV buffer fields, and high-voltage grid export.",
     summaryBn:
-      "উপকূলীয় সৌর ও বায়ু বিদ্যুৎ, সমুদ্রের পানি লবণমুক্তকরণ এবং মডুলার ইলেকট্রোলাইজার সমন্বয়ে দেশীয় সার শিল্প ও সমুদ্র পরিবহনের জন্য ১.২ গিগাওয়াট গ্রিন হাইড্রোজেন হাবের পূর্ণাঙ্গ কনসেপচুয়াল মাস্টারপ্ল্যান।",
+      "রূপসা নদীর পানি পরিশোধন, মডুলার ইলেকট্রোলাইসিস হল, স্ফেরিক্যাল হাইড্রোজেন স্টোরেজ ট্যাংক, সোলার পিভি এবং হাই-ভোল্টেজ গ্রিড সংযোগসহ ২০০ মেগাওয়াট গ্রিন হাইড্রোজেন পাওয়ার প্ল্যান্টের পূর্ণাঙ্গ নকশা।",
     deliverables: [
-      "Thermodynamic balance-of-plant & water-footprint architecture",
-      "Single-window statutory & safety regulatory protocol",
-      "Off-take bankability model for fertilizer & maritime buyers",
+      "Full 3D site layout, process flow diagram & water-footprint architecture",
+      "Single-window statutory & hydrogen safety regulatory protocol",
+      "Off-take bankability model for fertilizer, steel & grid dispatch",
     ],
-    impactMetric: "Est. 1.6M tonnes CO2e avoided annually at full buildout",
+    impactMetric: "Scalable 200 MW zero-carbon baseload & green ammonia hub",
+  },
+  {
+    id: "pink-hydrogen-smr-corridor",
+    code: "PORTFOLIO 02 · PINK HYDROGEN DIVISION",
+    title: "Pink Hydrogen Nuclear-Coupled HTSE Industrial Corridor",
+    titleBn: "পিংক হাইড্রোজেন পারমাণবিক-সংযুক্ত HTSE শিল্প করিডোর",
+    scope: "Nuclear-Hydrogen Process Coupling & IAEA Legal Protocol",
+    region: "High-Density Asian Industrial Belts",
+    scale: "92%+ Baseload SMR-HTSE Architecture",
+    image: "/images/russell/pink-hydrogen.jpg",
+    summary:
+      "Engineering and statutory blueprint coupling Small Modular Reactor (SMR) electricity and high-temperature process steam with Solid Oxide Electrolyzer Cells for 24/7 uninterrupted industrial hydrogen.",
+    summaryBn:
+      "স্মল মডুলার রিঅ্যাক্টরের (SMR) বিদ্যুৎ ও উচ্চ-তাপমাত্রার বাষ্পকে সলিড-অক্সাইড ইলেকট্রোলাইজারের সাথে যুক্ত করে ২৪/৭ নিরবচ্ছিন্ন পিংক হাইড্রোজেন উৎপাদনের কারিগরি ও আইনি রূপরেখা।",
+    deliverables: [
+      "Thermal steam-extraction & SOEC balance-of-plant specification",
+      "Dual nuclear-industrial safety boundary & IAEA compliance charter",
+      "24/7 H2-DRI green steel & e-SAF industrial cluster integration",
+    ],
+    impactMetric: "Up to 28% lower electrical consumption with 24/7 availability",
   },
   {
     id: "zero-carbon-civic-district",
-    code: "PORTFOLIO 02 · ZERO-CARBON ARCHITECTURE",
-    title: "Zero-Carbon Civic & Knowledge District Blueprint",
-    titleBn: "জিরো-কার্বন নাগরিক ও জ্ঞান-নগরী স্থাপত্য রূপকল্প",
-    scope: "Net-Zero Urban Systems & Passive Climate Design",
-    region: "Tropical High-Density Metropolis Model",
-    scale: "450-Hectare Master Framework",
+    code: "PORTFOLIO 03 · ZERO-CARBON URBAN SYSTEMS",
+    title: "Hydrogen Smart Cities: Residential, Commercial & Urban Microgrids",
+    titleBn: "হাইড্রোজেন স্মার্ট সিটি: আবাসিক, বাণিজ্যিক ও নগর মাইক্রোগ্রিড",
+    scope: "Net-Zero Urban Systems & Hydrogen Heating/CHP Design",
+    region: "Tropical & Asian High-Density Metropolises",
+    scale: "District-Scale Hydrogen Microgrid",
+    image: "/images/russell/urban-hydrogen-cities.jpg",
     summary:
-      "Demonstrates how tropical cities can cut cooling loads by 48% through monsoon-responsive vernacular passive architecture, district cooling loops, solar-glass facades, and low-clinker geopolymer concrete standards.",
+      "Demonstrates how dense cities can integrate fuel-cell microgrids, CHP thermal loops, passive monsoon-responsive architecture, and zero-carbon municipal building standards.",
     summaryBn:
-      "মৌসুমি বায়ু-বান্ধব প্যাসিভ স্থাপত্য, ডিস্ট্রিক্ট কুলিং, সোলার ফ্যাসাদ এবং লো-কার্বন জিওপলিমার নির্মাণশৈলীর মাধ্যমে ক্রান্তীয় মহানগরীতে বিদ্যুৎ সাশ্রয়ের ৪৫০-হেক্টর আদর্শ নগর পরিকল্পনা।",
+      "ফুয়েল-সেল মাইক্রোগ্রিড, সিএইচপি (CHP) এবং জিরো-কার্বন নগর অবকাঠামোর মাধ্যমে আধুনিক ও পরিবেশবান্ধব স্মার্ট সিটি গড়ে তোলার পূর্ণাঙ্গ পরিকল্পনা।",
     deliverables: [
-      "Passive airflow & thermal-mass architectural guidelines",
-      "Community microgrid & bi-directional EV storage charter",
-      "Municipal green building bylaw draft",
+      "Fuel-cell microgrid & combined heat-and-power (CHP) urban model",
+      "Municipal hydrogen pipeline safety & building bylaw draft",
+      "Blended green municipal finance & carbon-credit framework",
     ],
-    impactMetric: "48% reduction in operational cooling energy demand",
-  },
-  {
-    id: "sovereign-energy-treaty-advisory",
-    code: "PORTFOLIO 03 · INTERNATIONAL LAW ADVISORY",
-    title: "Cross-Border Clean Power & Sovereign PPA Reform Framework",
-    titleBn: "আন্তর্জাতিক ক্লিন পাওয়ার ও সার্বভৌম পিপিএ সংস্কার কাঠামো",
-    scope: "International Energy Law & Treaty Advisory",
-    region: "South & Southeast Asia",
-    scale: "Multi-Jurisdictional Legal Protocol",
-    summary:
-      "Advisory framework for energy ministries and multilateral lenders to modernize legacy power purchase agreements, eliminate predatory capacity-charge clauses, and enable transparent regional clean-power wheeling.",
-    summaryBn:
-      "জ্বালানি মন্ত্রণালয় ও আন্তর্জাতিক ঋণদাতা সংস্থার জন্য অসামঞ্জস্যপূর্ণ ক্যাপাসিটি-চার্জ চুক্তি সংস্কার এবং স্বচ্ছ আঞ্চলিক নবায়নযোগ্য বিদ্যুৎ সঞ্চালন চুক্তির আইনি কাঠামো।",
-    deliverables: [
-      "Model Clean Power Purchase Agreement (C-PPA)",
-      "Cross-border grid wheeling & settlement treaty annex",
-      "Dispute prevention & technical mediation protocol",
-    ],
-    impactMetric: "Designed to cut sovereign fiscal exposure by 22–30%",
+    impactMetric: "48% reduction in urban cooling & peak-grid carbon load",
   },
   {
     id: "circular-mineral-refinery",
-    code: "PORTFOLIO 04 · CLEAN METALLURGY",
-    title: "Zero-Effluent Heavy Mineral & Critical Metal Processing Protocol",
-    titleBn: "জিরো-এফ্লুয়েন্ট ভারী খনিজ ও ক্রিটিক্যাল মেটাল পরিশোধন প্রটোকল",
-    scope: "Metallurgical Process Design & Environmental Law",
-    region: "Indo-Pacific Coastal & Industrial Belts",
-    scale: "Modular Industrial Refinery Standard",
+    code: "PORTFOLIO 04 · INDUSTRIAL CAD & CLEAN METALLURGY",
+    title: "Integrated Clean Hydrogen & Critical Mineral Refinery Complex",
+    titleBn: "সমন্বিত ক্লিন হাইড্রোজেন ও ক্রিটিক্যাল খনিজ রিফাইনারি কমপ্লেক্স",
+    scope: "Process Engineering CAD Blueprint & Environmental Law",
+    region: "Indo-Pacific Coastal & Riverine Industrial Zones",
+    scale: "Modular Zero-Effluent Industrial Standard",
+    image: "/images/russell/hydrogen-plant-blueprint.jpg",
     summary:
-      "Pairs dry magnetic/electrostatic separation and closed-loop hydrometallurgical circuits with legally binding environmental escrow and community benefit-sharing covenants.",
+      "Pairs detailed modular process-plant engineering blueprints with closed-loop hydrometallurgical recovery, catalyst recycling, and legally binding ecological escrow covenants.",
     summaryBn:
-      "ড্রাই ম্যাগনেটিক সেপারেশন ও ক্লোজড-লুপ হাইড্রোমেটালার্জির সাথে আইনগত পরিবেশগত সুরক্ষা ও স্থানীয় জনগোষ্ঠীর ন্যায্য অংশীদারিত্বের সমন্বিত শিল্প মানদণ্ড।",
+      "মডুলার ইন্ডাস্ট্রিয়াল রিফাইনারি ব্লুপ্রিন্টের সাথে ক্লোজড-লুপ হাইড্রোমেটালার্জি, ক্যাটালিস্ট পুনর্ব্যবহার এবং আইনগত পরিবেশ সুরক্ষা কাঠামোর সমন্বয়।",
     deliverables: [
-      "Closed-loop water & reagent recycling flowsheet",
-      "Digital mineral traceability & ESG audit standard",
+      "Complete modular industrial complex CAD layout & utility flowsheet",
+      "Digital mineral traceability & zero-liquid-discharge audit standard",
       "Host-community ecological escrow legal deed",
     ],
     impactMetric: "94% mineral recovery with zero toxic liquid discharge",

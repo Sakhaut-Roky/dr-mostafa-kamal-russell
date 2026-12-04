@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {
   ArrowLeft,
   Clock,
@@ -243,15 +244,38 @@ export function EssayReader({ essay }: { essay: Essay }) {
             </p>
 
             <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-y border-border-hairline py-3.5 text-xs text-navy-muted">
-              <span className={`font-medium text-navy-deep ${lang === "bn" ? "font-editorial-bn" : ""}`}>
-                {lang === "bn"
-                  ? "লেখক: ড. প্রকৌশলী অ্যাডভোকেট মোহাম্মদ মোস্তফা কামাল রাসেল"
-                  : "By Dr. Engineer Advocate Mohammad Mostafa Kamal Russell"}
-              </span>
+              <div className="flex items-center gap-2.5">
+                <div className="relative h-8 w-8 overflow-hidden rounded-full border border-gold-sovereign/50">
+                  <Image
+                    src="/images/russell/author-portrait.jpg"
+                    alt="Dr. Mohammad Mostafa Kamal Russell"
+                    fill
+                    sizes="32px"
+                    className="object-cover object-top"
+                  />
+                </div>
+                <span className={`font-medium text-navy-deep ${lang === "bn" ? "font-editorial-bn" : ""}`}>
+                  {lang === "bn"
+                    ? "লেখক: ড. প্রকৌশলী অ্যাডভোকেট মোহাম্মদ মোস্তফা কামাল রাসেল"
+                    : "By Dr. Engineer Advocate Mohammad Mostafa Kamal Russell"}
+                </span>
+              </div>
               <span>
                 {lang === "bn" ? essay.publishedDateBn : essay.publishedDate} ·{" "}
                 {lang === "bn" ? "প্রমিত বাংলা সংস্করণ" : "English Edition"}
               </span>
+            </div>
+
+            {/* Essay Featured Chapter Photograph */}
+            <div className="relative mt-6 aspect-[16/9] w-full overflow-hidden rounded-sm border border-border-strong bg-navy-deep shadow-md">
+              <Image
+                src={essay.coverImage}
+                alt={essay.coverAlt}
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 768px"
+                className="object-cover object-top"
+              />
             </div>
 
             {/* Audio Narration Player */}
@@ -324,9 +348,15 @@ export function EssayReader({ essay }: { essay: Essay }) {
 
             {/* Author End-Note & Dispatch CTA */}
             <div className="mt-14 rounded-sm border border-border-strong bg-ivory p-6 sm:p-8">
-              <div className="flex items-start gap-4">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-sm bg-navy-deep font-editorial-display text-xl font-semibold text-gold-bright">
-                  MR
+              <div className="flex flex-col items-start gap-5 sm:flex-row">
+                <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-sm border border-gold-sovereign/60 shadow-sm">
+                  <Image
+                    src="/images/russell/author-portrait.jpg"
+                    alt="Dr. Engineer Advocate Mohammad Mostafa Kamal Russell"
+                    fill
+                    sizes="80px"
+                    className="object-cover object-top"
+                  />
                 </div>
                 <div>
                   <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-gold-sovereign">

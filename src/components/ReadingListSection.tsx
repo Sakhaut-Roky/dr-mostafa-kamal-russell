@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Bookmark, Quote, ArrowUpRight } from "lucide-react";
 import { useSite } from "@/context/SiteContext";
 import { curatedReadingList, type ReadingDiscipline } from "@/data/readingList";
@@ -30,9 +31,9 @@ export function ReadingListSection({ compact = false }: { compact?: boolean }) {
       className="border-b border-border-hairline bg-parchment/45 py-20 sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        {/* Header */}
-        <div className="flex flex-col justify-between gap-6 border-b border-border-hairline pb-8 md:flex-row md:items-end">
-          <div className="max-w-3xl">
+        {/* Header with Chapter 06 Curator Portrait */}
+        <div className="grid items-center gap-8 border-b border-border-hairline pb-10 lg:grid-cols-12">
+          <div className="lg:col-span-8">
             <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-gold-sovereign">
               {lang === "bn"
                 ? "০৬ · দ্য পলিমাথ রিডিং লিস্ট"
@@ -56,16 +57,38 @@ export function ReadingListSection({ compact = false }: { compact?: boolean }) {
                 ? "বিজ্ঞান, দর্শন, আইন এবং বিশ্বসাহিত্যের নির্বাচিত কালজয়ী গ্রন্থসমূহ—সংক্ষিপ্ত রিভিউ ও ব্যক্তিগত পাঠ-অভিজ্ঞতাসহ।"
                 : "An annotated library of enduring books across science, jurisprudence, mysticism, and world literature that have shaped my worldview."}
             </p>
+            {compact && (
+              <Link
+                href="/reading-list"
+                className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-navy-deep underline decoration-gold-sovereign underline-offset-4 hover:text-gold-sovereign"
+              >
+                <span>{lang === "bn" ? "সম্পূর্ণ পাঠতালিকা" : "Full Curated Library"}</span>
+                <ArrowUpRight className="h-4 w-4" />
+              </Link>
+            )}
           </div>
-          {compact && (
-            <Link
-              href="/reading-list"
-              className="inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-navy-deep underline decoration-gold-sovereign underline-offset-4 hover:text-gold-sovereign"
-            >
-              <span>{lang === "bn" ? "সম্পূর্ণ পাঠতালিকা" : "Full Curated Library"}</span>
-              <ArrowUpRight className="h-4 w-4" />
-            </Link>
-          )}
+
+          <div className="lg:col-span-4">
+            <div className="editorial-frame flex items-center gap-4 rounded-sm border border-border-strong bg-ivory p-3.5 shadow-sm">
+              <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-sm border border-gold-sovereign/45">
+                <Image
+                  src="/images/russell/curator-portrait.jpg"
+                  alt="Dr. Mohammad Mostafa Kamal Russell — Curator of The Polymath Reading List"
+                  fill
+                  sizes="96px"
+                  className="object-cover object-top"
+                />
+              </div>
+              <div className="min-w-0">
+                <p className="font-mono text-[9.5px] font-semibold uppercase tracking-[0.2em] text-gold-sovereign">
+                  CURATOR&apos;S NOTE
+                </p>
+                <p className="mt-1 font-editorial-body text-xs italic leading-relaxed text-navy-slate">
+                  &ldquo;Reading across physics, law, Sufism, and literature prevents any single discipline from becoming a cage.&rdquo;
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
 
         {/* Discipline Filter Chips */}

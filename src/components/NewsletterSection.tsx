@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import { Mail, CheckCircle2, Eye, X, Shield } from "lucide-react";
 import { useSite } from "@/context/SiteContext";
 
@@ -59,12 +60,16 @@ export function NewsletterSection() {
           <div className="pointer-events-none absolute inset-3 border border-gold-bright/20" />
           <div className="pointer-events-none absolute inset-4 border border-gold-bright/10" />
 
-          {/* Top Centered Embossed Gold Wax-Seal Crest */}
+          {/* Top Centered Portrait Seal */}
           <div className="relative z-10 -mt-14 mb-6 flex justify-center sm:-mt-16">
-            <div className="flex h-16 w-16 items-center justify-center rounded-full border-2 border-gold-bright bg-navy-deep shadow-xl ring-4 ring-navy-deep">
-              <div className="flex h-12 w-12 items-center justify-center rounded-full border border-gold-bright/60 bg-gradient-to-br from-[#D8B464] via-[#B48B3B] to-[#8C6724] text-navy-deep shadow-inner">
-                <span className="font-editorial-display text-lg font-bold tracking-wider">MR</span>
-              </div>
+            <div className="relative h-20 w-20 overflow-hidden rounded-full border-2 border-gold-bright bg-navy-deep shadow-xl ring-4 ring-navy-deep">
+              <Image
+                src="/images/russell/author-portrait.jpg"
+                alt="Dr. Engineer Advocate Mohammad Mostafa Kamal Russell"
+                fill
+                sizes="80px"
+                className="object-cover object-top"
+              />
             </div>
           </div>
 

@@ -1,19 +1,47 @@
+export interface HydrogenDivision {
+  id: "green-hydrogen" | "pink-hydrogen";
+  badge: string;
+  badgeBn: string;
+  title: string;
+  titleBn: string;
+  tagline: string;
+  taglineBn: string;
+  accentHex: string;
+  softBgClass: string;
+  borderClass: string;
+  image: string;
+  secondaryImage?: string;
+  energySource: string;
+  energySourceBn: string;
+  coreTechnology: string;
+  coreTechnologyBn: string;
+  capacityFactor: string;
+  primaryUseCases: string[];
+  primaryUseCasesBn: string[];
+  summary: string;
+  summaryBn: string;
+  frameworkLink: string;
+  essayLink: string;
+}
+
 export interface ResearchFramework {
   id: string;
   code: string;
+  hydrogenTrack?: "Green Hydrogen" | "Pink Hydrogen";
   title: string;
   titleBn: string;
   subtitle: string;
   subtitleBn: string;
   domain: string;
   domainBn: string;
+  image: string;
   summary: string;
   summaryBn: string;
   coreThesis: string;
   coreThesisBn: string;
   keyPillars: { label: string; detail: string; detailBn: string }[];
   metrics: { value: string; label: string }[];
-  diagramType: "principia" | "proton" | "infrastructure" | "metallurgy";
+  diagramType: "principia" | "proton" | "pink" | "infrastructure" | "metallurgy";
   citationsCount: string;
   status: string;
 }
@@ -37,24 +65,187 @@ export interface PolicyWhitepaper {
   audience: string[];
 }
 
+export const hydrogenDivisions: HydrogenDivision[] = [
+  {
+    id: "green-hydrogen",
+    badge: "HYDROGEN DIVISION I · RENEWABLE PATHWAY",
+    badgeBn: "হাইড্রোজেন বিভাগ ১ · নবায়নযোগ্য শক্তি ধারা",
+    title: "Green Hydrogen",
+    titleBn: "গ্রিন হাইড্রোজেন (Green Hydrogen)",
+    tagline: "Solar, Offshore Wind & Coastal Desalination Electrolysis + Hydrogen Plasma Cells",
+    taglineBn: "সৌর, বায়ু ও উপকূলীয় লবণমুক্ত পানি ইলেকট্রোলাইসিস এবং হাইড্রোজেন প্লাজমা সেল",
+    accentHex: "#15803D",
+    softBgClass: "bg-emerald-950/35",
+    borderClass: "border-emerald-500/45",
+    image: "/images/russell/green-hydrogen.jpg",
+    secondaryImage: "/images/russell/green-hydrogen-plant-200mw.jpg",
+    energySource: "100% Renewable Electricity (Solar PV, Offshore Wind, Hydro)",
+    energySourceBn: "১০০% নবায়নযোগ্য বিদ্যুৎ (সৌর, উপকূলীয় বায়ু ও জলবিদ্যুৎ)",
+    coreTechnology: "PEM / Alkaline Electrolysis & Hybrid Hydrogen Plasma Cells",
+    coreTechnologyBn: "পিইএম / অ্যালকালাইন ইলেকট্রোলাইসিস ও হাইড্রোজেন প্লাজমা সেল",
+    capacityFactor: "35–55% (Hybrid Renewable + BESS)",
+    primaryUseCases: [
+      "200 MW Rupsha River & Coastal Green Hydrogen Power Plants",
+      "Green Ammonia & Urea Fertilizer Sovereignty",
+      "Zero-Emission Maritime Bunkering & Clean Fuel Export",
+    ],
+    primaryUseCasesBn: [
+      "২০০ মেগাওয়াট রূপসা নদী ও উপকূলীয় গ্রিন হাইড্রোজেন পাওয়ার প্ল্যান্ট",
+      "গ্রিন অ্যামোনিয়া ও ইউরিয়া সার উৎপাদনে স্বয়ংসম্পূর্ণতা",
+      "কার্বনমুক্ত সমুদ্র পরিবহন ও গ্রিন ফুয়েল রপ্তানি",
+    ],
+    summary:
+      "Harnesses abundant tropical solar irradiation, Bay of Bengal wind corridors, and riverine/seawater ultra-pure electrolysis to produce zero-carbon molecular hydrogen—lowering imported LNG vulnerability while building sovereign coastal energy hubs.",
+    summaryBn:
+      "সৌর ও উপকূলীয় বায়ুশক্তি ব্যবহার করে অতি-বিশুদ্ধ পানির তড়িৎ বিশ্লেষণের মাধ্যমে সম্পূর্ণ কার্বনমুক্ত গ্রিন হাইড্রোজেন উৎপাদন—যা আমদানিকৃত এলএনজি নির্ভরতা কমিয়ে উপকূলীয় সার্বভৌম জ্বালানি হাব গড়ে তোলে।",
+    frameworkLink: "#green-hydrogen-division",
+    essayLink: "/essays/hydrogen-plasma-cells-and-the-proton-paradigm",
+  },
+  {
+    id: "pink-hydrogen",
+    badge: "HYDROGEN DIVISION II · NUCLEAR-HYDROGEN SYNERGY",
+    badgeBn: "হাইড্রোজেন বিভাগ ২ · পারমাণবিক-হাইড্রোজেন সমন্বয়",
+    title: "Pink Hydrogen",
+    titleBn: "পিংক হাইড্রোজেন (Pink Hydrogen)",
+    tagline: "Baseload Clean Molecules via Small Modular Reactors (SMRs) & High-Temperature Steam Electrolysis",
+    taglineBn: "স্মল মডুলার রিঅ্যাক্টর (SMR) ও উচ্চ-তাপমাত্রার বাষ্প ইলেকট্রোলাইসিসে নিরবচ্ছিন্ন বেসলোড হাইড্রোজেন",
+    accentHex: "#DB2777",
+    softBgClass: "bg-pink-950/35",
+    borderClass: "border-pink-400/45",
+    image: "/images/russell/pink-hydrogen.jpg",
+    energySource: "Nuclear Electricity + Reactor Process Heat (SMRs & Gen-IV)",
+    energySourceBn: "পারমাণবিক বিদ্যুৎ ও রিঅ্যাক্টরের উচ্চ তাপশক্তি (SMR ও Gen-IV)",
+    coreTechnology: "High-Temperature Steam Electrolysis (HTSE / SOEC) & Thermochemical Cycles",
+    coreTechnologyBn: "হাই-টেম্পারেচার স্টিম ইলেকট্রোলাইসিস (HTSE / SOEC) ও থার্মোকেমিক্যাল চক্র",
+    capacityFactor: "90–95% (24/7 Uninterrupted Baseload)",
+    primaryUseCases: [
+      "24/7 Continuous Hydrogen Direct Reduced Steel (H2-DRI)",
+      "Synthetic Aviation Fuels (e-SAF) & Chemical Feedstocks",
+      "Ultra-Compact Land Footprint for High-Density Industrial Zones",
+    ],
+    primaryUseCasesBn: [
+      "২৪/৭ নিরবচ্ছিন্ন গ্রিন ইস্পাত (H2-DRI) ও ভারী ধাতুবিদ্যা",
+      "সিন্থেটিক এভিয়েশন ফুয়েল (e-SAF) ও শিল্প রাসায়নিক",
+      "ঘনবসতিপূর্ণ শিল্পাঞ্চলে স্বল্প জমিতে সর্বোচ্চ হাইড্রোজেন উৎপাদন",
+    ],
+    summary:
+      "Pairs zero-carbon nuclear power and high-grade reactor thermal heat with Solid Oxide High-Temperature Steam Electrolysis (HTSE)—cutting electricity input by up to 30% and guaranteeing 24/7 baseload clean hydrogen independent of weather intermittency.",
+    summaryBn:
+      "পারমাণবিক বিদ্যুৎ ও রিঅ্যাক্টরের তাপশক্তির সাথে সলিড-অক্সাইড হাই-টেম্পারেচার স্টিম ইলেকট্রোলাইসিস (HTSE) যুক্ত করে বিদ্যুৎ খরচ ৩০% পর্যন্ত কমিয়ে ২৪/৭ নিরবচ্ছিন্ন ও আবহাওয়া-নিরপেক্ষ কার্বনমুক্ত হাইড্রোজেন উৎপাদন।",
+    frameworkLink: "#pink-hydrogen-division",
+    essayLink: "/essays/pink-hydrogen-and-nuclear-hydrogen-synergy",
+  },
+];
+
 export const researchFrameworks: ResearchFramework[] = [
   {
+    id: "green-hydrogen-division",
+    code: "HYDROGEN DIVISION I · GREEN HYDROGEN",
+    hydrogenTrack: "Green Hydrogen",
+    title: "Green Hydrogen & The Proton Paradigm",
+    titleBn: "গ্রিন হাইড্রোজেন ও দ্য প্রোটন প্যারাডাইম",
+    subtitle: "Renewable Electrolysis, Hydrogen Plasma Cells & 200 MW Coastal Industrial Hubs",
+    subtitleBn: "নবায়নযোগ্য ইলেকট্রোলাইসিস, হাইড্রোজেন প্লাজমা সেল ও ২০০ মেগাওয়াট উপকূলীয় শিল্প হাব",
+    domain: "Green Hydrogen Division",
+    domainBn: "গ্রিন হাইড্রোজেন বিভাগ",
+    image: "/images/russell/green-hydrogen.jpg",
+    summary:
+      "A technical and thermodynamic architecture deploying solar-wind hybrid electrolysis, modular Hydrogen Plasma Cell stacks, and seawater/riverine purification (modeled on the 200 MW Rupsha River Green Hydrogen Plant) to decarbonize fertilizer, shipping, and power grids.",
+    summaryBn:
+      "সৌর ও বায়ু-চালিত হাইব্রিড ইলেকট্রোলাইসিস, মডুলার হাইড্রোজেন প্লাজমা সেল স্ট্যাক এবং উপকূলীয় পানি পরিশোধনের (২০০ মেগাওয়াট রূপসা নদী গ্রিন হাইড্রোজেন প্ল্যান্ট মডেল) মাধ্যমে সার, সমুদ্র পরিবহন ও বিদ্যুৎ খাতের কার্বনমুক্তকরণ।",
+    coreThesis:
+      "Green Hydrogen converts geographically intermittent sunshine and coastal wind into storable, dispatchable industrial sovereignty—anchoring the post-LNG energy security of deltaic and coastal economies.",
+    coreThesisBn:
+      "গ্রিন হাইড্রোজেন পরিবর্তনশীল সূর্যালোক ও উপকূলীয় বায়ুশক্তিকে সঞ্চয়যোগ্য শিল্প সার্বভৌমত্বে রূপান্তর করে—যা বদ্বীপ অর্থনীতির এলএনজি-পরবর্তী জ্বালানি নিরাপত্তার মূল ভিত্তি।",
+    keyPillars: [
+      {
+        label: "Hydrogen Plasma Cell Stack Efficiency",
+        detail: "Hybrid thermal-electrochemical recovery targeting 74–79% round-trip cogeneration efficiency for industrial clusters.",
+        detailBn: "শিল্প ক্লাস্টারের জন্য ৭৪–৭৯% সমন্বিত তাপ ও তড়িৎ দক্ষতার লক্ষ্যমাত্রা।",
+      },
+      {
+        label: "200 MW Riverine & Coastal Electrolyzer Hubs",
+        detail: "Ultra-pure water treatment coupled with PEM/Alkaline arrays designed for Khulna/Bay of Bengal industrial corridors.",
+        detailBn: "খুলনা ও বঙ্গোপসাগরীয় শিল্প করিডোরের উপযোগী ২০০ মেগাওয়াট গ্রিন হাইড্রোজেন হাব।",
+      },
+      {
+        label: "Standardized H2 Safety & Maritime Custody Law",
+        detail: "Draft international protocol for green ammonia synthesis, pipeline metallurgy, and maritime carriage liability.",
+        detailBn: "গ্রিন অ্যামোনিয়া উৎপাদন ও সমুদ্রপথে হাইড্রোজেন পরিবহনের আন্তর্জাতিক নিরাপত্তা আইন।",
+      },
+    ],
+    metrics: [
+      { value: "200 MW", label: "Rupsha Plant Model" },
+      { value: "78%", label: "Target Cogeneration" },
+      { value: "Zero CO2", label: "Direct Process Output" },
+    ],
+    diagramType: "proton",
+    citationsCount: "Presented at Global H2 Hydrogen Summits",
+    status: "Green Hydrogen Flagship Division",
+  },
+  {
+    id: "pink-hydrogen-division",
+    code: "HYDROGEN DIVISION II · PINK HYDROGEN",
+    hydrogenTrack: "Pink Hydrogen",
+    title: "Pink Hydrogen & Nuclear-Hydrogen Synergy",
+    titleBn: "পিংক হাইড্রোজেন ও পারমাণবিক-হাইড্রোজেন সমন্বয়",
+    subtitle: "Baseload Clean Molecules via Small Modular Reactors (SMRs) & High-Temperature Electrolysis",
+    subtitleBn: "স্মল মডুলার রিঅ্যাক্টর (SMR) ও হাই-টেম্পারেচার ইলেকট্রোলাইসিসের মাধ্যমে ২৪/৭ বেসলোড হাইড্রোজেন",
+    domain: "Pink Hydrogen Division",
+    domainBn: "পিংক হাইড্রোজেন বিভাগ",
+    image: "/images/russell/pink-hydrogen.jpg",
+    summary:
+      "Integrates advanced nuclear reactors (SMRs and Gen-IV thermal units) with Solid Oxide High-Temperature Steam Electrolysis (HTSE), supplying continuous 90%+ capacity-factor clean hydrogen and industrial process heat with minimal land footprint.",
+    summaryBn:
+      "আধুনিক পারমাণবিক রিঅ্যাক্টর (SMR ও Gen-IV) এবং সলিড-অক্সাইড হাই-টেম্পারেচার স্টিম ইলেকট্রোলাইসিসের (HTSE) সমন্বয়ে স্বল্প জমিতে ৯০%-এর বেশি ক্যাপাসিটি ফ্যাক্টরসহ ২৪/৭ নিরবচ্ছিন্ন পিংক হাইড্রোজেন উৎপাদন কাঠামো।",
+    coreThesis:
+      "While Green Hydrogen captures renewable abundance, heavy metallurgy and land-constrained nations require Pink Hydrogen—leveraging nuclear heat and 24/7 baseload electricity to eliminate weather intermittency and halve electrolyzer capital costs.",
+    coreThesisBn:
+      "গ্রিন হাইড্রোজেন যেখানে নবায়নযোগ্য শক্তির প্রাচুর্য কাজে লাগায়, সেখানে ভারী ইস্পাত শিল্প ও স্বল্প-ভূমির দেশগুলোর জন্য পিংক হাইড্রোজেন অপরিহার্য—যা পারমাণবিক তাপ ও নিরবচ্ছিন্ন বিদ্যুতে ২৪/৭ ক্লিন হাইড্রোজেন নিশ্চিত করে।",
+    keyPillars: [
+      {
+        label: "High-Temperature Steam Electrolysis (HTSE / SOEC)",
+        detail: "Utilizes 700–850°C nuclear thermal steam to reduce electrical energy required for water splitting by 25–30%.",
+        detailBn: "৭০০–৮৫০ ডিগ্রি সেলসিয়াস পারমাণবিক বাষ্প ব্যবহার করে হাইড্রোজেন উৎপাদনে বিদ্যুৎ সাশ্রয় ২৫–৩০%।",
+      },
+      {
+        label: "90%+ Baseload Capacity Factor",
+        detail: "Continuous round-the-clock electrolyzer operation eliminates oversized hydrogen storage caverns for steel and chemical plants.",
+        detailBn: "দিন-রাত ২৪ ঘণ্টা নিরবচ্ছিন্ন উৎপাদনের ফলে বিশাল হাইড্রোজেন স্টোরেজ ব্যয় হ্রাস।",
+      },
+      {
+        label: "Nuclear-Hydrogen Safety & IAEA Harmonized Law",
+        detail: "Dual-licensing jurisprudence harmonizing nuclear safety zones with industrial hydrogen separation standards.",
+        detailBn: "পারমাণবিক নিরাপত্তা ও শিল্প হাইড্রোজেন প্ল্যান্টের সমন্বিত আন্তর্জাতিক আইনি কাঠামো।",
+      },
+    ],
+    metrics: [
+      { value: "92%+", label: "Baseload Factor" },
+      { value: "-28%", label: "Electricity Input" },
+      { value: "24/7", label: "Zero-Carbon Steam" },
+    ],
+    diagramType: "pink",
+    citationsCount: "Power Energy International Research Centre Monograph",
+    status: "Pink Hydrogen Flagship Division",
+  },
+  {
     id: "principia-energetica",
-    code: "FRAMEWORK I · THERMODYNAMIC GOVERNANCE",
+    code: "FRAMEWORK III · THERMODYNAMIC GOVERNANCE",
     title: "Principia Energetica",
     titleBn: "প্রিন্সিপিয়া এনার্জেটিকা",
-    subtitle: "A Unified Law of Energy Density, Economic Sovereignty, and Post-Carbon Civilization",
-    subtitleBn: "শক্তির ঘনত্ব, অর্থনৈতিক সার্বভৌমত্ব ও জীবাশ্ম-পরবর্তী সভ্যতার একীভূত তত্ত্ব",
+    subtitle: "A Unified Law of Energy Density, Fusion Horizon, and Post-Carbon Civilization",
+    subtitleBn: "শক্তির ঘনত্ব, ফিউশন দিগন্ত ও জীবাশ্ম-পরবর্তী সভ্যতার একীভূত তত্ত্ব",
     domain: "Civilizational Energy Theory",
     domainBn: "সভ্যতা ও জ্বালানি তত্ত্ব",
+    image: "/images/russell/hydrogen-fusion.jpg",
     summary:
-      "Formulates three foundational axioms connecting civilizational complexity to net energy return (EROI), arguing that sovereign law and macroeconomics must transition from hydrocarbon extraction rents to continuous thermodynamic stewardship.",
+      "Formulates three foundational axioms connecting civilizational complexity to net energy return (EROI), tracing humanity's trajectory from hydrocarbons through Green & Pink Hydrogen toward controlled fusion energy and planetary jurisprudence.",
     summaryBn:
-      "সভ্যতার বিকাশ ও নিট শক্তি-উৎপাদনের (EROI) মধ্যে তিনটি মৌলিক সূত্র স্থাপন করে, যা প্রমাণ করে যে আধুনিক অর্থনীতি ও আন্তর্জাতিক আইনকে জীবাশ্ম জ্বালানি নির্ভরতা থেকে টেকসই তাপগতিবিদ্যার কাঠামোয় রূপান্তর করতে হবে।",
+      "সভ্যতার বিকাশ ও নিট শক্তি-উৎপাদনের (EROI) মধ্যে তিনটি মৌলিক সূত্র স্থাপন করে—যা হাইড্রোকার্বন থেকে গ্রিন ও পিংক হাইড্রোজেন হয়ে নিয়ন্ত্রিত ফিউশন শক্তি ও আন্তর্জাতিক আইনের রূপরেখা তুলে ধরে।",
     coreThesis:
-      "Every epoch of human jurisprudence is downstream of its primary energy carrier. Coal produced industrial contract law; petroleum produced Bretton Woods geopolitics; green hydrogen and zero-carbon grids demand a planetary law of shared thermodynamic commons.",
+      "Every epoch of human jurisprudence is downstream of its primary energy carrier. Coal produced industrial contract law; petroleum produced Bretton Woods geopolitics; clean hydrogen and fusion demand a planetary law of shared thermodynamic commons.",
     coreThesisBn:
-      "মানবসভ্যতার প্রতিটি আইনি যুগ তার প্রধান জ্বালানি উৎসের ওপর দাঁড়িয়ে আছে। কয়লা শিল্পযুগের চুক্তি আইন সৃষ্টি করেছে, পেট্রোলিয়াম আধুনিক ভূ-রাজনীতি তৈরি করেছে; আর গ্রিন হাইড্রোজেন ও জিরো-কার্বন অবকাঠামো দাবি করে এক নতুন বৈশ্বিক জ্বালানি আইন।",
+      "মানবসভ্যতার প্রতিটি আইনি যুগ তার প্রধান জ্বালানি উৎসের ওপর দাঁড়িয়ে আছে। কয়লা ও পেট্রোলিয়ামের যুগ পেরিয়ে গ্রিন ও পিংক হাইড্রোজেন এবং ফিউশন শক্তি দাবি করে এক নতুন বৈশ্বিক জ্বালানি আইন।",
     keyPillars: [
       {
         label: "Axiom of Net Thermodynamic Surplus",
@@ -82,86 +273,44 @@ export const researchFrameworks: ResearchFramework[] = [
     status: "Flagship Monograph & Active Treatise",
   },
   {
-    id: "the-proton-paradigm",
-    code: "FRAMEWORK II · ELECTROCHEMICAL SYSTEMS",
-    title: "The Proton Paradigm",
-    titleBn: "দ্য প্রোটন প্যারাডাইম",
-    subtitle: "Green Hydrogen & Hydrogen Plasma Cell Architecture for Heavy Industry Decarbonization",
-    subtitleBn: "ভারী শিল্পের কার্বনমুক্তকরণের জন্য গ্রিন হাইড্রোজেন ও হাইড্রোজেন প্লাজমা সেল মডেল",
-    domain: "Green Hydrogen & Plasma Cells",
-    domainBn: "গ্রিন হাইড্রোজেন ও প্লাজমা সেল",
-    summary:
-      "A technical and thermodynamic blueprint exploring high-efficiency proton exchange catalysis, modular Hydrogen Plasma Cell stacks, and seawater-tolerant electrolysis for coastal industrial belts in emerging economies.",
-    summaryBn:
-      "উন্নয়নশীল উপকূলীয় শিল্পাঞ্চলের জন্য উচ্চ-দক্ষতার প্রোটন এক্সচেঞ্জ ক্যাটালাইসিস, মডুলার হাইড্রোজেন প্লাজমা সেল স্ট্যাক এবং লবণাক্ত পানি-সহনশীল ইলেকট্রোলাইসিসের কারিগরি ও তাপগতিবিদ্যাগত রূপকল্প।",
-    coreThesis:
-      "Electrification alone cannot decarbonize steel, maritime shipping, ammonia, or long-duration seasonal storage. Molecular hydrogen—elevated via low-loss plasma-assisted conversion—forms the chemical backbone of the zero-carbon century.",
-    coreThesisBn:
-      "শুধুমাত্র বিদ্যুতায়ন ইস্পাত, সমুদ্র পরিবহন বা সার শিল্পকে কার্বনমুক্ত করতে পারবে না। প্লাজমা-সহায়িত উচ্চ দক্ষতার গ্রিন হাইড্রোজেনই হবে জিরো-কার্বন শতাব্দীর রাসায়নিক মেরুদণ্ড।",
-    keyPillars: [
-      {
-        label: "Hydrogen Plasma Cell Stack Efficiency",
-        detail: "Hybrid thermal-electrochemical recovery targeting 74–79% round-trip cogeneration efficiency for industrial clusters.",
-        detailBn: "শিল্প ক্লাস্টারের জন্য ৭৪–৭৯% সমন্বিত তাপ ও তড়িৎ দক্ষতার লক্ষ্যমাত্রা।",
-      },
-      {
-        label: "Deltaic Coastal Electrolyzer Hubs",
-        detail: "Modular desalination-coupled green hydrogen architecture tailored for Bay of Bengal & tropical maritime corridors.",
-        detailBn: "বঙ্গোপসাগর ও উপকূলীয় অঞ্চলের উপযোগী লবণমুক্তকরণ-সংযুক্ত গ্রিন হাইড্রোজেন হাব।",
-      },
-      {
-        label: "Standardized H2 Safety & Custody Law",
-        detail: "Draft international protocol for maritime liquid hydrogen carriage, pipeline metallurgy, and liability allocation.",
-        detailBn: "সমুদ্রপথে হাইড্রোজেন পরিবহন ও পাইপলাইন নিরাপত্তার জন্য আন্তর্জাতিক প্রটোকল।",
-      },
-    ],
-    metrics: [
-      { value: "78%", label: "Target Cogeneration" },
-      { value: "<$1.8/kg", label: "2035 Levelized Goal" },
-      { value: "Zero CO2", label: "Direct Process Output" },
-    ],
-    diagramType: "proton",
-    citationsCount: "Presented at International Hydrogen & Clean Fuel Symposia",
-    status: "Technical Model & Engineering Paper",
-  },
-  {
     id: "zero-carbon-infrastructure",
-    code: "FRAMEWORK III · CIVIC & GRID SYSTEMS",
-    title: "Zero-Carbon Civic Infrastructure",
-    titleBn: "জিরো-কার্বন নাগরিক অবকাঠামো",
-    subtitle: "Post-Fossil Urban Grids, Passive Thermal Architecture, and Sovereign Transition Finance",
-    subtitleBn: "জীবাশ্ম-পরবর্তী নগর গ্রিড, প্যাসিভ থার্মাল স্থাপত্য ও টেকসই রূপান্তর অর্থায়ন",
+    code: "FRAMEWORK IV · URBAN & CIVIC SYSTEMS",
+    title: "Zero-Carbon Urban & Hydrogen Smart Cities",
+    titleBn: "জিরো-কার্বন নগর ও হাইড্রোজেন স্মার্ট সিটি",
+    subtitle: "Hydrogen in Residential Heating, Microgrids, Passive Architecture & Sovereign Finance",
+    subtitleBn: "আবাসিক ও বাণিজ্যিক জ্বালানি, হাইড্রোজেন মাইক্রোগ্রিড এবং জিরো-কার্বন স্মার্ট সিটি",
     domain: "Decarbonized Infrastructure",
     domainBn: "জিরো-কার্বন অবকাঠামো",
+    image: "/images/russell/urban-hydrogen-cities.jpg",
     summary:
-      "Integrates utility-scale renewable microgrids, low-clinker green cement metallurgy, and blended sovereign climate finance into an actionable urban blueprint for densely populated Asian metropolises.",
+      "Integrates fuel-cell microgrids, CHP systems, zero-carbon urban districts, and blended sovereign climate finance into a resilient civic blueprint for high-density Asian metropolises.",
     summaryBn:
-      "ঘনবসতিপূর্ণ এশীয় মহানগরগুলোর জন্য নবায়নযোগ্য মাইক্রোগ্রিড, গ্রিন সিমেন্ট ও রাষ্ট্রীয় জলবায়ু অর্থায়নের সমন্বিত নগর অবকাঠামো নকশা।",
+      "ফুয়েল-সেল মাইক্রোগ্রিড, সিএইচপি (CHP) সিস্টেম, জিরো-কার্বন নগর জেলা এবং টেকসই অর্থায়নের সমন্বয়ে ঘনবসতিপূর্ণ এশীয় মহানগরগুলোর জন্য পূর্ণাঙ্গ নগর অবকাঠামো নকশা।",
     coreThesis:
-      "Developing nations must not replicate the 20th-century carbon-heavy concrete sprawl only to retrofit it at triple cost. Leapfrogging directly to circular zero-carbon civic infrastructure is both economically cheaper and climatically imperative.",
+      "Developing nations must leapfrog 20th-century carbon-heavy urban sprawl directly into hydrogen-integrated microgrids and passive zero-carbon civic architecture.",
     coreThesisBn:
-      "উন্নয়নশীল দেশগুলোর উচিত নয় বিংশ শতাব্দীর কার্বন-ভারী নগর কাঠামো অনুকরণ করা; বরং সরাসরি জিরো-কার্বন ও চক্রাকার নাগরিক অবকাঠামোয় উত্তরণই অর্থনৈতিক ও পরিবেশগতভাবে শ্রেষ্ঠ।",
+      "উন্নয়নশীল দেশগুলোর উচিত বিংশ শতাব্দীর কার্বন-ভারী নগর কাঠামো এড়িয়ে সরাসরি হাইড্রোজেন-সমন্বিত মাইক্রোগ্রিড ও জিরো-কার্বন নাগরিক অবকাঠামোয় উত্তরণ ঘটানো।",
     keyPillars: [
       {
-        label: "Bi-Directional Municipal Microgrids",
-        detail: "AI-balanced neighborhood storage pools with islanding resilience against extreme monsoon and cyclone disruptions.",
-        detailBn: "দুর্যোগ-সহনশীল দ্বিমুখী নগর মাইক্রোগ্রিড ও স্থানীয় শক্তি সংরক্ষণ ব্যবস্থা।",
+        label: "Fuel-Cell Microgrids & Urban CHP",
+        detail: "Decentralized hydrogen-powered district electricity and thermal networks with monsoon-resilient islanding.",
+        detailBn: "দুর্যোগ-সহনশীল ফুয়েল-সেল মাইক্রোগ্রিড ও বিকেন্দ্রীভূত নগর জ্বালানি ব্যবস্থা।",
       },
       {
         label: "Low-Embodied-Carbon Materials",
         detail: "Substitution protocols utilizing geopolymers, slag-blended binders, and hydrogen-reduced green structural steel.",
-        detailBn: "জিওপলিমার ও গ্রিন হাইড্রোজেন-ভিত্তিক ইস্পাত ব্যবহারের নির্মাণ প্রটোকল।",
+        detailBn: "জিওপলিমার ও হাইড্রোজেন-ভিত্তিক ইস্পাত ব্যবহারের নির্মাণ প্রটোকল।",
       },
       {
         label: "Sovereign Green Sukuk & Transition Bonds",
-        detail: "Legal structuring for transparent, audit-verified infrastructure debt backed by verified emissions avoidance.",
-        detailBn: "স্বচ্ছ ও নিরীক্ষিত গ্রিন বন্ড এবং টেকসই অবকাঠামো অর্থায়নের আইনি কাঠামো।",
+        detail: "Legal structuring for transparent, audit-verified urban infrastructure debt backed by verified emissions avoidance.",
+        detailBn: "স্বচ্ছ ও নিরীক্ষিত গ্রিন বন্ড এবং টেকসই নগর অবকাঠামো অর্থায়নের আইনি কাঠামো।",
       },
     ],
     metrics: [
       { value: "-64%", label: "Embodied Carbon" },
       { value: "40+ Yr", label: "Asset Horizon" },
-      { value: "Tier-1", label: "Climate Resilience" },
+      { value: "Tier-1", label: "Urban Resilience" },
     ],
     diagramType: "infrastructure",
     citationsCount: "Adopted as conceptual framework in municipal resilience dialogues",
@@ -169,31 +318,32 @@ export const researchFrameworks: ResearchFramework[] = [
   },
   {
     id: "advanced-mineral-processing",
-    code: "FRAMEWORK IV · CRITICAL METALLURGY",
-    title: "Advanced Mineral Processing & Circular Metallurgy",
-    titleBn: "উন্নত খনিজ প্রক্রিয়াজাতকরণ ও চক্রাকার ধাতুবিদ্যা",
-    subtitle: "Clean Hydrometallurgy, Rare-Earth Stewardship, and Ethical Resource Sovereignty",
-    subtitleBn: "পরিচ্ছন্ন হাইড্রোমেটালার্জি, বিরল খনিজ ব্যবস্থাপনা ও নৈতিক সম্পদ সার্বভৌমত্ব",
+    code: "FRAMEWORK V · NANOMATERIALS & METALLURGY",
+    title: "Nanomaterials, Catalysts & Circular Metallurgy",
+    titleBn: "ন্যানোম্যাটেরিয়ালস, ক্যাটালিস্ট ও চক্রাকার ধাতুবিদ্যা",
+    subtitle: "Overcoming Critical Mineral Bottlenecks in the Green & Pink Hydrogen Economy",
+    subtitleBn: "হাইড্রোজেন অর্থনীতিতে ক্রিটিক্যাল খনিজ সীমাবদ্ধতা উত্তরণ ও পরিচ্ছন্ন ধাতুবিদ্যা",
     domain: "Metallurgy & Resource Law",
     domainBn: "ধাতুবিদ্যা ও খনিজ আইন",
+    image: "/images/russell/nanomaterials-metallurgy.jpg",
     summary:
-      "Bridges metallurgical engineering with international mineral law—proposing closed-loop bio-hydrometallurgical extraction and transparent host-state royalty treaties for lithium, cobalt, rare earths, and coastal heavy mineral sands.",
+      "Unites 2D graphene nanomaterials, earth-abundant hydrogen catalysts, closed-loop hydrometallurgy, and ethical host-state mineral treaties to break platinum-group metal bottlenecks.",
     summaryBn:
-      "ধাতুবিদ্যা প্রকৌশল ও আন্তর্জাতিক খনিজ আইনের মেলবন্ধন—যা লিথিয়াম, কোবাল্ট, বিরল খনিজ এবং উপকূলীয় ভারী খনিজ বালির পরিবেশবান্ধব নিষ্কাশন ও ন্যায্য রাষ্ট্রীয় রয়্যালটি চুক্তির রূপরেখা দেয়।",
+      "টু-ডি গ্রাফিন ন্যানোম্যাটেরিয়াল, বিকল্প হাইড্রোজেন ক্যাটালিস্ট, ক্লোজড-লুপ হাইড্রোমেটালার্জি এবং নৈতিক খনিজ চুক্তির সমন্বয়ে প্লাটিনাম-নির্ভরতা দূর করার বৈজ্ঞানিক ও আইনি মডেল।",
     coreThesis:
-      "The green transition risks trading fossil colonialism for critical-mineral colonialism unless metallurgical innovation is paired with enforceable host-country beneficiation law.",
+      "Scaling both Green and Pink Hydrogen to terawatt levels requires nanomaterials that replace scarce iridium and platinum—paired with fair mineral sovereignty laws.",
     coreThesisBn:
-      "খনিজ প্রক্রিয়াজাতকরণ প্রযুক্তি ও ন্যায্য জাতীয় আইনি সুরক্ষা ছাড়া সবুজ জ্বালানি রূপান্তর নতুন ধরনের 'খনিজ উপনিবেশবাদ' তৈরি করতে পারে।",
+      "গ্রিন ও পিংক হাইড্রোজেনকে টেরাওয়াট পর্যায়ে নিতে হলে বিরল প্লাটিনাম-ইরিডিয়ামের বিকল্প ন্যানো-ক্যাটালিস্ট এবং ন্যায্য খনিজ সার্বভৌমত্ব আইন অপরিহার্য।",
     keyPillars: [
+      {
+        label: "Non-Precious Nanostructured Catalysts & Graphene",
+        detail: "2D graphene-supported transition-metal catalysts slashing electrolyzer precious-metal loadings by over 80%.",
+        detailBn: "গ্রাফিন-ভিত্তিক ন্যানো-ক্যাটালিস্টের মাধ্যমে ব্যয়বহুল ধাতুর ব্যবহার ৮০% এর বেশি হ্রাস।",
+      },
       {
         label: "Zero-Liquid-Discharge Hydrometallurgy",
         detail: "Selective solvent and bio-leaching pathways reducing freshwater consumption by over 70% in mineral beneficiation.",
         detailBn: "খনিজ পরিশোধনে ৭০% এর বেশি মিঠা পানি সাশ্রয়কারী ক্লোজড-লুপ হাইড্রোমেটালার্জি।",
-      },
-      {
-        label: "Coastal Heavy Mineral Sands Valorization",
-        detail: "High-purity separation of ilmenite, rutile, zircon, and monazite without coastal ecological degradation.",
-        detailBn: "উপকূলীয় বাস্তুতন্ত্র রক্ষা করে ইলমেনাইট, রুটাইল ও জিরকন পরিশোধন মডেল।",
       },
       {
         label: "Resource Sovereignty Contract Clauses",
@@ -202,7 +352,7 @@ export const researchFrameworks: ResearchFramework[] = [
       },
     ],
     metrics: [
-      { value: "72%", label: "Water Reduction" },
+      { value: "-80%", label: "PGM Catalyst Cut" },
       { value: "94%", label: "Metal Recovery" },
       { value: "ISO-Ready", label: "Traceability Model" },
     ],
@@ -218,13 +368,13 @@ export const policyWhitepapers: PolicyWhitepaper[] = [
     refCode: "WP-2026-01",
     title: "Sovereign Energy Transition in Emerging Deltas: From LNG Volatility to Green Hydrogen Corridors",
     titleBn: "উদীয়মান বদ্বীপ অর্থনীতিতে সার্বভৌম জ্বালানি রূপান্তর: এলএনজি অস্থিরতা থেকে গ্রিন হাইড্রোজেন করিডোর",
-    category: "Energy Transition & Macroeconomics",
-    categoryBn: "জ্বালানি রূপান্তর ও সামষ্টিক অর্থনীতি",
+    category: "Green Hydrogen & Macroeconomics",
+    categoryBn: "গ্রিন হাইড্রোজেন ও সামষ্টিক অর্থনীতি",
     publishedDate: "October 2026",
     pages: 28,
     readTime: "18 min brief",
     abstract:
-      "Examines the balance-of-payments vulnerability caused by imported fossil fuels in South Asian delta economies and lays out a staged 15-year statutory and engineering pathway toward domestic renewable base-load, grid modernization, and coastal green hydrogen hubs.",
+      "Examines the balance-of-payments vulnerability caused by imported fossil fuels in South Asian delta economies and lays out a staged 15-year statutory and engineering pathway toward domestic renewable base-load and coastal Green Hydrogen hubs (including the 200 MW Rupsha River model).",
     abstractBn:
       "দক্ষিণ এশিয়ার বদ্বীপ অর্থনীতিতে আমদানিকৃত জীবাশ্ম জ্বালানিজনিত বৈদেশিক মুদ্রার ঝুঁকি বিশ্লেষণ করে এবং ১৫ বছর মেয়াদী নবায়নযোগ্য গ্রিড ও উপকূলীয় গ্রিন হাইড্রোজেন হাবের আইনি ও কারিগরি রোডম্যাপ তুলে ধরে।",
     keyRecommendations: [
@@ -236,21 +386,60 @@ export const policyWhitepapers: PolicyWhitepaper[] = [
     sections: [
       {
         heading: "1. Executive Diagnosis: The Imported Hydrocarbon Trap",
-        body: "Between 2021 and 2026, spot LNG volatility exposed a structural flaw across rapidly industrializing Asian economies: fiscal sovereignty cannot coexist with unhedged dependence on imported thermal fuels. Every 15% upward shock in global gas prices drains foreign exchange reserves, inflates domestic power tariffs, and suppresses industrial competitiveness. A genuine transition is therefore not merely an environmental obligation—it is a macroeconomic survival imperative.",
+        body: "Between 2021 and 2026, spot LNG volatility exposed a structural flaw across rapidly industrializing Asian economies: fiscal sovereignty cannot coexist with unhedged dependence on imported thermal fuels. Every 15% upward shock in global gas prices drains foreign exchange reserves, inflates domestic power tariffs, and suppresses industrial competitiveness.",
       },
       {
         heading: "2. The Three-Phase Technical Architecture (2026–2040)",
-        body: "Phase I (2026–2030) focuses on grid digitization, transmission loss elimination, utility-scale solar-plus-BESS integration, and renegotiating inflexible power purchase clauses. Phase II (2030–2035) commissions modular coastal electrolysis clusters powered by hybrid offshore wind and solar corridors to decarbonize domestic fertilizer (urea/ammonia) and steel production. Phase III (2035–2040) links regional HVDC cross-border transmission lines with Bhutanese and Nepalese hydropower to form a resilient South Asian Clean Energy Pool.",
+        body: "Phase I (2026–2030) focuses on grid digitization, utility-scale solar-plus-BESS integration, and renegotiating inflexible power purchase clauses. Phase II (2030–2035) commissions modular riverine and coastal Green Hydrogen electrolysis clusters (such as the 200 MW Rupsha River facility) to decarbonize domestic urea/ammonia and steel production.",
       },
       {
         heading: "3. Legal & Treaty Instruments for Investors",
-        body: "Private global capital does not hesitate because of technology risk; it hesitates because of regulatory ambiguity. This policy brief supplies model statutory language for Clean Power Purchase Agreements (C-PPAs), sovereign guarantee caps, international arbitration neutrality (UNCITRAL / ICSID balanced clauses), and transparent tariff indexation.",
+        body: "Supplies model statutory language for Clean Power Purchase Agreements (C-PPAs), sovereign guarantee caps, international arbitration neutrality, and transparent tariff indexation.",
       },
     ],
     citationApa:
-      "Russell, M. M. K. (2026). Sovereign Energy Transition in Emerging Deltas: From LNG Volatility to Green Hydrogen Corridors (Policy Brief No. WP-2026-01). Russell Institute of Energy Law & Civilization.",
-    citationBibtex: `@techreport{russell2026sovereign,\n  author = {Russell, Mohammad Mostafa Kamal},\n  title = {Sovereign Energy Transition in Emerging Deltas: From LNG Volatility to Green Hydrogen Corridors},\n  institution = {Russell Institute of Energy Law \\& Civilization},\n  number = {WP-2026-01},\n  year = {2026}\n}`,
+      "Russell, M. M. K. (2026). Sovereign Energy Transition in Emerging Deltas: From LNG Volatility to Green Hydrogen Corridors (Policy Brief No. WP-2026-01). Power Energy International Research Centre.",
+    citationBibtex: `@techreport{russell2026sovereign,\n  author = {Russell, Mohammad Mostafa Kamal},\n  title = {Sovereign Energy Transition in Emerging Deltas: From LNG Volatility to Green Hydrogen Corridors},\n  institution = {Power Energy International Research Centre},\n  number = {WP-2026-01},\n  year = {2026}\n}`,
     audience: ["Energy Ministries", "Development Banks", "Policy Journalists", "Energy Researchers"],
+  },
+  {
+    id: "wp-2026-05",
+    refCode: "WP-2026-05",
+    title: "Pink Hydrogen & Nuclear-Hydrogen Synergy: Statutory & Engineering Blueprint for SMR-Coupled HTSE",
+    titleBn: "পিংক হাইড্রোজেন ও পারমাণবিক-হাইড্রোজেন সমন্বয়: SMR-সংযুক্ত HTSE-এর আইনি ও প্রকৌশল রূপরেখা",
+    category: "Pink Hydrogen & Nuclear Governance",
+    categoryBn: "পিংক হাইড্রোজেন ও পারমাণবিক শাসনব্যবস্থা",
+    publishedDate: "November 2026",
+    pages: 32,
+    readTime: "20 min brief",
+    abstract:
+      "Articulates the dual-track hydrogen policy imperative—demonstrating how Pink Hydrogen produced via Small Modular Reactors (SMRs) and High-Temperature Steam Electrolysis complements renewable Green Hydrogen by delivering 24/7 baseload industrial hydrogen.",
+    abstractBn:
+      "দ্বৈত হাইড্রোজেন নীতির অপরিহার্যতা ব্যাখ্যা করে দেখায় যে কীভাবে স্মল মডুলার রিঅ্যাক্টর (SMR) ও উচ্চ-তাপমাত্রার বাষ্প ইলেকট্রোলাইসিসের মাধ্যমে উৎপাদিত পিংক হাইড্রোজেন গ্রিন হাইড্রোজেনের পরিপূরক হিসেবে ২৪/৭ নিরবচ্ছিন্ন শিল্প শক্তি নিশ্চিত করে।",
+    keyRecommendations: [
+      "Formally classify Green Hydrogen and Pink Hydrogen as co-equal zero-carbon industrial carriers in national hydrogen statutes.",
+      "Co-locate High-Temperature Steam Electrolysis (HTSE) modules adjacent to existing and planned nuclear thermal power parks.",
+      "Adopt harmonized IAEA-aligned dual safety licensing for nuclear process-heat transfer loops.",
+      "Deploy Pink Hydrogen output directly into continuous 24/7 green steel (H2-DRI) and synthetic aviation fuel refineries.",
+    ],
+    sections: [
+      {
+        heading: "1. Why a Dual Hydrogen Strategy (Green + Pink) Is Essential",
+        body: "Land-constrained, densely populated economies cannot rely exclusively on vast solar fields to meet 24/7 heavy industrial hydrogen loads. Pairing renewable Green Hydrogen with high-capacity-factor nuclear Pink Hydrogen solves seasonal intermittency while minimizing land competition with agriculture.",
+      },
+      {
+        heading: "2. Thermodynamic Advantage of Nuclear-Coupled HTSE",
+        body: "By feeding 750–850°C reactor steam directly into Solid Oxide Electrolyzer Cells (SOECs), part of the water-splitting Gibbs free energy is supplied thermally rather than electrically—slashing electricity demand per kilogram of hydrogen by up to 28% and achieving 90%+ annual plant utilization.",
+      },
+      {
+        heading: "3. Regulatory & Nuclear Liability Harmonization",
+        body: "Establishes a clear statutory perimeter separating nuclear island safety governance under IAEA protocols from downstream industrial hydrogen purification, compression, and pipeline transport.",
+      },
+    ],
+    citationApa:
+      "Russell, M. M. K. (2026). Pink Hydrogen & Nuclear-Hydrogen Synergy: Statutory & Engineering Blueprint for SMR-Coupled HTSE (Policy Brief No. WP-2026-05). Power Energy International Research Centre.",
+    citationBibtex: `@techreport{russell2026pinkhydrogen,\n  author = {Russell, Mohammad Mostafa Kamal},\n  title = {Pink Hydrogen \\& Nuclear-Hydrogen Synergy: Statutory \\& Engineering Blueprint for SMR-Coupled HTSE},\n  institution = {Power Energy International Research Centre},\n  number = {WP-2026-05},\n  year = {2026}\n}`,
+    audience: ["Nuclear & Energy Regulators", "Heavy Industry", "SMR Developers", "Policy Scholars"],
   },
   {
     id: "wp-2026-02",
@@ -274,20 +463,16 @@ export const policyWhitepapers: PolicyWhitepaper[] = [
     sections: [
       {
         heading: "1. The New Geopolitics of Carbon Tariffs",
-        body: "Carbon is no longer an externality; it has become a border-enforced trade currency. Under the EU CBAM and emerging UK, Japanese, and North American equivalents, exporters from developing nations face an unprecedented choice: either pay carbon border tariffs into foreign treasuries, or establish credible domestic carbon pricing and decarbonization registries that retain fiscal value at home.",
+        body: "Carbon is no longer an externality; it has become a border-enforced trade currency. Exporters from developing nations must establish credible domestic carbon pricing and decarbonization registries that retain fiscal value at home.",
       },
       {
         heading: "2. Designing a Credible National Carbon Registry",
-        body: "A trustworthy carbon market rests on three pillars: verifiable Measurement, Reporting, and Verification (MRV), immutable digital registry auditing to prevent double-counting under Article 6 of the Paris Agreement, and independent judicial oversight to adjudicate credit disputes.",
-      },
-      {
-        heading: "3. Protecting Industrial Employment During Decarbonization",
-        body: "A socially just carbon economy must pair price signals with transition rebates. By channeling revenues into rooftop industrial solar, waste-heat recovery, and energy-efficiency upgrades, exporting factories lower both their carbon intensity and their unit operating costs.",
+        body: "A trustworthy carbon market rests on verifiable MRV, immutable digital registry auditing under Article 6 of the Paris Agreement, and independent judicial oversight.",
       },
     ],
     citationApa:
-      "Russell, M. M. K. (2026). Architecture of a Domestic Carbon Economy: Pricing, CBAM Readiness & Industrial Competitiveness (Policy Brief No. WP-2026-02). Russell Institute of Energy Law & Civilization.",
-    citationBibtex: `@techreport{russell2026carbon,\n  author = {Russell, Mohammad Mostafa Kamal},\n  title = {Architecture of a Domestic Carbon Economy: Pricing, CBAM Readiness \\& Industrial Competitiveness},\n  institution = {Russell Institute of Energy Law \\& Civilization},\n  number = {WP-2026-02},\n  year = {2026}\n}`,
+      "Russell, M. M. K. (2026). Architecture of a Domestic Carbon Economy: Pricing, CBAM Readiness & Industrial Competitiveness (Policy Brief No. WP-2026-02). Power Energy International Research Centre.",
+    citationBibtex: `@techreport{russell2026carbon,\n  author = {Russell, Mohammad Mostafa Kamal},\n  title = {Architecture of a Domestic Carbon Economy: Pricing, CBAM Readiness \\& Industrial Competitiveness},\n  institution = {Power Energy International Research Centre},\n  number = {WP-2026-02},\n  year = {2026}\n}`,
     audience: ["Trade Ministries", "Export Industries", "Climate Economists", "ESG Analysts"],
   },
   {
@@ -312,54 +497,16 @@ export const policyWhitepapers: PolicyWhitepaper[] = [
     sections: [
       {
         heading: "1. The Asymmetric Legacy of 20th-Century Energy Treaties",
-        body: "Mid-20th-century petroleum concessions and bilateral investment treaties were drafted to shield extractive multinational capital from sudden nationalization. In the 21st century, those same rigid stabilization clauses are increasingly weaponized to deter states from phasing out coal or revising unjust power tariffs—creating a 'regulatory chill' across the Global South.",
+        body: "Rigid freezing stabilization clauses drafted decades ago are increasingly invoked to deter sovereign states from phasing out coal or revising inequitable power tariffs.",
       },
       {
         heading: "2. Principles of Balanced Post-Fossil Energy Jurisprudence",
-        body: "True legal predictability benefits both sovereign states and conscientious clean-energy investors. By distinguishing opportunistic expropriation from transparent, scientifically grounded decarbonization policy, modern energy treaties can lower the cost of green capital without compromising public welfare.",
-      },
-      {
-        heading: "3. Model Dispute Resolution Protocol",
-        body: "Provides an annex of five model treaty articles covering force majeure in extreme climate events, technology transfer obligations, local content transparency, and tiered mediation prior to international arbitration.",
+        body: "Distinguishing opportunistic expropriation from transparent, scientifically grounded decarbonization policy lowers green capital costs without compromising public welfare.",
       },
     ],
     citationApa:
-      "Russell, M. M. K. (2026). Reforming International Energy Law: Equitable Stabilization Clauses & Post-ECT Dispute Governance (Policy Brief No. WP-2026-03). Russell Institute of Energy Law & Civilization.",
-    citationBibtex: `@techreport{russell2026energylaw,\n  author = {Russell, Mohammad Mostafa Kamal},\n  title = {Reforming International Energy Law: Equitable Stabilization Clauses \\& Post-ECT Dispute Governance},\n  institution = {Russell Institute of Energy Law \\& Civilization},\n  number = {WP-2026-03},\n  year = {2026}\n}`,
+      "Russell, M. M. K. (2026). Reforming International Energy Law: Equitable Stabilization Clauses & Post-ECT Dispute Governance (Policy Brief No. WP-2026-03). Power Energy International Research Centre.",
+    citationBibtex: `@techreport{russell2026energylaw,\n  author = {Russell, Mohammad Mostafa Kamal},\n  title = {Reforming International Energy Law: Equitable Stabilization Clauses \\& Post-ECT Dispute Governance},\n  institution = {Power Energy International Research Centre},\n  number = {WP-2026-03},\n  year = {2026}\n}`,
     audience: ["International Arbitrators", "Legal Scholars", "Sovereign Negotiators", "Law Faculties"],
-  },
-  {
-    id: "wp-2025-04",
-    refCode: "WP-2025-04",
-    title: "Critical Minerals, Circular Metallurgy & Strategic Resource Governance for the Net-Zero Era",
-    titleBn: "নেট-জিরো যুগে ক্রিটিক্যাল মিনারেলস, চক্রাকার ধাতুবিদ্যা ও কৌশলগত সম্পদ শাসন",
-    category: "Mineral Policy & Metallurgy",
-    categoryBn: "খনিজ নীতি ও ধাতুবিদ্যা",
-    publishedDate: "December 2025",
-    pages: 26,
-    readTime: "16 min brief",
-    abstract:
-      "Maps global supply bottlenecks in rare earths, copper, lithium, and titanium-bearing sands, pairing clean hydrometallurgical recovery with enforceable resource-governance compacts.",
-    abstractBn:
-      "বিরল খনিজ, কপার ও লিথিয়ামের বৈশ্বিক সরবরাহ সংকট বিশ্লেষণ করে পরিচ্ছন্ন হাইড্রোমেটালার্জি ও স্বচ্ছ খনিজ শাসনব্যবস্থার সুপারিশমালা তুলে ধরে।",
-    keyRecommendations: [
-      "Mandate minimum 35% secondary urban-mining recycling targets for batteries and grid transformers by 2035.",
-      "Require domestic intermediate refining milestones in all new mineral licensing agreements.",
-      "Deploy digital chain-of-custody passports verifying zero toxic tailings discharge.",
-    ],
-    sections: [
-      {
-        heading: "1. The Material Reality of Decarbonization",
-        body: "A renewable civilization is not dematerialized; it shifts civilizational dependence from continuous fossil fuel combustion to durable mineral capital. Wind turbines, electrolyzers, HVDC cables, and solid-state storage demand unprecedented quantities of refined critical metals.",
-      },
-      {
-        heading: "2. Metallurgical Innovation as Geopolitical De-Risking",
-        body: "Closed-loop hydrometallurgy and selective bio-extraction allow low-grade ores and industrial waste streams to yield high-purity metals without acid-mine drainage or thermal smelting emissions.",
-      },
-    ],
-    citationApa:
-      "Russell, M. M. K. (2025). Critical Minerals, Circular Metallurgy & Strategic Resource Governance for the Net-Zero Era (Policy Brief No. WP-2025-04). Russell Institute of Energy Law & Civilization.",
-    citationBibtex: `@techreport{russell2025minerals,\n  author = {Russell, Mohammad Mostafa Kamal},\n  title = {Critical Minerals, Circular Metallurgy \\& Strategic Resource Governance for the Net-Zero Era},\n  institution = {Russell Institute of Energy Law \\& Civilization},\n  number = {WP-2025-04},\n  year = {2025}\n}`,
-    audience: ["Metallurgical Engineers", "Mining Regulators", "Industrial Strategists"],
   },
 ];

@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Clock, Headphones, ArrowRight, ArrowUpRight, Languages } from "lucide-react";
 import { useSite } from "@/context/SiteContext";
 import { essays, ESSAY_CATEGORIES, type EssayCategory } from "@/data/essays";
@@ -48,8 +49,8 @@ export function EssaysSection({ compact = false }: { compact?: boolean }) {
               }`}
             >
               {lang === "bn"
-                ? "দৈনন্দিন ক্ষণস্থায়ী পোস্ট নয়—প্রতিটি প্রবন্ধ দীর্ঘ গবেষণালব্ধ, সমান্তরালভাবে ইংরেজি ও প্রমিত বাংলায় পাঠযোগ্য এবং অডিও শোনার সুবিধাসম্পন্ন।"
-                : "Unhurried, evergreen inquiries organized across four intellectual pillars—available in parallel English and Standard Bengali editions with built-in audio narration."}
+                ? "প্রতিটি অধ্যায় ও প্রবন্ধের সাথে লেখকের প্রাসঙ্গিক আলোকচিত্র, ইংরেজি ও প্রমিত বাংলা সংস্করণ এবং অডিও শোনার সুবিধা।"
+                : "Unhurried evergreen inquiries organized across four intellectual pillars—featuring author chapter photography, parallel English & Standard Bengali editions, and built-in audio narration."}
             </p>
           </div>
 
@@ -59,7 +60,7 @@ export function EssaysSection({ compact = false }: { compact?: boolean }) {
               <button
                 type="button"
                 onClick={() => setLang("en")}
-                className={`inline-flex items-center gap-1.5 rounded-[2px] px-3.5 py-2 text-xs font-semibold transition ${
+                className={`inline-flex cursor-pointer items-center gap-1.5 rounded-[2px] px-3.5 py-2 text-xs font-semibold transition ${
                   lang === "en"
                     ? "bg-navy-deep text-gold-bright shadow-xs"
                     : "text-navy-slate hover:text-navy-deep"
@@ -71,7 +72,7 @@ export function EssaysSection({ compact = false }: { compact?: boolean }) {
               <button
                 type="button"
                 onClick={() => setLang("bn")}
-                className={`inline-flex items-center gap-1.5 rounded-[2px] px-3.5 py-2 font-editorial-bn text-xs font-semibold transition ${
+                className={`inline-flex cursor-pointer items-center gap-1.5 rounded-[2px] px-3.5 py-2 font-editorial-bn text-xs font-semibold transition ${
                   lang === "bn"
                     ? "bg-navy-deep text-gold-bright shadow-xs"
                     : "text-navy-slate hover:text-navy-deep"
@@ -97,7 +98,7 @@ export function EssaysSection({ compact = false }: { compact?: boolean }) {
           <button
             type="button"
             onClick={() => setSelectedCategory("All")}
-            className={`rounded-sm border px-4 py-3 text-left transition ${
+            className={`cursor-pointer rounded-sm border px-4 py-3 text-left transition ${
               selectedCategory === "All"
                 ? "border-navy-deep bg-navy-deep text-cream shadow-sm"
                 : "border-border-hairline bg-cream/70 text-navy-deep hover:border-gold-sovereign"
@@ -123,7 +124,7 @@ export function EssaysSection({ compact = false }: { compact?: boolean }) {
                 key={cat.id}
                 type="button"
                 onClick={() => setSelectedCategory(cat.id)}
-                className={`rounded-sm border px-4 py-3 text-left transition ${
+                className={`cursor-pointer rounded-sm border px-4 py-3 text-left transition ${
                   active
                     ? "border-navy-deep bg-navy-deep text-cream shadow-sm"
                     : "border-border-hairline bg-cream/70 text-navy-deep hover:border-gold-sovereign"
@@ -148,11 +149,11 @@ export function EssaysSection({ compact = false }: { compact?: boolean }) {
           })}
         </div>
 
-        {/* Featured Lead Essay */}
+        {/* Featured Lead Essay with Dr. Russell's Chapter Photo */}
         {featuredEssay && (
           <article className="editorial-frame mt-10 overflow-hidden rounded-sm border border-border-strong bg-cream shadow-md transition hover:border-gold-sovereign">
             <div className="grid lg:grid-cols-12">
-              <div className="p-7 sm:p-10 lg:col-span-8">
+              <div className="p-7 sm:p-10 lg:col-span-7">
                 <div className="flex flex-wrap items-center gap-3 text-xs">
                   <span className="rounded-sm bg-navy-deep px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-gold-bright">
                     {lang === "bn" ? "নির্বাচিত মূল প্রবন্ধ" : "FEATURED EVERGREEN ESSAY"}
@@ -218,35 +219,26 @@ export function EssaysSection({ compact = false }: { compact?: boolean }) {
                 </div>
               </div>
 
-              {/* Right Editorial Epigraph Panel */}
-              <div className="navy-blueprint flex flex-col justify-between border-t border-gold-sovereign/30 p-7 text-cream lg:col-span-4 lg:border-l lg:border-t-0">
-                <div>
+              {/* Right Featured Photo + Epigraph Panel */}
+              <div className="navy-blueprint flex flex-col justify-between border-t border-gold-sovereign/30 text-cream lg:col-span-5 lg:border-l lg:border-t-0">
+                <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-gold-bright/25">
+                  <Image
+                    src={featuredEssay.coverImage}
+                    alt={featuredEssay.coverAlt}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 520px"
+                    className="object-cover object-top"
+                  />
+                </div>
+                <div className="p-6">
                   <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-gold-bright">
                     {featuredEssay.number} · BILINGUAL EDITION
                   </p>
-                  <p className="mt-4 font-editorial-display text-xl italic leading-relaxed text-cream/90">
+                  <p className="mt-2.5 font-editorial-display text-lg italic leading-relaxed text-cream/90">
                     &ldquo;
                     {featuredEssay.epigraph?.text ??
                       "True scholarship builds bridges between physical reality, moral law, and the human spirit."}
                     &rdquo;
-                  </p>
-                  {featuredEssay.epigraph && (
-                    <p className="mt-2 text-xs text-gold-bright/85">
-                      — {featuredEssay.epigraph.author}
-                    </p>
-                  )}
-                </div>
-
-                <div className="mt-6 border-t border-gold-bright/20 pt-4">
-                  <p className="text-[10px] uppercase tracking-[0.18em] text-cream/60">
-                    {lang === "bn" ? "ইংরেজি শিরোনাম" : "Parallel Bengali Title"}
-                  </p>
-                  <p
-                    className={`mt-1 text-sm text-cream/90 ${
-                      lang === "bn" ? "font-editorial-body italic" : "font-editorial-bn"
-                    }`}
-                  >
-                    {lang === "bn" ? featuredEssay.title : featuredEssay.titleBn}
                   </p>
                 </div>
               </div>
@@ -254,44 +246,60 @@ export function EssaysSection({ compact = false }: { compact?: boolean }) {
           </article>
         )}
 
-        {/* Remaining Evergreen Essays Grid */}
-        <div className="mt-8 grid gap-6 md:grid-cols-2">
+        {/* Remaining Evergreen Essays Grid — Every Essay Paired with Dr. Russell's Curated Photo */}
+        <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {displayedRemaining.map((essay) => (
             <article
               key={essay.slug}
-              className="editorial-frame group flex flex-col justify-between rounded-sm border border-border-hairline bg-cream/75 p-6 transition hover:-translate-y-0.5 hover:border-gold-sovereign/75 hover:bg-cream hover:shadow-lg"
+              className="editorial-frame group flex flex-col justify-between overflow-hidden rounded-sm border border-border-hairline bg-cream/75 transition hover:-translate-y-0.5 hover:border-gold-sovereign/75 hover:bg-cream hover:shadow-lg"
             >
               <div>
-                <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                {/* Essay Chapter Image */}
+                <Link
+                  href={`/essays/${essay.slug}`}
+                  className="relative block aspect-[4/3] w-full overflow-hidden border-b border-border-hairline bg-navy-deep"
+                >
+                  <Image
+                    src={essay.coverImage}
+                    alt={essay.coverAlt}
+                    fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 400px"
+                    className="object-cover object-[50%_20%] transition-transform duration-700 group-hover:scale-[1.04]"
+                  />
+                  <span className="absolute left-3 top-3 rounded-sm border border-gold-bright/40 bg-navy-deep/85 px-2 py-0.5 font-mono text-[10px] font-semibold text-gold-bright backdrop-blur-xs">
+                    {essay.number}
+                  </span>
+                </Link>
+
+                <div className="p-5">
                   <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-gold-sovereign">
                     {lang === "bn" ? essay.categoryBn : essay.category}
                   </span>
-                  <span className="font-mono text-[11px] text-navy-muted">{essay.number}</span>
-                </div>
 
-                <Link href={`/essays/${essay.slug}`} className="block">
-                  <h3
-                    className={`mt-3 text-xl font-semibold leading-snug text-navy-deep transition group-hover:text-navy-royal ${
-                      lang === "bn"
-                        ? "font-editorial-bn text-lg sm:text-xl"
-                        : "font-editorial-display text-2xl"
+                  <Link href={`/essays/${essay.slug}`} className="block">
+                    <h3
+                      className={`mt-2 text-xl font-semibold leading-snug text-navy-deep transition group-hover:text-navy-royal ${
+                        lang === "bn"
+                          ? "font-editorial-bn text-lg"
+                          : "font-editorial-display text-2xl"
+                      }`}
+                    >
+                      {lang === "bn" ? essay.titleBn : essay.title}
+                    </h3>
+                  </Link>
+
+                  <p
+                    className={`mt-2.5 line-clamp-3 text-sm leading-relaxed text-navy-slate ${
+                      lang === "bn" ? "font-editorial-bn" : "font-editorial-body text-[15px]"
                     }`}
                   >
-                    {lang === "bn" ? essay.titleBn : essay.title}
-                  </h3>
-                </Link>
-
-                <p
-                  className={`mt-2.5 text-sm leading-relaxed text-navy-slate ${
-                    lang === "bn" ? "font-editorial-bn" : "font-editorial-body text-[15px]"
-                  }`}
-                >
-                  {lang === "bn" ? essay.excerptBn : essay.excerpt}
-                </p>
+                    {lang === "bn" ? essay.excerptBn : essay.excerpt}
+                  </p>
+                </div>
               </div>
 
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-border-hairline pt-4 text-xs">
-                <div className="flex items-center gap-4 text-navy-muted">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border-hairline px-5 py-3.5 text-xs">
+                <div className="flex items-center gap-3.5 text-navy-muted">
                   <span className="inline-flex items-center gap-1">
                     <Clock className="h-3.5 w-3.5 text-gold-sovereign" />
                     {lang === "bn" ? essay.readTimeLabelBn : essay.readTimeLabel}

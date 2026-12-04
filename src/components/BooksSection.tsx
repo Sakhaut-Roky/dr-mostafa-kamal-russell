@@ -197,8 +197,8 @@ export function BooksSection({ compact = false }: { compact?: boolean }) {
               <div className="absolute inset-0 bg-gradient-to-r from-navy-deep via-navy-deep/88 to-navy-deep/45" />
             </div>
 
-            <div className="relative z-10 flex flex-col justify-between gap-6 p-7 sm:p-10 lg:flex-row lg:items-end">
-              <div className="max-w-3xl">
+            <div className="relative z-10 flex flex-col justify-between gap-6 p-7 sm:p-10 lg:flex-row lg:items-center">
+              <div className="max-w-2xl">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-gold-bright">
                   {lang === "bn"
                     ? "০৪ · বুকস অ্যান্ড মনোগ্রাফস"
@@ -222,16 +222,40 @@ export function BooksSection({ compact = false }: { compact?: boolean }) {
                     ? "প্রতিটি বইয়ের ত্রিমাত্রিক (3D) কভার, মূল সারসংক্ষেপ, পূর্ণাঙ্গ সূচিপত্র এবং আন্তর্জাতিক প্ল্যাটফর্ম থেকে পাঠ ও সংগ্রহের লিংক।"
                     : "Explore each hardcover treatise in interactive 3D—complete with chapter-by-chapter table of contents, collector excerpts, and international library editions."}
                 </p>
+                {compact && (
+                  <Link
+                    href="/books"
+                    className="mt-5 inline-flex shrink-0 items-center gap-1.5 rounded-sm border border-gold-bright/50 bg-navy-deep/75 px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-gold-bright backdrop-blur-xs transition hover:bg-gold-bright hover:text-navy-deep"
+                  >
+                    <span>{lang === "bn" ? "পূর্ণাঙ্গ লাইব্রেরি" : "Full Digital Library"}</span>
+                    <ArrowUpRight className="h-4 w-4" />
+                  </Link>
+                )}
               </div>
-              {compact && (
-                <Link
-                  href="/books"
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-sm border border-gold-bright/50 bg-navy-deep/75 px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-gold-bright backdrop-blur-xs transition hover:bg-gold-bright hover:text-navy-deep"
-                >
-                  <span>{lang === "bn" ? "পূর্ণাঙ্গ লাইব্রেরি" : "Full Digital Library"}</span>
-                  <ArrowUpRight className="h-4 w-4" />
-                </Link>
-              )}
+
+              {/* Chapter 04 Author Portrait (P.O.L.Y.M.A.T.H.) */}
+              <div className="hidden shrink-0 items-center gap-4 rounded-sm border border-gold-bright/35 bg-navy-deep/80 p-3 backdrop-blur-md sm:flex">
+                <div className="relative h-28 w-22 overflow-hidden rounded-sm border border-gold-bright/50">
+                  <Image
+                    src="/images/russell/polymath-portrait.jpg"
+                    alt="Dr. Mohammad Mostafa Kamal Russell — Author & Polymath Portrait"
+                    fill
+                    sizes="90px"
+                    className="object-cover object-top"
+                  />
+                </div>
+                <div className="max-w-[170px] pr-1">
+                  <p className="font-mono text-[9.5px] uppercase tracking-[0.2em] text-gold-bright">
+                    AUTHOR &amp; EDITOR
+                  </p>
+                  <p className="mt-1 font-editorial-display text-lg font-semibold leading-tight text-cream">
+                    The Global Polymath
+                  </p>
+                  <p className="mt-1 text-[11px] leading-snug text-cream/70">
+                    4 Published Volumes · 3 Forthcoming Works
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
         </EditorialReveal>
