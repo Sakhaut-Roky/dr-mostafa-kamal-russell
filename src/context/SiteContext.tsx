@@ -42,14 +42,17 @@ export function SiteProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     if (typeof window === "undefined") return;
-    try {
-      const saved = window.localStorage.getItem("russell-lang");
-      if (saved === "bn" || saved === "en") {
-        setLangState(saved);
+    const frame = window.requestAnimationFrame(() => {
+      try {
+        const saved = window.localStorage.getItem("russell-lang");
+        if (saved === "bn" || saved === "en") {
+          setLangState(saved);
+        }
+      } catch {
+        // ignore
       }
-    } catch {
-      // ignore
-    }
+    });
+    return () => window.cancelAnimationFrame(frame);
   }, []);
 
   useEffect(() => {

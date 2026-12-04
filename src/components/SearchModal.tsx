@@ -106,12 +106,16 @@ export function SearchModal() {
   const [filter, setFilter] = useState<ResultKind | "All">("All");
   const inputRef = useRef<HTMLInputElement>(null);
 
+  const handleClose = () => {
+    setQuery("");
+    setFilter("All");
+    setSearchOpen(false);
+  };
+
   useEffect(() => {
     if (searchOpen) {
-      setTimeout(() => inputRef.current?.focus(), 40);
-    } else {
-      setQuery("");
-      setFilter("All");
+      const timer = setTimeout(() => inputRef.current?.focus(), 40);
+      return () => clearTimeout(timer);
     }
   }, [searchOpen]);
 
@@ -149,7 +153,7 @@ export function SearchModal() {
       aria-modal="true"
       aria-label="Global archive search"
       className="fixed inset-0 z-50 flex items-start justify-center bg-navy-deep/65 px-4 pt-16 backdrop-blur-xs sm:pt-24"
-      onClick={() => setSearchOpen(false)}
+      onClick={handleClose}
     >
       <div
         className="w-full max-w-2xl overflow-hidden rounded-sm border border-gold-sovereign/40 bg-ivory shadow-2xl"
@@ -181,7 +185,7 @@ export function SearchModal() {
           )}
           <button
             type="button"
-            onClick={() => setSearchOpen(false)}
+            onClick={handleClose}
             aria-label="Close search"
             className="rounded-sm border border-border-hairline p-1 text-navy-muted hover:text-navy-deep"
           >

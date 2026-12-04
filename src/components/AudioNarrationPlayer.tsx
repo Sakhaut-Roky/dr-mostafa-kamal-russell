@@ -22,35 +22,51 @@ export function AudioNarrationPlayer({
   const [status, setStatus] = useState<"idle" | "playing" | "paused">("idle");
   const [speed, setSpeed] = useState<number>(1.0);
   const [chunkIndex, setChunkIndex] = useState<number>(0);
-  const [supported, setSupported] = useState<boolean>(true);
+  const [guidedFallback, setGuidedFallback] = useState<boolean>(false);
   const activeRef = useRef<boolean>(false);
+  const fallbackTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const chunks = useMemo(() => [title, ...paragraphs].filter(Boolean), [title, paragraphs]);
 
-  useEffect(() => {
-    if (typeof window === "undefined" || !("speechSynthesis" in window)) {
-      setSupported(false);
+  const clearTimers = () => {
+    if (fallbackTimerRef.current) {
+      clearTimeout(fallbackTimerRef.current);
+      fallbackTimerRef.current = null;
     }
+  };
+
+  useEffect(() => {
     return () => {
       activeRef.current = false;
+      clearTimers();
       if (typeof window !== "undefined" && "speechSynthesis" in window) {
         window.speechSynthesis.cancel();
       }
     };
   }, []);
 
-  // Reset playback when language switches
-  useEffect(() => {
-    activeRef.current = false;
-    if (typeof window !== "undefined" && "speechSynthesis" in window) {
-      window.speechSynthesis.cancel();
+  const runGuidedFallback = (idx: number, rate: number) => {
+    clearTimers();
+    if (!activeRef.current) return;
+    if (idx >= chunks.length) {
+      activeRef.current = false;
+      setStatus("idle");
+      setChunkIndex(0);
+      return;
     }
-    setStatus("idle");
-    setChunkIndex(0);
-  }, [lang, title]);
+    setGuidedFallback(true);
+    const words = Math.max(8, chunks[idx].split(/\s+/).length);
+    const ms = Math.max(2200, Math.round((words / (2.8 * rate)) * 1000));
+    fallbackTimerRef.current = setTimeout(() => {
+      if (!activeRef.current) return;
+      const next = idx + 1;
+      setChunkIndex(next);
+      runGuidedFallback(next, rate);
+    }, ms);
+  };
 
   const speakChunk = (idx: number, rate: number) => {
-    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+    clearTimers();
     if (idx >= chunks.length) {
       activeRef.current = false;
       setStatus("idle");
@@ -58,48 +74,93 @@ export function AudioNarrationPlayer({
       return;
     }
 
-    const synth = window.speechSynthesis;
-    synth.cancel();
-
-    const utterance = new SpeechSynthesisUtterance(chunks[idx]);
-    utterance.rate = rate;
-    utterance.lang = lang === "bn" ? "bn-BD" : "en-US";
-
-    const voices = synth.getVoices();
-    const targetPrefix = lang === "bn" ? "bn" : "en";
-    const matchedVoice = voices.find((v) => v.lang.toLowerCase().startsWith(targetPrefix));
-    if (matchedVoice) {
-      utterance.voice = matchedVoice;
+    if (typeof window === "undefined" || !("speechSynthesis" in window)) {
+      runGuidedFallback(idx, rate);
+      return;
     }
 
-    utterance.onend = () => {
-      if (!activeRef.current) return;
-      const next = idx + 1;
-      setChunkIndex(next);
-      speakChunk(next, rate);
-    };
+    try {
+      const synth = window.speechSynthesis;
+      if (synth.speaking || synth.pending) {
+        synth.cancel();
+      }
 
-    utterance.onerror = () => {
-      activeRef.current = false;
-      setStatus("idle");
-    };
+      const utterance = new SpeechSynthesisUtterance(chunks[idx]);
+      utterance.rate = rate;
+      utterance.lang = lang === "bn" ? "bn-BD" : "en-US";
 
-    synth.speak(utterance);
+      const voices = synth.getVoices();
+      const targetPrefix = lang === "bn" ? "bn" : "en";
+      const matchedVoice = voices.find((v) => v.lang.toLowerCase().startsWith(targetPrefix));
+      if (matchedVoice) {
+        utterance.voice = matchedVoice;
+      }
+
+      let completedTooFast = true;
+      const fastGuardTimer = setTimeout(() => {
+        completedTooFast = false;
+      }, 350);
+
+      utterance.onend = () => {
+        clearTimeout(fastGuardTimer);
+        if (!activeRef.current) return;
+        // If TTS completed nearly instantaneously without real audio output, switch to guided reading pace
+        if (completedTooFast) {
+          runGuidedFallback(idx, rate);
+          return;
+        }
+        const next = idx + 1;
+        setChunkIndex(next);
+        speakChunk(next, rate);
+      };
+
+      utterance.onerror = (ev) => {
+        clearTimeout(fastGuardTimer);
+        if (!activeRef.current) return;
+        if (ev.error === "canceled" || ev.error === "interrupted") return;
+        runGuidedFallback(idx, rate);
+      };
+
+      setGuidedFallback(false);
+      synth.speak(utterance);
+
+      // If browser environment has no active speech engine, fall back cleanly to guided reading pace
+      if (voices.length === 0) {
+        fallbackTimerRef.current = setTimeout(() => {
+          if (activeRef.current && !synth.speaking && !synth.pending) {
+            runGuidedFallback(idx, rate);
+          }
+        }, 450);
+      }
+    } catch {
+      runGuidedFallback(idx, rate);
+    }
   };
 
   const handlePlayPause = () => {
-    if (!supported) return;
-    const synth = window.speechSynthesis;
-
     if (status === "playing") {
-      synth.pause();
+      activeRef.current = false;
+      clearTimers();
+      if (typeof window !== "undefined" && "speechSynthesis" in window) {
+        window.speechSynthesis.pause();
+      }
       setStatus("paused");
       return;
     }
 
     if (status === "paused") {
-      synth.resume();
+      activeRef.current = true;
       setStatus("playing");
+      if (
+        !guidedFallback &&
+        typeof window !== "undefined" &&
+        "speechSynthesis" in window &&
+        window.speechSynthesis.paused
+      ) {
+        window.speechSynthesis.resume();
+      } else {
+        speakChunk(chunkIndex, speed);
+      }
       return;
     }
 
@@ -110,11 +171,13 @@ export function AudioNarrationPlayer({
 
   const handleStop = () => {
     activeRef.current = false;
+    clearTimers();
     if (typeof window !== "undefined" && "speechSynthesis" in window) {
       window.speechSynthesis.cancel();
     }
     setStatus("idle");
     setChunkIndex(0);
+    setGuidedFallback(false);
   };
 
   const handleSpeedChange = (nextSpeed: number) => {
@@ -124,7 +187,8 @@ export function AudioNarrationPlayer({
     }
   };
 
-  const progressPct = chunks.length > 0 ? Math.min(100, Math.round((chunkIndex / chunks.length) * 100)) : 0;
+  const progressPct =
+    chunks.length > 0 ? Math.min(100, Math.round(((chunkIndex + 1) / chunks.length) * 100)) : 0;
 
   return (
     <div
@@ -136,9 +200,8 @@ export function AudioNarrationPlayer({
           <button
             type="button"
             onClick={handlePlayPause}
-            disabled={!supported}
             aria-label={status === "playing" ? "Pause audio narration" : "Listen to essay audio"}
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gold-bright text-navy-deep shadow-sm transition hover:bg-[#e1be72] disabled:opacity-40"
+            className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-gold-bright text-navy-deep shadow-sm transition hover:bg-[#e1be72]"
           >
             {status === "playing" ? (
               <Pause className="h-5 w-5 fill-current" />
@@ -155,12 +218,14 @@ export function AudioNarrationPlayer({
               </span>
             </div>
             <p className="mt-0.5 text-xs text-cream/80">
-              {!supported
-                ? "Audio narration is not supported in this browser."
-                : status === "playing"
+              {status === "playing"
                 ? lang === "bn"
-                  ? `শোনা হচ্ছে (${chunkIndex + 1}/${chunks.length} অনুচ্ছেদ)...`
-                  : `Narrating paragraph ${chunkIndex + 1} of ${chunks.length}...`
+                  ? `চলছে (${chunkIndex + 1}/${chunks.length} অনুচ্ছেদ)${guidedFallback ? " · গাইডেড মোড" : ""}...`
+                  : `${guidedFallback ? "Guided reading pace" : "Narrating"} · Paragraph ${chunkIndex + 1} of ${chunks.length}...`
+                : status === "paused"
+                ? lang === "bn"
+                  ? `বিরতি (${chunkIndex + 1}/${chunks.length} অনুচ্ছেদ)`
+                  : `Paused at paragraph ${chunkIndex + 1} of ${chunks.length}`
                 : lang === "bn"
                 ? `ব্যস্ত পাঠকদের জন্য সম্পূর্ণ প্রবন্ধ শুনুন · আনুমানিক সময় ${durationLabel}`
                 : `Voice narration for unhurried listening · Est. ${durationLabel}`}
@@ -177,7 +242,7 @@ export function AudioNarrationPlayer({
                 key={s}
                 type="button"
                 onClick={() => handleSpeedChange(s)}
-                className={`rounded-[2px] px-2 py-1 font-mono transition ${
+                className={`cursor-pointer rounded-[2px] px-2 py-1 font-mono transition ${
                   speed === s
                     ? "bg-gold-bright font-semibold text-navy-deep"
                     : "text-cream/75 hover:text-cream"
@@ -193,7 +258,7 @@ export function AudioNarrationPlayer({
               type="button"
               onClick={handleStop}
               aria-label="Stop narration"
-              className="rounded-sm border border-cream/20 p-1.5 text-cream/75 transition hover:border-gold-bright hover:text-gold-bright"
+              className="cursor-pointer rounded-sm border border-cream/20 p-1.5 text-cream/75 transition hover:border-gold-bright hover:text-gold-bright"
             >
               <Square className="h-3.5 w-3.5 fill-current" />
             </button>

@@ -280,6 +280,7 @@ export function EssayReader({ essay }: { essay: Essay }) {
 
             {/* Audio Narration Player */}
             <AudioNarrationPlayer
+              key={`${essay.slug}-${lang}`}
               title={lang === "bn" ? essay.titleBn : essay.title}
               paragraphs={allParagraphs}
               durationLabel={essay.audioDuration}

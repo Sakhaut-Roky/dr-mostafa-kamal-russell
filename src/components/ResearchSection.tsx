@@ -292,7 +292,7 @@ export function ResearchSection({ compact = false }: { compact?: boolean }) {
         {/* Part A: Interactive Flagship Research Frameworks (All 5 with Authentic Photos) */}
         <div className="mt-16 grid gap-8 lg:grid-cols-12">
           {/* Selector Rail */}
-          <div className="flex flex-col gap-3 lg:col-span-5">
+          <div className="flex min-w-0 flex-col gap-3 lg:col-span-5">
             {researchFrameworks.map((fw) => {
               const isActive = fw.id === activeFramework.id;
               return (
@@ -301,25 +301,25 @@ export function ResearchSection({ compact = false }: { compact?: boolean }) {
                   id={fw.id}
                   type="button"
                   onClick={() => setSelectedId(fw.id)}
-                  className={`group flex cursor-pointer items-center gap-3.5 rounded-sm border p-4 text-left transition-all ${
+                  className={`group flex w-full min-w-0 cursor-pointer items-center gap-3 overflow-hidden rounded-sm border p-3.5 text-left transition-all sm:gap-3.5 sm:p-4 ${
                     isActive
                       ? "border-navy-deep bg-navy-deep text-cream shadow-lg"
                       : "border-border-hairline bg-ivory text-navy-deep hover:border-gold-sovereign/70"
                   }`}
                 >
-                  <div className="relative h-16 w-20 shrink-0 overflow-hidden rounded-sm border border-gold-sovereign/30">
+                  <div className="relative h-14 w-16 shrink-0 overflow-hidden rounded-sm border border-gold-sovereign/30 bg-navy-deep sm:h-16 sm:w-20">
                     <Image
                       src={fw.image}
                       alt={fw.title}
-                      fill
-                      sizes="80px"
-                      className="object-cover object-top"
+                      width={80}
+                      height={64}
+                      className="h-full w-full object-cover object-center"
                     />
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-2">
                       <span
-                        className={`truncate text-[9.5px] font-semibold uppercase tracking-[0.16em] ${
+                        className={`block truncate text-[9.5px] font-semibold uppercase tracking-[0.14em] ${
                           fw.hydrogenTrack === "Pink Hydrogen"
                             ? isActive
                               ? "text-pink-300"
@@ -337,14 +337,14 @@ export function ResearchSection({ compact = false }: { compact?: boolean }) {
                       </span>
                     </div>
                     <h3
-                      className={`mt-1 text-lg font-semibold leading-snug ${
-                        lang === "bn" ? "font-editorial-bn text-base" : "font-editorial-display text-xl"
+                      className={`mt-1 break-words text-base font-semibold leading-snug sm:text-lg ${
+                        lang === "bn" ? "font-editorial-bn text-sm sm:text-base" : "font-editorial-display sm:text-xl"
                       }`}
                     >
                       {lang === "bn" ? fw.titleBn : fw.title}
                     </h3>
                     <p
-                      className={`mt-0.5 line-clamp-1 text-xs ${
+                      className={`mt-0.5 truncate text-xs ${
                         isActive ? "text-cream/70" : "text-navy-muted"
                       }`}
                     >
@@ -357,7 +357,7 @@ export function ResearchSection({ compact = false }: { compact?: boolean }) {
           </div>
 
           {/* Active Framework Deep Dossier with High-Res Chapter Visual */}
-          <div className="lg:col-span-7">
+          <div className="min-w-0 lg:col-span-7">
             <div className="editorial-frame flex h-full flex-col justify-between rounded-sm border border-border-strong bg-ivory shadow-md">
               {/* Top Navy Blueprint Header + Authentic Research Visual */}
               <div className="navy-blueprint rounded-t-sm border-b border-gold-sovereign/30 p-6 text-cream sm:p-8">

@@ -25,24 +25,24 @@ export function SiteHeader() {
       {/* Subtle top sovereign gold accent rule */}
       <div className="h-[2px] w-full bg-gradient-to-r from-navy-deep via-gold-sovereign to-navy-deep" />
 
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3.5 py-3 sm:gap-4 sm:px-8 sm:py-3.5">
         {/* Identity / Monogram */}
-        <Link href="/" className="group flex shrink-0 items-center gap-3 focus:outline-none">
-          <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-sm border border-gold-sovereign/50 bg-navy-deep text-gold-bright shadow-sm transition-transform duration-300 group-hover:scale-[1.03]">
-            <span className="font-editorial-display text-lg font-semibold tracking-wider">
+        <Link href="/" className="group flex min-w-0 shrink items-center gap-2.5 focus:outline-none sm:shrink-0 sm:gap-3">
+          <div className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-sm border border-gold-sovereign/50 bg-navy-deep text-gold-bright shadow-sm transition-transform duration-300 group-hover:scale-[1.03] sm:h-10 sm:w-10">
+            <span className="font-editorial-display text-base font-semibold tracking-wider sm:text-lg">
               MR
             </span>
             <span className="pointer-events-none absolute inset-[3px] border border-gold-bright/25" />
           </div>
-          <div className="leading-tight whitespace-nowrap">
+          <div className="min-w-0 leading-tight">
             <p
-              className={`font-editorial-display text-lg font-semibold tracking-tight text-navy-deep sm:text-xl ${
-                lang === "bn" ? "font-editorial-bn text-base sm:text-lg" : ""
+              className={`truncate font-editorial-display text-base font-semibold tracking-tight text-navy-deep sm:text-xl ${
+                lang === "bn" ? "font-editorial-bn text-sm sm:text-lg" : ""
               }`}
             >
               {lang === "bn" ? "ড. মোস্তফা কামাল রাসেল" : "Dr. M. K. Russell"}
             </p>
-            <p className="text-[10px] font-medium uppercase tracking-[0.18em] text-navy-muted">
+            <p className="hidden truncate text-[10px] font-medium uppercase tracking-[0.18em] text-navy-muted sm:block">
               {lang === "bn"
                 ? "জ্বালানি বিজ্ঞান · আইন · সাহিত্য"
                 : "Energy Science · Law · Civilization"}
@@ -76,13 +76,13 @@ export function SiteHeader() {
         </nav>
 
         {/* Utilities: Search, Language Toggle, Dispatch CTA */}
-        <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
           {/* Search Trigger */}
           <button
             type="button"
             onClick={() => setSearchOpen(true)}
             aria-label="Open search and index"
-            className="flex shrink-0 items-center gap-2 whitespace-nowrap rounded-sm border border-border-hairline bg-ivory px-3 py-1.5 text-xs font-medium text-navy-slate transition hover:border-gold-sovereign/60 hover:text-navy-deep"
+            className="flex shrink-0 items-center gap-2 whitespace-nowrap rounded-sm border border-border-hairline bg-ivory px-2.5 py-1.5 text-xs font-medium text-navy-slate transition hover:border-gold-sovereign/60 hover:text-navy-deep sm:px-3"
           >
             <Search className="h-3.5 w-3.5 text-gold-sovereign" />
             <span className="hidden sm:inline">{lang === "bn" ? "অনুসন্ধান" : "Search"}</span>
@@ -95,12 +95,12 @@ export function SiteHeader() {
           <div
             role="group"
             aria-label="Language switcher"
-            className="relative z-10 flex shrink-0 items-center rounded-sm border border-border-hairline bg-parchment/70 p-0.5 text-xs"
+            className="relative z-10 flex shrink-0 items-center rounded-sm border border-border-hairline bg-parchment/70 p-0.5 text-[11px] sm:text-xs"
           >
             <button
               type="button"
               onClick={() => setLang("en")}
-              className={`cursor-pointer whitespace-nowrap rounded-[2px] px-2.5 py-1 font-medium transition ${
+              className={`cursor-pointer whitespace-nowrap rounded-[2px] px-2 py-1 font-medium transition sm:px-2.5 ${
                 lang === "en"
                   ? "bg-navy-deep text-cream shadow-xs"
                   : "text-navy-slate hover:text-navy-deep"
@@ -111,7 +111,7 @@ export function SiteHeader() {
             <button
               type="button"
               onClick={() => setLang("bn")}
-              className={`cursor-pointer whitespace-nowrap rounded-[2px] px-2.5 py-1 font-editorial-bn font-medium transition ${
+              className={`cursor-pointer whitespace-nowrap rounded-[2px] px-2 py-1 font-editorial-bn font-medium transition sm:px-2.5 ${
                 lang === "bn"
                   ? "bg-navy-deep text-cream shadow-xs"
                   : "text-navy-slate hover:text-navy-deep"
