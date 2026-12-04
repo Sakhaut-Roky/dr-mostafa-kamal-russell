@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useMemo, useRef } from "react";
+import React, { useState, useEffect, useMemo, useRef, useCallback } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -24,10 +24,27 @@ import {
   Clock,
   BookOpen,
   X,
+  Mail,
+  Users,
+  ShieldCheck,
+  KeyRound,
+  UserPlus,
+  Server,
 } from "lucide-react";
 import { useSite } from "@/context/SiteContext";
 import { useEssays, type ManagedEssay } from "@/context/EssaysContext";
 import { ESSAY_CATEGORIES, type EssayCategory, type EssaySection } from "@/data/essays";
+import {
+  HAS_PYTHON_BACKEND,
+  API_BASE,
+  backendFetch,
+  getAdminToken,
+  setAdminToken,
+  uploadImageToBackend,
+  downloadSubscribersCsvFromBackend,
+  type AdminProfile,
+  type NewsletterSubscriber,
+} from "@/lib/backendApi";
 
 const MEDIA_LIBRARY = [
   { label: "Official Executive Portrait", path: "/images/russell/hero-portrait.jpg" },
@@ -200,6 +217,7 @@ export function AdminStudio() {
   const {
     allEssays,
     publishedEssays,
+    refreshEssays,
     saveEssay,
     deleteEssay,
     toggleFeatured,
@@ -209,72 +227,157 @@ export function AdminStudio() {
     importJson,
   } = useEssays();
 
+  // Auth State
   const [checkingAuth, setCheckingAuth] = useState(true);
   const [authenticated, setAuthenticated] = useState(false);
+  const [currentAdmin, setCurrentAdmin] = useState<AdminProfile | null>(null);
+  const [loginEmail, setLoginEmail] = useState("admin@drrussell.com");
   const [passcode, setPasscode] = useState("");
   const [authError, setAuthError] = useState<string | null>(null);
   const [signingIn, setSigningIn] = useState(false);
 
-  const [activeTab, setActiveTab] = useState<"posts" | "editor" | "media">("posts");
+  // Navigation & Filters
+  const [activeTab, setActiveTab] = useState<"posts" | "editor" | "media" | "subscribers" | "security">("posts");
   const [searchQuery, setSearchQuery] = useState("");
   const [categoryFilter, setCategoryFilter] = useState<"All" | EssayCategory>("All");
   const [statusFilter, setStatusFilter] = useState<"all" | "published" | "draft">("all");
   const [confirmDeleteSlug, setConfirmDeleteSlug] = useState<string | null>(null);
 
+  // Composer State
   const [form, setForm] = useState<EditorFormState>(() => createEmptyForm(10));
   const [editorLangMode, setEditorLangMode] = useState<"en" | "bn" | "split">("en");
   const [showMediaPicker, setShowMediaPicker] = useState(false);
   const [showLivePreview, setShowLivePreview] = useState(false);
+  const [savingPost, setSavingPost] = useState(false);
+  const [uploadingPhoto, setUploadingPhoto] = useState(false);
   const [lastPublishedSlug, setLastPublishedSlug] = useState<string | null>(null);
+
+  // Subscribers & Security State (Python Backend)
+  const [subscribers, setSubscribers] = useState<NewsletterSubscriber[]>([]);
+  const [adminsList, setAdminsList] = useState<AdminProfile[]>([]);
+  const [currentPwd, setCurrentPwd] = useState("");
+  const [newPwd, setNewPwd] = useState("");
+  const [confirmPwd, setConfirmPwd] = useState("");
+  const [pwdBusy, setPwdBusy] = useState(false);
+
+  const [newAdminName, setNewAdminName] = useState("");
+  const [newAdminEmail, setNewAdminEmail] = useState("");
+  const [newAdminPassword, setNewAdminPassword] = useState("");
+  const [newAdminRole, setNewAdminRole] = useState<"editor" | "super_admin">("editor");
+  const [adminCreateBusy, setAdminCreateBusy] = useState(false);
 
   const importInputRef = useRef<HTMLInputElement>(null);
   const photoUploadRef = useRef<HTMLInputElement>(null);
 
+  const loadBackendAdminData = useCallback(async (role?: string) => {
+    if (!HAS_PYTHON_BACKEND) return;
+    try {
+      const subs = await backendFetch<NewsletterSubscriber[]>("/api/newsletter/subscribers", {}, true);
+      setSubscribers(subs);
+    } catch {
+      // ignore if empty
+    }
+    if (role === "super_admin") {
+      try {
+        const list = await backendFetch<AdminProfile[]>("/api/auth/admins", {}, true);
+        setAdminsList(list);
+      } catch {
+        // ignore
+      }
+    }
+  }, []);
+
   useEffect(() => {
     let active = true;
-    fetch("/api/admin/auth")
-      .then((r) => r.json())
-      .then((data) => {
+    const verifySession = async () => {
+      if (HAS_PYTHON_BACKEND) {
+        const token = getAdminToken();
+        if (!token) {
+          if (active) setCheckingAuth(false);
+          return;
+        }
+        try {
+          const me = await backendFetch<AdminProfile>("/api/auth/me", {}, true);
+          if (!active) return;
+          setCurrentAdmin(me);
+          setAuthenticated(true);
+          await refreshEssays(true);
+          await loadBackendAdminData(me.role);
+        } catch {
+          setAdminToken(null);
+        } finally {
+          if (active) setCheckingAuth(false);
+        }
+        return;
+      }
+
+      try {
+        const r = await fetch("/api/admin/auth");
+        const data = await r.json();
         if (!active) return;
         setAuthenticated(Boolean(data?.authenticated));
-        setCheckingAuth(false);
-      })
-      .catch(() => {
-        if (!active) return;
-        setCheckingAuth(false);
-      });
+      } catch {
+        // ignore
+      } finally {
+        if (active) setCheckingAuth(false);
+      }
+    };
+
+    void verifySession();
     return () => {
       active = false;
     };
-  }, []);
+  }, [refreshEssays, loadBackendAdminData]);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setAuthError(null);
     setSigningIn(true);
     try {
-      const res = await fetch("/api/admin/auth", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ passcode }),
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        setAuthError(data.error || "Invalid passcode.");
-      } else {
+      if (HAS_PYTHON_BACKEND) {
+        const data = await backendFetch<{ token: string; admin: AdminProfile }>(
+          "/api/auth/login",
+          {
+            method: "POST",
+            body: JSON.stringify({ email: loginEmail.trim(), password: passcode }),
+          }
+        );
+        setAdminToken(data.token);
+        setCurrentAdmin(data.admin);
         setAuthenticated(true);
         setPasscode("");
-        showToast("Welcome to the Editorial Publishing Studio");
+        await refreshEssays(true);
+        await loadBackendAdminData(data.admin.role);
+        showToast(`Welcome back, ${data.admin.name}`);
+      } else {
+        const res = await fetch("/api/admin/auth", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ passcode }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          setAuthError(data.error || "Invalid passcode.");
+        } else {
+          setAuthenticated(true);
+          setPasscode("");
+          showToast("Welcome to the Editorial Publishing Studio");
+        }
       }
-    } catch {
-      setAuthError("Unable to reach authentication service.");
+    } catch (err) {
+      setAuthError(err instanceof Error ? err.message : "Unable to sign in.");
     } finally {
       setSigningIn(false);
     }
   };
 
   const handleLogout = async () => {
-    await fetch("/api/admin/auth", { method: "DELETE" });
+    if (HAS_PYTHON_BACKEND) {
+      setAdminToken(null);
+      setCurrentAdmin(null);
+    } else {
+      await fetch("/api/admin/auth", { method: "DELETE" });
+    }
     setAuthenticated(false);
     showToast("Signed out of Editorial Studio");
   };
@@ -309,14 +412,28 @@ export function AdminStudio() {
     setActiveTab("editor");
   };
 
-  const handlePhotoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handlePhotoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
+
+    if (HAS_PYTHON_BACKEND) {
+      setUploadingPhoto(true);
+      try {
+        const uploadedUrl = await uploadImageToBackend(file);
+        setForm((prev) => ({ ...prev, coverImage: uploadedUrl }));
+        showToast("Photo uploaded to VPS storage");
+      } catch (err) {
+        showToast(err instanceof Error ? err.message : "Image upload failed");
+      } finally {
+        setUploadingPhoto(false);
+      }
+      return;
+    }
+
     const reader = new FileReader();
     reader.onload = () => {
       const img = new window.Image();
       img.onload = () => {
-        // Compress gracefully to max 1200px JPEG for crisp fast storage
         const maxW = 1200;
         const scale = img.width > maxW ? maxW / img.width : 1;
         const canvas = document.createElement("canvas");
@@ -337,15 +454,14 @@ export function AdminStudio() {
     reader.readAsDataURL(file);
   };
 
-  const handleSave = (targetStatus: "published" | "draft") => {
+  const handleSave = async (targetStatus: "published" | "draft") => {
     const cleanTitle = form.title.trim();
     if (!cleanTitle) {
       showToast("Please enter an essay title before saving.");
       return;
     }
 
-    const finalSlug =
-      form.slug.trim() || slugify(cleanTitle) || `essay-${Date.now()}`;
+    const finalSlug = form.slug.trim() || slugify(cleanTitle) || `essay-${Date.now()}`;
     const catMeta =
       ESSAY_CATEGORIES.find((c) => c.id === form.category) ?? ESSAY_CATEGORIES[0];
     const readMin = estimateReadingMinutes(form);
@@ -364,7 +480,8 @@ export function AdminStudio() {
         return {
           id: s.id || `section-${idx + 1}`,
           heading: s.heading.trim() || `Section ${idx + 1}`,
-          headingBn: s.headingBn.trim() || s.heading.trim() || `অনুচ্ছেদ ${toBengaliDigits(idx + 1)}`,
+          headingBn:
+            s.headingBn.trim() || s.heading.trim() || `অনুচ্ছেদ ${toBengaliDigits(idx + 1)}`,
           paragraphs: parasEn.length > 0 ? parasEn : [form.excerpt.trim() || cleanTitle],
           paragraphsBn:
             parasBn.length > 0
@@ -432,19 +549,108 @@ export function AdminStudio() {
         : {}),
     };
 
-    // If user renamed an existing custom slug, remove old slug
-    if (form.isEditingExisting && form.originalSlug && form.originalSlug !== finalSlug) {
-      deleteEssay(form.originalSlug);
+    setSavingPost(true);
+    try {
+      const saved = await saveEssay(
+        newEssay,
+        form.isEditingExisting ? form.originalSlug : undefined
+      );
+      setForm(essayToForm(saved));
+      setLastPublishedSlug(targetStatus === "published" ? saved.slug : null);
+      showToast(
+        targetStatus === "published"
+          ? `Published "${cleanTitle}" live!`
+          : `Saved "${cleanTitle}" as Draft.`
+      );
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : "Failed to save essay.");
+    } finally {
+      setSavingPost(false);
     }
+  };
 
-    saveEssay(newEssay);
-    setForm(essayToForm(newEssay));
-    setLastPublishedSlug(targetStatus === "published" ? finalSlug : null);
-    showToast(
-      targetStatus === "published"
-        ? `Published "${cleanTitle}" live to the site!`
-        : `Saved "${cleanTitle}" as Draft.`
-    );
+  const handleChangePassword = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (newPwd.length < 8) {
+      showToast("New password must be at least 8 characters.");
+      return;
+    }
+    if (newPwd !== confirmPwd) {
+      showToast("New passwords do not match.");
+      return;
+    }
+    setPwdBusy(true);
+    try {
+      await backendFetch(
+        "/api/auth/change-password",
+        {
+          method: "POST",
+          body: JSON.stringify({ current_password: currentPwd, new_password: newPwd }),
+        },
+        true
+      );
+      setCurrentPwd("");
+      setNewPwd("");
+      setConfirmPwd("");
+      showToast("Password changed successfully!");
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : "Failed to change password.");
+    } finally {
+      setPwdBusy(false);
+    }
+  };
+
+  const handleCreateAdmin = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (newAdminPassword.length < 8) {
+      showToast("Admin password must be at least 8 characters.");
+      return;
+    }
+    setAdminCreateBusy(true);
+    try {
+      const created = await backendFetch<AdminProfile>(
+        "/api/auth/admins",
+        {
+          method: "POST",
+          body: JSON.stringify({
+            name: newAdminName.trim(),
+            email: newAdminEmail.trim(),
+            password: newAdminPassword,
+            role: newAdminRole,
+          }),
+        },
+        true
+      );
+      setAdminsList((prev) => [...prev, created]);
+      setNewAdminName("");
+      setNewAdminEmail("");
+      setNewAdminPassword("");
+      showToast(`Created ${created.role} account for ${created.email}`);
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : "Failed to create admin.");
+    } finally {
+      setAdminCreateBusy(false);
+    }
+  };
+
+  const handleDeleteAdmin = async (id: number) => {
+    try {
+      await backendFetch(`/api/auth/admins/${id}`, { method: "DELETE" }, true);
+      setAdminsList((prev) => prev.filter((a) => a.id !== id));
+      showToast("Admin account removed.");
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : "Could not remove admin.");
+    }
+  };
+
+  const handleDeleteSubscriber = async (id: number) => {
+    try {
+      await backendFetch(`/api/newsletter/subscribers/${id}`, { method: "DELETE" }, true);
+      setSubscribers((prev) => prev.filter((s) => s.id !== id));
+      showToast("Subscriber removed.");
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : "Could not remove subscriber.");
+    }
   };
 
   const handleExportBackup = () => {
@@ -468,11 +674,7 @@ export function AdminStudio() {
     reader.onload = () => {
       if (typeof reader.result === "string") {
         const res = importJson(reader.result);
-        if (res.ok) {
-          showToast(`Imported ${res.count} custom essays from backup`);
-        } else {
-          showToast(res.error || "Import failed");
-        }
+        showToast(res.ok ? `Imported ${res.count} essays from backup` : res.error || "Import failed");
       }
     };
     reader.readAsText(file);
@@ -540,7 +742,7 @@ export function AdminStudio() {
           <div className="pointer-events-none absolute inset-3 border border-gold-bright/15" />
 
           <div className="relative z-10 text-center">
-            <div className="mx-auto relative h-20 w-20 overflow-hidden rounded-full border-2 border-gold-bright shadow-lg">
+            <div className="relative mx-auto h-20 w-20 overflow-hidden rounded-full border-2 border-gold-bright shadow-lg">
               <Image
                 src="/images/russell/logo-portrait.jpg"
                 alt="Dr. Mohammad Mostafa Kamal Russell"
@@ -557,17 +759,41 @@ export function AdminStudio() {
               Admin Sign In
             </h1>
             <p className="mt-2 text-xs leading-relaxed text-cream/75">
-              Publish bilingual essays, manage cover photography, and curate Dr. Russell&apos;s
-              intellectual archive.
+              {HAS_PYTHON_BACKEND
+                ? "Sign in with your Editorial Admin email and password."
+                : "Sign in to publish bilingual essays, manage cover photography, and curate the archive."}
             </p>
 
             <form onSubmit={handleLogin} className="mt-7 space-y-4 text-left">
+              {HAS_PYTHON_BACKEND && (
+                <div>
+                  <label
+                    htmlFor="admin-email"
+                    className="block text-[10px] font-semibold uppercase tracking-[0.18em] text-gold-bright"
+                  >
+                    Admin Email
+                  </label>
+                  <div className="relative mt-1.5">
+                    <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-gold-bright/75" />
+                    <input
+                      id="admin-email"
+                      type="email"
+                      required
+                      value={loginEmail}
+                      onChange={(e) => setLoginEmail(e.target.value)}
+                      placeholder="admin@drrussell.com"
+                      className="w-full rounded-sm border border-cream/25 bg-navy-deep py-3 pl-10 pr-4 text-sm text-cream placeholder:text-cream/40 focus:border-gold-bright focus:outline-none"
+                    />
+                  </div>
+                </div>
+              )}
+
               <div>
                 <label
                   htmlFor="admin-passcode"
                   className="block text-[10px] font-semibold uppercase tracking-[0.18em] text-gold-bright"
                 >
-                  Editorial Passcode
+                  {HAS_PYTHON_BACKEND ? "Password" : "Editorial Passcode"}
                 </label>
                 <div className="relative mt-1.5">
                   <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-gold-bright/75" />
@@ -577,7 +803,7 @@ export function AdminStudio() {
                     required
                     value={passcode}
                     onChange={(e) => setPasscode(e.target.value)}
-                    placeholder="Enter studio passcode"
+                    placeholder={HAS_PYTHON_BACKEND ? "Enter password" : "Enter studio passcode"}
                     className="w-full rounded-sm border border-cream/25 bg-navy-deep py-3 pl-10 pr-4 text-sm text-cream placeholder:text-cream/40 focus:border-gold-bright focus:outline-none"
                   />
                 </div>
@@ -600,13 +826,27 @@ export function AdminStudio() {
             </form>
 
             <div className="mt-6 rounded-sm border border-gold-bright/20 bg-navy-royal/60 px-4 py-2.5 text-[11px] text-cream/70">
-              Default Passcode:{" "}
-              <code className="rounded bg-navy-deep px-1.5 py-0.5 font-mono font-semibold text-gold-bright">
-                russell2026
-              </code>{" "}
-              <span className="block mt-1 text-[10px] text-cream/50">
-                (Override anytime via <code className="font-mono">ADMIN_PASSWORD</code> env var on Vercel)
-              </span>
+              {HAS_PYTHON_BACKEND ? (
+                <>
+                  <span className="inline-flex items-center gap-1.5 font-semibold text-emerald-300">
+                    <Server className="h-3.5 w-3.5" />
+                    Connected to Python VPS API
+                  </span>
+                  <span className="mt-1 block truncate font-mono text-[10px] text-cream/55">
+                    {API_BASE}
+                  </span>
+                </>
+              ) : (
+                <>
+                  Default Passcode:{" "}
+                  <code className="rounded bg-navy-deep px-1.5 py-0.5 font-mono font-semibold text-gold-bright">
+                    russell2026
+                  </code>
+                  <span className="mt-1 block text-[10px] text-cream/55">
+                    Set <code className="font-mono">NEXT_PUBLIC_API_URL</code> on Vercel to connect your VPS Python Backend
+                  </span>
+                </>
+              )}
             </div>
           </div>
         </div>
@@ -634,12 +874,30 @@ export function AdminStudio() {
                 />
               </div>
               <div>
-                <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-gold-bright">
-                  THE RUSSELL EDITORIAL STUDIO · ADMIN PANEL
-                </p>
+                <div className="flex flex-wrap items-center gap-2">
+                  <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-gold-bright">
+                    THE RUSSELL EDITORIAL STUDIO · ADMIN PANEL
+                  </p>
+                  <span
+                    className={`inline-flex items-center gap-1 rounded-sm px-2 py-0.5 font-mono text-[9.5px] font-semibold uppercase ${
+                      HAS_PYTHON_BACKEND
+                        ? "border border-emerald-400/40 bg-emerald-950/70 text-emerald-300"
+                        : "border border-gold-bright/40 bg-navy-royal text-gold-bright"
+                    }`}
+                  >
+                    <Server className="h-2.5 w-2.5" />
+                    {HAS_PYTHON_BACKEND ? "Python VPS Connected" : "Local Preview Mode"}
+                  </span>
+                </div>
                 <h1 className="mt-1 font-editorial-display text-2xl font-semibold text-cream sm:text-3xl">
                   Blog &amp; Essay Publishing Desk
                 </h1>
+                {currentAdmin && (
+                  <p className="mt-0.5 text-xs text-cream/70">
+                    Signed in as <span className="text-gold-bright">{currentAdmin.name}</span> (
+                    {currentAdmin.email} · {currentAdmin.role})
+                  </p>
+                )}
               </div>
             </div>
 
@@ -688,9 +946,11 @@ export function AdminStudio() {
             </div>
             <div className="rounded-sm border border-cream/10 bg-navy-royal/60 px-4 py-3">
               <p className="font-editorial-display text-3xl font-semibold text-emerald-300">
-                EN · বাং
+                {HAS_PYTHON_BACKEND ? subscribers.length : "EN · বাং"}
               </p>
-              <p className="text-[11px] uppercase tracking-wider text-cream/70">Bilingual Ready</p>
+              <p className="text-[11px] uppercase tracking-wider text-cream/70">
+                {HAS_PYTHON_BACKEND ? "Subscribers" : "Bilingual Ready"}
+              </p>
             </div>
             <div className="rounded-sm border border-cream/10 bg-navy-royal/60 px-4 py-3">
               <p className="font-editorial-display text-3xl font-semibold text-gold-bright">
@@ -713,6 +973,8 @@ export function AdminStudio() {
                   icon: Pencil,
                 },
                 { id: "media", label: `Media Library (${MEDIA_LIBRARY.length})`, icon: ImageIcon },
+                { id: "subscribers", label: `Subscribers (${subscribers.length})`, icon: Mail },
+                { id: "security", label: "Security & Admins", icon: ShieldCheck },
               ] as const
             ).map((tab) => {
               const Icon = tab.icon;
@@ -722,7 +984,7 @@ export function AdminStudio() {
                   key={tab.id}
                   type="button"
                   onClick={() => setActiveTab(tab.id)}
-                  className={`inline-flex cursor-pointer items-center gap-2 rounded-sm px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition ${
+                  className={`inline-flex cursor-pointer items-center gap-2 rounded-sm px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] transition ${
                     active
                       ? "bg-navy-deep text-gold-bright shadow-sm"
                       : "border border-border-hairline bg-ivory text-navy-slate hover:border-gold-sovereign"
@@ -735,7 +997,7 @@ export function AdminStudio() {
             })}
           </div>
 
-          {/* Backup / Restore Tools */}
+          {/* Backup Tools */}
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
@@ -745,41 +1007,44 @@ export function AdminStudio() {
               <Download className="h-3.5 w-3.5 text-gold-sovereign" />
               <span>Export JSON</span>
             </button>
-            <button
-              type="button"
-              onClick={() => importInputRef.current?.click()}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-sm border border-border-hairline bg-ivory px-3 py-2 text-xs font-medium text-navy-slate hover:border-gold-sovereign hover:text-navy-deep"
-            >
-              <Upload className="h-3.5 w-3.5 text-gold-sovereign" />
-              <span>Import JSON</span>
-            </button>
-            <input
-              ref={importInputRef}
-              type="file"
-              accept="application/json"
-              onChange={handleImportBackup}
-              className="hidden"
-            />
-            <button
-              type="button"
-              onClick={() => {
-                resetToDefaults();
-                showToast("Restored original curated archive");
-              }}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-sm border border-border-hairline bg-ivory px-3 py-2 text-xs font-medium text-navy-muted hover:border-amber-600 hover:text-amber-800"
-            >
-              <RotateCcw className="h-3.5 w-3.5" />
-              <span>Reset Defaults</span>
-            </button>
+            {!HAS_PYTHON_BACKEND && (
+              <>
+                <button
+                  type="button"
+                  onClick={() => importInputRef.current?.click()}
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-sm border border-border-hairline bg-ivory px-3 py-2 text-xs font-medium text-navy-slate hover:border-gold-sovereign hover:text-navy-deep"
+                >
+                  <Upload className="h-3.5 w-3.5 text-gold-sovereign" />
+                  <span>Import JSON</span>
+                </button>
+                <input
+                  ref={importInputRef}
+                  type="file"
+                  accept="application/json"
+                  onChange={handleImportBackup}
+                  className="hidden"
+                />
+                <button
+                  type="button"
+                  onClick={() => {
+                    resetToDefaults();
+                    showToast("Restored original curated archive");
+                  }}
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-sm border border-border-hairline bg-ivory px-3 py-2 text-xs font-medium text-navy-muted hover:border-amber-600 hover:text-amber-800"
+                >
+                  <RotateCcw className="h-3.5 w-3.5" />
+                  <span>Reset Defaults</span>
+                </button>
+              </>
+            )}
           </div>
         </div>
 
         {/* ==================== TAB 1: MANAGE ALL ESSAYS ==================== */}
         {activeTab === "posts" && (
           <div className="mt-7 space-y-5">
-            {/* Filters */}
             <div className="flex flex-col gap-3 rounded-sm border border-border-hairline bg-ivory p-4 sm:flex-row sm:items-center sm:justify-between">
-              <div className="relative flex-1 max-w-md">
+              <div className="relative max-w-md flex-1">
                 <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-gold-sovereign" />
                 <input
                   type="text"
@@ -818,11 +1083,12 @@ export function AdminStudio() {
               </div>
             </div>
 
-            {/* Posts List */}
             <div className="divide-y divide-border-hairline rounded-sm border border-border-hairline bg-ivory shadow-xs">
               {filteredPosts.length === 0 ? (
                 <div className="p-12 text-center">
-                  <p className="font-editorial-display text-2xl text-navy-deep">No essays match your filter</p>
+                  <p className="font-editorial-display text-2xl text-navy-deep">
+                    No essays match your filter
+                  </p>
                   <button
                     type="button"
                     onClick={() => handleStartNew()}
@@ -840,14 +1106,17 @@ export function AdminStudio() {
                       key={essay.slug}
                       className="flex flex-col justify-between gap-4 p-4 transition hover:bg-cream/60 sm:flex-row sm:items-center sm:p-5"
                     >
-                      <div className="flex items-start gap-4 min-w-0">
+                      <div className="flex min-w-0 items-start gap-4">
                         <div className="relative h-16 w-24 shrink-0 overflow-hidden rounded-sm border border-gold-sovereign/35 bg-navy-deep">
                           <Image
                             src={essay.coverImage}
                             alt={essay.title}
                             width={96}
                             height={64}
-                            unoptimized={essay.coverImage.startsWith("data:")}
+                            unoptimized={
+                              essay.coverImage.startsWith("data:") ||
+                              essay.coverImage.startsWith("http")
+                            }
                             className="h-full w-full object-cover object-top"
                           />
                         </div>
@@ -859,8 +1128,8 @@ export function AdminStudio() {
                             </span>
                             <button
                               type="button"
-                              onClick={() => {
-                                toggleStatus(essay.slug);
+                              onClick={async () => {
+                                await toggleStatus(essay.slug);
                                 showToast(
                                   isPublished ? "Moved essay to Drafts" : "Published essay live"
                                 );
@@ -894,12 +1163,11 @@ export function AdminStudio() {
                         </div>
                       </div>
 
-                      {/* Row Actions */}
                       <div className="flex shrink-0 flex-wrap items-center gap-2">
                         <button
                           type="button"
-                          onClick={() => {
-                            toggleFeatured(essay.slug);
+                          onClick={async () => {
+                            await toggleFeatured(essay.slug);
                             showToast("Updated featured lead essay");
                           }}
                           title="Toggle Featured Lead Essay"
@@ -933,8 +1201,8 @@ export function AdminStudio() {
                           <div className="flex items-center gap-1">
                             <button
                               type="button"
-                              onClick={() => {
-                                deleteEssay(essay.slug);
+                              onClick={async () => {
+                                await deleteEssay(essay.slug);
                                 setConfirmDeleteSlug(null);
                                 showToast("Essay removed from archive");
                               }}
@@ -972,7 +1240,6 @@ export function AdminStudio() {
         {/* ==================== TAB 2: WRITE / EDIT ESSAY COMPOSER ==================== */}
         {activeTab === "editor" && (
           <div className="mt-7">
-            {/* Success Banner after Publish */}
             {lastPublishedSlug && (
               <div className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-sm border border-emerald-600/40 bg-emerald-50 px-5 py-4 text-emerald-950">
                 <div className="flex items-center gap-3">
@@ -994,7 +1261,6 @@ export function AdminStudio() {
               </div>
             )}
 
-            {/* Top Composer Toolbar */}
             <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-sm border border-border-strong bg-ivory p-4">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-navy-deep">
@@ -1045,7 +1311,6 @@ export function AdminStudio() {
             </div>
 
             {showLivePreview ? (
-              /* ---- LIVE READER PREVIEW ---- */
               <div className="mx-auto max-w-3xl rounded-sm border border-border-strong bg-ivory p-8 shadow-md sm:p-12">
                 <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-gold-sovereign">
                   {form.number} · {form.category} · {estMinutes} MIN READ
@@ -1064,7 +1329,9 @@ export function AdminStudio() {
                     src={form.coverImage}
                     alt={form.title || "Essay Cover"}
                     fill
-                    unoptimized={form.coverImage.startsWith("data:")}
+                    unoptimized={
+                      form.coverImage.startsWith("data:") || form.coverImage.startsWith("http")
+                    }
                     className="object-cover object-top"
                   />
                 </div>
@@ -1092,11 +1359,8 @@ export function AdminStudio() {
                 </div>
               </div>
             ) : (
-              /* ---- COMPOSER FORM ---- */
               <div className="grid gap-7 lg:grid-cols-12">
-                {/* Left Main Bilingual Writing Column */}
                 <div className="space-y-6 lg:col-span-8">
-                  {/* Title, Subtitle & Excerpt Card */}
                   <div className="rounded-sm border border-border-hairline bg-ivory p-6 shadow-xs">
                     <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-gold-sovereign">
                       1. HEADLINE &amp; SUMMARY
@@ -1326,9 +1590,8 @@ export function AdminStudio() {
                   </div>
                 </div>
 
-                {/* Right Sidebar: Cover Photo, Category, Tags & Publish Controls */}
+                {/* Right Sidebar */}
                 <div className="space-y-6 lg:col-span-4">
-                  {/* Cover Photo Manager */}
                   <div className="rounded-sm border border-border-hairline bg-ivory p-5 shadow-xs">
                     <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-gold-sovereign">
                       3. CHAPTER COVER PHOTO
@@ -1338,7 +1601,9 @@ export function AdminStudio() {
                         src={form.coverImage}
                         alt="Selected essay cover"
                         fill
-                        unoptimized={form.coverImage.startsWith("data:")}
+                        unoptimized={
+                          form.coverImage.startsWith("data:") || form.coverImage.startsWith("http")
+                        }
                         className="object-cover object-top"
                       />
                     </div>
@@ -1346,11 +1611,12 @@ export function AdminStudio() {
                     <div className="mt-3 grid grid-cols-2 gap-2">
                       <button
                         type="button"
+                        disabled={uploadingPhoto}
                         onClick={() => photoUploadRef.current?.click()}
-                        className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-sm bg-navy-deep px-3 py-2 text-xs font-medium text-cream hover:bg-navy-royal"
+                        className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-sm bg-navy-deep px-3 py-2 text-xs font-medium text-cream hover:bg-navy-royal disabled:opacity-50"
                       >
                         <Upload className="h-3.5 w-3.5 text-gold-bright" />
-                        <span>Upload Photo</span>
+                        <span>{uploadingPhoto ? "Uploading..." : "Upload Photo"}</span>
                       </button>
                       <button
                         type="button"
@@ -1399,7 +1665,6 @@ export function AdminStudio() {
                     )}
                   </div>
 
-                  {/* Category, Metadata & Tags */}
                   <div className="space-y-4 rounded-sm border border-border-hairline bg-ivory p-5 shadow-xs">
                     <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-gold-sovereign">
                       4. PUBLISHING SETTINGS
@@ -1507,23 +1772,28 @@ export function AdminStudio() {
                       <span>Feature as Lead Essay on Homepage</span>
                     </label>
 
-                    {/* Publish & Draft Buttons */}
                     <div className="space-y-2.5 border-t border-border-hairline pt-4">
                       <button
                         type="button"
+                        disabled={savingPost}
                         onClick={() => handleSave("published")}
-                        className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-sm bg-navy-deep py-3 text-xs font-semibold uppercase tracking-[0.16em] text-gold-bright shadow-md transition hover:bg-navy-royal"
+                        className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-sm bg-navy-deep py-3 text-xs font-semibold uppercase tracking-[0.16em] text-gold-bright shadow-md transition hover:bg-navy-royal disabled:opacity-60"
                       >
                         <BookOpen className="h-4 w-4" />
                         <span>
-                          {form.isEditingExisting ? "Update & Publish Live" : "Publish Essay Live"}
+                          {savingPost
+                            ? "Publishing..."
+                            : form.isEditingExisting
+                            ? "Update & Publish Live"
+                            : "Publish Essay Live"}
                         </span>
                       </button>
 
                       <button
                         type="button"
+                        disabled={savingPost}
                         onClick={() => handleSave("draft")}
-                        className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-sm border border-border-strong bg-cream py-2.5 text-xs font-semibold text-navy-deep transition hover:border-gold-sovereign"
+                        className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-sm border border-border-strong bg-cream py-2.5 text-xs font-semibold text-navy-deep transition hover:border-gold-sovereign disabled:opacity-60"
                       >
                         <span>Save as Private Draft</span>
                       </button>
@@ -1565,6 +1835,278 @@ export function AdminStudio() {
                 </div>
               </div>
             ))}
+          </div>
+        )}
+
+        {/* ==================== TAB 4: NEWSLETTER SUBSCRIBERS ==================== */}
+        {activeTab === "subscribers" && (
+          <div className="mt-7">
+            {!HAS_PYTHON_BACKEND ? (
+              <div className="rounded-sm border border-border-strong bg-ivory p-8 text-center">
+                <Mail className="mx-auto h-9 w-9 text-gold-sovereign" />
+                <h2 className="mt-3 font-editorial-display text-2xl font-semibold text-navy-deep">
+                  Connect Your Python VPS Backend to View Live Subscribers
+                </h2>
+                <p className="mx-auto mt-2 max-w-lg text-xs leading-relaxed text-navy-slate">
+                  Once you deploy the standalone Python FastAPI backend on your VPS and set{" "}
+                  <code className="rounded bg-cream px-1.5 py-0.5 font-mono text-navy-deep">
+                    NEXT_PUBLIC_API_URL
+                  </code>{" "}
+                  in Vercel, every Civilization Newsletter subscriber will appear here with 1-click
+                  CSV export.
+                </p>
+              </div>
+            ) : (
+              <div className="rounded-sm border border-border-hairline bg-ivory">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border-hairline p-5">
+                  <div>
+                    <h2 className="font-editorial-display text-2xl font-semibold text-navy-deep">
+                      Newsletter Subscribers ({subscribers.length})
+                    </h2>
+                    <p className="text-xs text-navy-muted">
+                      Direct subscribers to The Russell Civilization Dispatch stored in your VPS database.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      try {
+                        await downloadSubscribersCsvFromBackend();
+                        showToast("Downloaded subscribers CSV");
+                      } catch {
+                        showToast("Unable to export CSV");
+                      }
+                    }}
+                    className="inline-flex cursor-pointer items-center gap-2 rounded-sm bg-navy-deep px-4 py-2 text-xs font-semibold text-gold-bright hover:bg-navy-royal"
+                  >
+                    <Download className="h-3.5 w-3.5" />
+                    <span>Export Subscribers CSV</span>
+                  </button>
+                </div>
+
+                {subscribers.length === 0 ? (
+                  <p className="p-10 text-center text-sm text-navy-muted">
+                    No subscribers recorded yet.
+                  </p>
+                ) : (
+                  <div className="divide-y divide-border-hairline">
+                    {subscribers.map((sub) => (
+                      <div
+                        key={sub.id}
+                        className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 text-sm"
+                      >
+                        <div>
+                          <p className="font-medium text-navy-deep">
+                            {sub.email}{" "}
+                            {sub.name && <span className="text-navy-muted">· {sub.name}</span>}
+                          </p>
+                          <p className="text-[11px] text-navy-muted">
+                            Edition: <strong className="uppercase">{sub.edition}</strong> · Joined{" "}
+                            {sub.subscribed_at.slice(0, 10)}
+                          </p>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => handleDeleteSubscriber(sub.id)}
+                          aria-label={`Remove ${sub.email}`}
+                          className="cursor-pointer rounded-sm border border-border-hairline p-2 text-navy-muted hover:border-red-300 hover:bg-red-50 hover:text-red-700"
+                        >
+                          <Trash2 className="h-3.5 w-3.5" />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* ==================== TAB 5: SECURITY, PASSWORD CHANGE & ADMINS ==================== */}
+        {activeTab === "security" && (
+          <div className="mt-7">
+            {!HAS_PYTHON_BACKEND ? (
+              <div className="rounded-sm border border-border-strong bg-ivory p-8 text-center">
+                <ShieldCheck className="mx-auto h-9 w-9 text-gold-sovereign" />
+                <h2 className="mt-3 font-editorial-display text-2xl font-semibold text-navy-deep">
+                  Multi-Admin Accounts &amp; In-Panel Password Management
+                </h2>
+                <p className="mx-auto mt-2 max-w-xl text-xs leading-relaxed text-navy-slate">
+                  In Local Preview Mode, passcode is controlled via Vercel&apos;s{" "}
+                  <code className="rounded bg-cream px-1.5 py-0.5 font-mono text-navy-deep">
+                    ADMIN_PASSWORD
+                  </code>{" "}
+                  variable. Connect your standalone Python VPS backend via{" "}
+                  <code className="rounded bg-cream px-1.5 py-0.5 font-mono text-navy-deep">
+                    NEXT_PUBLIC_API_URL
+                  </code>{" "}
+                  to enable live password changes and Super Admin / Editor account creation directly
+                  from this screen.
+                </p>
+              </div>
+            ) : (
+              <div className="grid gap-7 lg:grid-cols-12">
+                {/* Change My Password */}
+                <form
+                  onSubmit={handleChangePassword}
+                  className="space-y-4 rounded-sm border border-border-hairline bg-ivory p-6 shadow-xs lg:col-span-5"
+                >
+                  <div className="flex items-center gap-2 border-b border-border-hairline pb-3">
+                    <KeyRound className="h-4 w-4 text-gold-sovereign" />
+                    <h2 className="font-editorial-display text-2xl font-semibold text-navy-deep">
+                      Change My Password
+                    </h2>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-semibold text-navy-deep">
+                      Current Password
+                    </label>
+                    <input
+                      type="password"
+                      required
+                      value={currentPwd}
+                      onChange={(e) => setCurrentPwd(e.target.value)}
+                      className="mt-1 w-full rounded-sm border border-border-hairline bg-cream px-3 py-2 text-sm text-navy-deep focus:border-gold-sovereign focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-navy-deep">
+                      New Password (min. 8 characters)
+                    </label>
+                    <input
+                      type="password"
+                      required
+                      minLength={8}
+                      value={newPwd}
+                      onChange={(e) => setNewPwd(e.target.value)}
+                      className="mt-1 w-full rounded-sm border border-border-hairline bg-cream px-3 py-2 text-sm text-navy-deep focus:border-gold-sovereign focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-navy-deep">
+                      Confirm New Password
+                    </label>
+                    <input
+                      type="password"
+                      required
+                      minLength={8}
+                      value={confirmPwd}
+                      onChange={(e) => setConfirmPwd(e.target.value)}
+                      className="mt-1 w-full rounded-sm border border-border-hairline bg-cream px-3 py-2 text-sm text-navy-deep focus:border-gold-sovereign focus:outline-none"
+                    />
+                  </div>
+
+                  <button
+                    type="submit"
+                    disabled={pwdBusy}
+                    className="w-full cursor-pointer rounded-sm bg-navy-deep py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-gold-bright hover:bg-navy-royal disabled:opacity-50"
+                  >
+                    {pwdBusy ? "Updating..." : "Update Password"}
+                  </button>
+                </form>
+
+                {/* Manage Admin Accounts (Super Admin) */}
+                <div className="space-y-6 rounded-sm border border-border-hairline bg-ivory p-6 shadow-xs lg:col-span-7">
+                  <div className="flex items-center gap-2 border-b border-border-hairline pb-3">
+                    <Users className="h-4 w-4 text-gold-sovereign" />
+                    <h2 className="font-editorial-display text-2xl font-semibold text-navy-deep">
+                      Editorial Admin &amp; Editor Accounts
+                    </h2>
+                  </div>
+
+                  {currentAdmin?.role !== "super_admin" ? (
+                    <p className="text-xs text-navy-muted">
+                      Only Super Admins can add or remove editorial accounts.
+                    </p>
+                  ) : (
+                    <>
+                      {/* Existing Admins List */}
+                      <div className="divide-y divide-border-hairline rounded-sm border border-border-hairline bg-cream/60">
+                        {adminsList.map((adm) => (
+                          <div
+                            key={adm.id}
+                            className="flex items-center justify-between gap-3 px-4 py-3 text-xs"
+                          >
+                            <div>
+                              <p className="font-semibold text-navy-deep">
+                                {adm.name}{" "}
+                                <span className="ml-1 rounded-sm bg-navy-deep px-1.5 py-0.5 font-mono text-[9.5px] uppercase text-gold-bright">
+                                  {adm.role}
+                                </span>
+                              </p>
+                              <p className="text-navy-muted">{adm.email}</p>
+                            </div>
+                            {adm.id !== currentAdmin.id && (
+                              <button
+                                type="button"
+                                onClick={() => handleDeleteAdmin(adm.id)}
+                                className="cursor-pointer rounded-sm border border-border-hairline bg-ivory p-1.5 text-navy-muted hover:border-red-300 hover:text-red-700"
+                              >
+                                <Trash2 className="h-3.5 w-3.5" />
+                              </button>
+                            )}
+                          </div>
+                        ))}
+                      </div>
+
+                      {/* Add New Admin Form */}
+                      <form onSubmit={handleCreateAdmin} className="space-y-3 border-t border-border-hairline pt-4">
+                        <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-gold-sovereign">
+                          <UserPlus className="h-3.5 w-3.5" />
+                          Create New Admin / Editor
+                        </p>
+                        <div className="grid gap-3 sm:grid-cols-2">
+                          <input
+                            type="text"
+                            required
+                            value={newAdminName}
+                            onChange={(e) => setNewAdminName(e.target.value)}
+                            placeholder="Full Name"
+                            className="rounded-sm border border-border-hairline bg-cream px-3 py-2 text-xs text-navy-deep"
+                          />
+                          <input
+                            type="email"
+                            required
+                            value={newAdminEmail}
+                            onChange={(e) => setNewAdminEmail(e.target.value)}
+                            placeholder="Email Address"
+                            className="rounded-sm border border-border-hairline bg-cream px-3 py-2 text-xs text-navy-deep"
+                          />
+                          <input
+                            type="password"
+                            required
+                            minLength={8}
+                            value={newAdminPassword}
+                            onChange={(e) => setNewAdminPassword(e.target.value)}
+                            placeholder="Initial Password (8+ chars)"
+                            className="rounded-sm border border-border-hairline bg-cream px-3 py-2 text-xs text-navy-deep"
+                          />
+                          <select
+                            value={newAdminRole}
+                            onChange={(e) =>
+                              setNewAdminRole(e.target.value as "editor" | "super_admin")
+                            }
+                            className="rounded-sm border border-border-hairline bg-cream px-3 py-2 text-xs text-navy-deep"
+                          >
+                            <option value="editor">Editor (Write &amp; Publish)</option>
+                            <option value="super_admin">Super Admin (Full Control)</option>
+                          </select>
+                        </div>
+                        <button
+                          type="submit"
+                          disabled={adminCreateBusy}
+                          className="inline-flex cursor-pointer items-center gap-2 rounded-sm bg-navy-deep px-4 py-2 text-xs font-semibold text-gold-bright hover:bg-navy-royal disabled:opacity-50"
+                        >
+                          <UserPlus className="h-3.5 w-3.5" />
+                          <span>{adminCreateBusy ? "Creating..." : "Add Editorial Account"}</span>
+                        </button>
+                      </form>
+                    </>
+                  )}
+                </div>
+              </div>
+            )}
           </div>
         )}
       </div>

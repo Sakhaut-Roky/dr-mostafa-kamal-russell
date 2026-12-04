@@ -228,7 +228,10 @@ export function EssaysSection({ compact = false }: { compact?: boolean }) {
                     src={featuredEssay.coverImage}
                     alt={featuredEssay.coverAlt}
                     fill
-                    unoptimized={featuredEssay.coverImage.startsWith("data:")}
+                    unoptimized={
+                      featuredEssay.coverImage.startsWith("data:") ||
+                      featuredEssay.coverImage.startsWith("http")
+                    }
                     sizes="(max-width: 1024px) 100vw, 520px"
                     className="object-cover object-top"
                   />
@@ -266,7 +269,9 @@ export function EssaysSection({ compact = false }: { compact?: boolean }) {
                     src={essay.coverImage}
                     alt={essay.coverAlt}
                     fill
-                    unoptimized={essay.coverImage.startsWith("data:")}
+                    unoptimized={
+                      essay.coverImage.startsWith("data:") || essay.coverImage.startsWith("http")
+                    }
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 400px"
                     className="object-cover object-[50%_20%] transition-transform duration-700 group-hover:scale-[1.04]"
                   />

@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Image from "next/image";
 import { Mail, CheckCircle2, Eye, X, Shield } from "lucide-react";
 import { useSite } from "@/context/SiteContext";
+import { API_BASE, HAS_PYTHON_BACKEND } from "@/lib/backendApi";
 
 export function NewsletterSection() {
   const { lang, showToast } = useSite();
@@ -30,14 +31,15 @@ export function NewsletterSection() {
 
     setSubmitting(true);
     try {
-      const res = await fetch("/api/newsletter", {
+      const endpoint = HAS_PYTHON_BACKEND ? `${API_BASE}/api/newsletter` : "/api/newsletter";
+      const res = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name: name.trim(), email: email.trim(), edition }),
       });
       const data = await res.json();
       if (!res.ok) {
-        setError(data.error || "Unable to complete subscription.");
+        setError(data.detail || data.error || "Unable to complete subscription.");
       } else {
         setSubscribed(true);
         showToast(

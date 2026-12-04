@@ -267,7 +267,9 @@ export function SearchModal() {
                       alt={item.title}
                       width={48}
                       height={40}
-                      unoptimized={item.image.startsWith("data:")}
+                      unoptimized={
+                        item.image.startsWith("data:") || item.image.startsWith("http")
+                      }
                       className="h-full w-full object-cover object-top"
                     />
                   </div>

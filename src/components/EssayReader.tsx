@@ -275,7 +275,9 @@ export function EssayReader({ essay }: { essay: Essay }) {
                 alt={essay.coverAlt}
                 fill
                 priority
-                unoptimized={essay.coverImage.startsWith("data:")}
+                unoptimized={
+                  essay.coverImage.startsWith("data:") || essay.coverImage.startsWith("http")
+                }
                 sizes="(max-width: 1024px) 100vw, 768px"
                 className="object-cover object-top"
               />
