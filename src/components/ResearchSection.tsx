@@ -491,6 +491,14 @@ export function ResearchSection({ compact = false }: { compact?: boolean }) {
           <div className="mt-8 grid gap-6 md:grid-cols-2">
             {policyWhitepapers.map((wp) => {
               const isOpen = expandedWp === wp.id;
+              const wpThumb =
+                wp.id === "wp-2026-05"
+                  ? "/images/russell/pink-hydrogen.jpg"
+                  : wp.id === "wp-2026-01"
+                  ? "/images/russell/green-hydrogen-plant-200mw.jpg"
+                  : wp.id === "wp-2026-02"
+                  ? "/images/russell/bangladesh-sovereign.jpg"
+                  : "/images/russell/executive-law.jpg";
               return (
                 <article
                   key={wp.id}
@@ -498,21 +506,34 @@ export function ResearchSection({ compact = false }: { compact?: boolean }) {
                   className="editorial-frame flex flex-col justify-between rounded-sm border border-border-hairline bg-ivory p-6 transition hover:-translate-y-0.5 hover:border-gold-sovereign/70 hover:shadow-lg"
                 >
                   <div>
-                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                      <span className="inline-flex items-center gap-1.5 rounded-sm bg-navy-deep px-2.5 py-1 font-mono text-[11px] font-semibold text-gold-bright">
-                        <FileText className="h-3 w-3" />
-                        {wp.refCode}
-                      </span>
-                      <span className="text-navy-muted">
-                        {wp.publishedDate} · {wp.pages} pp. · {wp.readTime}
-                      </span>
+                    <div className="flex items-start gap-4">
+                      <div className="relative h-14 w-20 shrink-0 overflow-hidden rounded-sm border border-gold-sovereign/40 bg-navy-deep">
+                        <Image
+                          src={wpThumb}
+                          alt={wp.title}
+                          width={80}
+                          height={56}
+                          className="h-full w-full object-cover object-top"
+                        />
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                          <span className="inline-flex items-center gap-1.5 rounded-sm bg-navy-deep px-2.5 py-1 font-mono text-[11px] font-semibold text-gold-bright">
+                            <FileText className="h-3 w-3" />
+                            {wp.refCode}
+                          </span>
+                          <span className="text-navy-muted">
+                            {wp.publishedDate} · {wp.pages} pp.
+                          </span>
+                        </div>
+                        <p className="mt-2 text-[10.5px] font-semibold uppercase tracking-[0.18em] text-gold-sovereign">
+                          {lang === "bn" ? wp.categoryBn : wp.category}
+                        </p>
+                      </div>
                     </div>
 
-                    <p className="mt-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-gold-sovereign">
-                      {lang === "bn" ? wp.categoryBn : wp.category}
-                    </p>
                     <h4
-                      className={`mt-1.5 text-xl font-semibold leading-snug text-navy-deep ${
+                      className={`mt-3 text-xl font-semibold leading-snug text-navy-deep ${
                         lang === "bn" ? "font-editorial-bn text-lg" : "font-editorial-display text-2xl"
                       }`}
                     >

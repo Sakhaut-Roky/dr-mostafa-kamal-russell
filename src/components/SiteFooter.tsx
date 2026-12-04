@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { useSite } from "@/context/SiteContext";
 
@@ -15,8 +16,14 @@ export function SiteFooter() {
           {/* Identity Column */}
           <div className="lg:col-span-5">
             <div className="flex items-center gap-3.5">
-              <div className="flex h-11 w-11 items-center justify-center rounded-sm border border-gold-bright/50 bg-navy-royal text-gold-bright">
-                <span className="font-editorial-display text-xl font-semibold tracking-wider">MR</span>
+              <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-sm border border-gold-bright/70 bg-navy-royal shadow-md ring-1 ring-gold-bright/25">
+                <Image
+                  src="/images/russell/logo-portrait.jpg"
+                  alt="Dr. Engineer Advocate Mohammad Mostafa Kamal Russell"
+                  width={48}
+                  height={48}
+                  className="h-full w-full object-cover object-top"
+                />
               </div>
               <div>
                 <p className="font-editorial-display text-2xl font-semibold tracking-tight text-cream">

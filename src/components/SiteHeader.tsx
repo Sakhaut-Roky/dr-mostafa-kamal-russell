@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Search, Menu, X, Globe, BookOpen } from "lucide-react";
 import { useSite } from "@/context/SiteContext";
@@ -26,13 +27,17 @@ export function SiteHeader() {
       <div className="h-[2px] w-full bg-gradient-to-r from-navy-deep via-gold-sovereign to-navy-deep" />
 
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3.5 py-3 sm:gap-4 sm:px-8 sm:py-3.5">
-        {/* Identity / Monogram */}
+        {/* Identity / Custom Portrait Logo */}
         <Link href="/" className="group flex min-w-0 shrink items-center gap-2.5 focus:outline-none sm:shrink-0 sm:gap-3">
-          <div className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-sm border border-gold-sovereign/50 bg-navy-deep text-gold-bright shadow-sm transition-transform duration-300 group-hover:scale-[1.03] sm:h-10 sm:w-10">
-            <span className="font-editorial-display text-base font-semibold tracking-wider sm:text-lg">
-              MR
-            </span>
-            <span className="pointer-events-none absolute inset-[3px] border border-gold-bright/25" />
+          <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-sm border border-gold-sovereign/75 bg-navy-deep shadow-sm ring-1 ring-gold-bright/30 transition-transform duration-300 group-hover:scale-[1.05] sm:h-10 sm:w-10">
+            <Image
+              src="/images/russell/logo-portrait.jpg"
+              alt="Dr. Engineer Advocate Mohammad Mostafa Kamal Russell"
+              width={44}
+              height={44}
+              priority
+              className="h-full w-full object-cover object-top"
+            />
           </div>
           <div className="min-w-0 leading-tight">
             <p

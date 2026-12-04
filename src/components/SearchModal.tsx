@@ -2,16 +2,8 @@
 
 import React, { useState, useMemo, useEffect, useRef } from "react";
 import Link from "next/link";
-import {
-  Search,
-  X,
-  FileText,
-  BookOpen,
-  FlaskConical,
-  Globe2,
-  Bookmark,
-  ArrowUpRight,
-} from "lucide-react";
+import Image from "next/image";
+import { Search, X, ArrowUpRight } from "lucide-react";
 import { useSite } from "@/context/SiteContext";
 import { essays } from "@/data/essays";
 import { researchFrameworks, policyWhitepapers } from "@/data/research";
@@ -27,6 +19,7 @@ interface SearchEntry {
   title: string;
   subtitle: string;
   href: string;
+  image: string;
   searchBlob: string;
   meta: string;
 }
@@ -38,6 +31,7 @@ const ALL_ENTRIES: SearchEntry[] = [
     title: e.title,
     subtitle: `${e.category} · ${e.titleBn}`,
     href: `/essays/${e.slug}`,
+    image: e.coverImage,
     meta: e.readTimeLabel,
     searchBlob: `${e.title} ${e.titleBn} ${e.subtitle} ${e.subtitleBn} ${e.excerpt} ${e.excerptBn} ${e.category} ${e.categoryBn} ${e.tags.join(" ")}`.toLowerCase(),
   })),
@@ -47,6 +41,7 @@ const ALL_ENTRIES: SearchEntry[] = [
     title: f.title,
     subtitle: `${f.domain} · ${f.titleBn}`,
     href: `/research#${f.id}`,
+    image: f.image,
     meta: f.status,
     searchBlob: `${f.title} ${f.titleBn} ${f.subtitle} ${f.summary} ${f.domain} ${f.coreThesis}`.toLowerCase(),
   })),
@@ -56,6 +51,14 @@ const ALL_ENTRIES: SearchEntry[] = [
     title: w.title,
     subtitle: `${w.refCode} · ${w.category}`,
     href: `/research#${w.id}`,
+    image:
+      w.id === "wp-2026-05"
+        ? "/images/russell/pink-hydrogen.jpg"
+        : w.id === "wp-2026-01"
+        ? "/images/russell/green-hydrogen-plant-200mw.jpg"
+        : w.id === "wp-2026-02"
+        ? "/images/russell/bangladesh-sovereign.jpg"
+        : "/images/russell/executive-law.jpg",
     meta: `${w.pages} pp. PDF`,
     searchBlob: `${w.title} ${w.titleBn} ${w.refCode} ${w.category} ${w.abstract} ${w.abstractBn}`.toLowerCase(),
   })),
@@ -65,6 +68,7 @@ const ALL_ENTRIES: SearchEntry[] = [
     title: b.title,
     subtitle: `${b.category} · ${b.titleBn}`,
     href: `/books#${b.id}`,
+    image: "/images/russell/polymath-portrait.jpg",
     meta: `${b.year} · ${b.pages} pp.`,
     searchBlob: `${b.title} ${b.titleBn} ${b.subtitle} ${b.synopsis} ${b.category} ${b.isbn}`.toLowerCase(),
   })),
@@ -74,6 +78,7 @@ const ALL_ENTRIES: SearchEntry[] = [
     title: k.title,
     subtitle: `${k.event} · ${k.location}`,
     href: `/engagement#${k.id}`,
+    image: k.image,
     meta: k.date,
     searchBlob: `${k.title} ${k.titleBn} ${k.event} ${k.location} ${k.summary}`.toLowerCase(),
   })),
@@ -83,6 +88,7 @@ const ALL_ENTRIES: SearchEntry[] = [
     title: `${r.title} — ${r.author}`,
     subtitle: `${r.discipline} · Curated Review`,
     href: `/reading-list#${r.id}`,
+    image: "/images/russell/curator-portrait.jpg",
     meta: r.year,
     searchBlob: `${r.title} ${r.author} ${r.discipline} ${r.russellReview} ${r.russellReviewBn}`.toLowerCase(),
   })),
@@ -130,23 +136,6 @@ export function SearchModal() {
 
   if (!searchOpen) return null;
 
-  const iconFor = (kind: ResultKind) => {
-    switch (kind) {
-      case "Essay":
-        return <FileText className="h-4 w-4 text-gold-sovereign" />;
-      case "Framework":
-        return <FlaskConical className="h-4 w-4 text-gold-sovereign" />;
-      case "Whitepaper":
-        return <FileText className="h-4 w-4 text-navy-royal" />;
-      case "Book":
-        return <BookOpen className="h-4 w-4 text-gold-sovereign" />;
-      case "Keynote":
-        return <Globe2 className="h-4 w-4 text-navy-royal" />;
-      case "Reading List":
-        return <Bookmark className="h-4 w-4 text-gold-sovereign" />;
-    }
-  };
-
   return (
     <div
       role="dialog"
@@ -170,7 +159,7 @@ export function SearchModal() {
             placeholder={
               lang === "bn"
                 ? "প্রবন্ধ, গবেষণা, নীতিপত্র, বই বা বিষয় খুঁজুন (ইংরেজি বা বাংলায়)..."
-                : "Search essays, whitepapers, books, hydrogen, energy law, Sufism..."
+                : "Search essays, whitepapers, books, green/pink hydrogen, energy law, Sufism..."
             }
             className="w-full bg-transparent text-base text-navy-deep placeholder:text-navy-muted focus:outline-none"
           />
@@ -201,7 +190,7 @@ export function SearchModal() {
                 key={kind}
                 type="button"
                 onClick={() => setFilter(kind)}
-                className={`rounded-sm px-2.5 py-1 text-[11px] font-medium transition ${
+                className={`cursor-pointer rounded-sm px-2.5 py-1 text-[11px] font-medium transition ${
                   filter === kind
                     ? "bg-navy-deep text-cream"
                     : "bg-ivory text-navy-slate hover:bg-parchment"
@@ -225,7 +214,7 @@ export function SearchModal() {
                   key={topic}
                   type="button"
                   onClick={() => setQuery(topic)}
-                  className="rounded-sm border border-border-hairline bg-cream px-2.5 py-1 text-xs text-navy-slate transition hover:border-gold-sovereign hover:text-navy-deep"
+                  className="cursor-pointer rounded-sm border border-border-hairline bg-cream px-2.5 py-1 text-xs text-navy-slate transition hover:border-gold-sovereign hover:text-navy-deep"
                 >
                   {topic}
                 </button>
@@ -234,19 +223,19 @@ export function SearchModal() {
           </div>
         )}
 
-        {/* Results */}
-        <div className="max-h-[55vh] overflow-y-auto divide-y divide-border-hairline/70">
+        {/* Results with Visual Thumbnails */}
+        <div className="max-h-[55vh] divide-y divide-border-hairline/70 overflow-y-auto">
           {results.length === 0 ? (
             <div className="px-6 py-12 text-center">
               <p className="font-editorial-display text-xl text-navy-deep">
                 No matching works found for &ldquo;{query}&rdquo;
               </p>
               <p className="mt-1 text-xs text-navy-muted">
-                Try keywords like Hydrogen, Carbon, ISDS, Rumi, Satire, or explore the full{" "}
+                Try keywords like Green Hydrogen, Pink Hydrogen, ISDS, Rumi, Satire, or explore the full{" "}
                 <Link
                   href="/index"
-                  onClick={() => setSearchOpen(false)}
-                  className="underline decoration-gold-sovereign text-navy-deep"
+                  onClick={handleClose}
+                  className="text-navy-deep underline decoration-gold-sovereign"
                 >
                   Topic Index
                 </Link>
@@ -258,12 +247,18 @@ export function SearchModal() {
               <Link
                 key={item.id}
                 href={item.href}
-                onClick={() => setSearchOpen(false)}
+                onClick={handleClose}
                 className="group flex items-start justify-between gap-4 px-5 py-3.5 transition hover:bg-cream"
               >
                 <div className="flex items-start gap-3">
-                  <div className="mt-0.5 rounded-sm border border-border-hairline bg-cream p-1.5">
-                    {iconFor(item.kind)}
+                  <div className="relative mt-0.5 h-10 w-12 shrink-0 overflow-hidden rounded-sm border border-gold-sovereign/35 bg-navy-deep">
+                    <Image
+                      src={item.image}
+                      alt={item.title}
+                      width={48}
+                      height={40}
+                      className="h-full w-full object-cover object-top"
+                    />
                   </div>
                   <div>
                     <div className="flex items-center gap-2">
@@ -291,7 +286,7 @@ export function SearchModal() {
           </span>
           <Link
             href="/index"
-            onClick={() => setSearchOpen(false)}
+            onClick={handleClose}
             className="font-medium text-navy-deep underline decoration-gold-sovereign underline-offset-4 hover:text-gold-sovereign"
           >
             Browse Complete Topic Index →
