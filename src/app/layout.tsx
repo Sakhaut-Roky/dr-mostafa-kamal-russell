@@ -10,6 +10,7 @@ import { SiteProvider } from "@/context/SiteContext";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SearchModal } from "@/components/SearchModal";
+import { ScrollToTopButton } from "@/components/ScrollToTopButton";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -64,6 +65,7 @@ export default function RootLayout({
           <SearchModal />
           <main className="flex-1">{children}</main>
           <SiteFooter />
+          <ScrollToTopButton />
         </SiteProvider>
       </body>
     </html>
