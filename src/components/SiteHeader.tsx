@@ -14,7 +14,7 @@ const navLinks = [
   { href: "/books", label: "Books", labelBn: "বইসমূহ" },
   { href: "/engagement", label: "Engagement", labelBn: "বৈশ্বিক মঞ্চ" },
   { href: "/reading-list", label: "Reading List", labelBn: "পাঠতালিকা" },
-  { href: "/index", label: "Index", labelBn: "বিষয়সূচি" },
+  { href: "/topics", label: "Index", labelBn: "বিষয়সূচি" },
 ];
 
 export function SiteHeader() {

@@ -239,7 +239,7 @@ export default function SearchModalDialog() {
               <p className="mt-1 text-xs text-navy-muted">
                 Try keywords like Green Hydrogen, Pink Hydrogen, ISDS, Rumi, Satire, or explore the full{" "}
                 <Link
-                  href="/index"
+                  href="/topics"
                   onClick={handleClose}
                   className="text-navy-deep underline decoration-gold-sovereign"
                 >
@@ -294,7 +294,7 @@ export default function SearchModalDialog() {
             {results.length} {results.length === 1 ? "entry" : "entries"} indexed across archive
           </span>
           <Link
-            href="/index"
+            href="/topics"
             onClick={handleClose}
             className="font-medium text-navy-deep underline decoration-gold-sovereign underline-offset-4 hover:text-gold-sovereign"
           >

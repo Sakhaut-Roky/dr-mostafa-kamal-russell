@@ -111,7 +111,7 @@ export function SiteFooter() {
                   </Link>
                 </li>
                 <li>
-                  <Link href="/index" className="transition hover:text-gold-bright">
+                  <Link href="/topics" className="transition hover:text-gold-bright">
                     {lang === "bn" ? "বিষয়ভিত্তিক ইনডেক্স" : "Complete Topic Index"}
                   </Link>
                 </li>

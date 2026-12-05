@@ -11,7 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/books", priority: 0.85, changeFrequency: "monthly" as const },
     { path: "/engagement", priority: 0.85, changeFrequency: "monthly" as const },
     { path: "/reading-list", priority: 0.8, changeFrequency: "monthly" as const },
-    { path: "/index", priority: 0.75, changeFrequency: "monthly" as const },
+    { path: "/topics", priority: 0.75, changeFrequency: "monthly" as const },
   ].map((r) => ({
     url: `${SITE_URL}${r.path}`,
     lastModified: new Date("2026-12-06"),
