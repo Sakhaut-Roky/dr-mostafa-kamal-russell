@@ -246,14 +246,14 @@ export default function TopicIndexPage() {
         </div>
 
         {/* Visual Topic Cards Grid — Every Topic Paired with its Related Thumbnail Photo */}
-        <div className="mt-10 grid gap-6 md:grid-cols-2">
+        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
           {filtered.map((group) => (
             <div
               key={group.topic}
-              className="editorial-frame group rounded-sm border border-border-hairline bg-ivory p-5 transition hover:border-gold-sovereign/75 hover:shadow-md sm:p-6"
+              className="editorial-frame group min-w-0 overflow-hidden rounded-sm border border-border-hairline bg-ivory p-5 transition hover:border-gold-sovereign/75 hover:shadow-md sm:p-6"
             >
               {/* Topic Heading + Topic-Related Visual Thumbnail */}
-              <div className="flex items-center gap-4 border-b border-border-hairline/80 pb-4">
+              <div className="flex min-w-0 items-center gap-4 border-b border-border-hairline/80 pb-4">
                 <div className="relative h-12 w-16 shrink-0 overflow-hidden rounded-sm border border-gold-sovereign/45 bg-navy-deep shadow-2xs">
                   <Image
                     src={group.image}
@@ -264,7 +264,7 @@ export default function TopicIndexPage() {
                   />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <h2 className="flex items-center gap-1.5 font-editorial-display text-2xl font-semibold leading-tight text-navy-deep">
+                  <h2 className="flex min-w-0 items-center gap-1.5 font-editorial-display text-2xl font-semibold leading-tight text-navy-deep">
                     <Hash className="h-4 w-4 shrink-0 text-gold-sovereign" />
                     <span className="truncate">{group.topic}</span>
                   </h2>
@@ -279,13 +279,13 @@ export default function TopicIndexPage() {
                   <li key={`${group.topic}-${entry.href}-${entry.title}`} className="py-2.5">
                     <Link
                       href={entry.href}
-                      className="group/link flex items-start justify-between gap-3"
+                      className="group/link flex min-w-0 items-start justify-between gap-3"
                     >
-                      <div>
+                      <div className="min-w-0 flex-1">
                         <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-gold-sovereign">
                           {entry.kind}
                         </p>
-                        <p className="mt-0.5 font-editorial-body text-[15px] text-navy-deep group-hover/link:text-navy-royal group-hover/link:underline">
+                        <p className="mt-0.5 break-words font-editorial-body text-[15px] text-navy-deep group-hover/link:text-navy-royal group-hover/link:underline">
                           {entry.title}
                         </p>
                       </div>
