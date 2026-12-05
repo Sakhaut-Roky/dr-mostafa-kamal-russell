@@ -13,21 +13,11 @@ export default function HomePage() {
       <SectionRail />
       <SignatureHero />
       <ResearchSection compact />
-      <div className="cv-auto">
-        <EssaysSection compact />
-      </div>
-      <div className="cv-auto">
-        <BooksSection compact />
-      </div>
-      <div className="cv-auto">
-        <EngagementSection compact />
-      </div>
-      <div className="cv-auto">
-        <ReadingListSection compact />
-      </div>
-      <div className="cv-auto">
-        <NewsletterSection />
-      </div>
+      <EssaysSection compact />
+      <BooksSection compact />
+      <EngagementSection compact />
+      <ReadingListSection compact />
+      <NewsletterSection />
     </>
   );
 }
