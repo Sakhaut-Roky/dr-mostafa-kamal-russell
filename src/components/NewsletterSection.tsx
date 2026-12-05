@@ -4,10 +4,12 @@ import React, { useState } from "react";
 import Image from "next/image";
 import { Mail, CheckCircle2, Eye, X, Shield } from "lucide-react";
 import { useSite } from "@/context/SiteContext";
+import { useCms } from "@/context/CmsContext";
 import { API_BASE, HAS_PYTHON_BACKEND } from "@/lib/backendApi";
 
 export function NewsletterSection() {
   const { lang, showToast } = useSite();
+  const { siteProfile } = useCms();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [edition, setEdition] = useState<"en" | "bn" | "both">("both");
@@ -66,9 +68,13 @@ export function NewsletterSection() {
           <div className="relative z-10 -mt-14 mb-6 flex justify-center sm:-mt-16">
             <div className="relative h-20 w-20 overflow-hidden rounded-full border-2 border-gold-bright bg-navy-deep shadow-xl ring-4 ring-navy-deep">
               <Image
-                src="/images/russell/author-portrait.jpg"
-                alt="Dr. Engineer Advocate Mohammad Mostafa Kamal Russell"
+                src={siteProfile.authorPortraitImage}
+                alt={siteProfile.brandShortEn}
                 fill
+                unoptimized={
+                  siteProfile.authorPortraitImage.startsWith("data:") ||
+                  siteProfile.authorPortraitImage.startsWith("http")
+                }
                 sizes="80px"
                 className="object-cover object-top"
               />
@@ -88,18 +94,14 @@ export function NewsletterSection() {
                   lang === "bn" ? "font-editorial-bn text-2xl sm:text-4xl" : "font-editorial-display"
                 }`}
               >
-                {lang === "bn"
-                  ? "সরাসরি আপনার ইনবক্সে—কোনো অ্যালগরিদম ছাড়াই গভীর বিশ্লেষণধর্মী চিঠি"
-                  : "Direct Global Dispatch: One Deep Letter Every Fortnight"}
+                {lang === "bn" ? siteProfile.newsletterHeadingBn : siteProfile.newsletterHeadingEn}
               </h2>
               <p
                 className={`mt-4 max-w-xl text-sm leading-relaxed text-cream/80 sm:text-base ${
                   lang === "bn" ? "font-editorial-bn" : "font-editorial-body text-lg"
                 }`}
               >
-                {lang === "bn"
-                  ? "সোশ্যাল মিডিয়ার অ্যালগরিদম বা কোলাহলের ওপর নির্ভর না করে প্রতি দুই সপ্তাহ বা মাসে একটি করে দীর্ঘ, গবেষণালব্ধ প্রবন্ধ—জ্বালানি বিজ্ঞান, আন্তর্জাতিক আইন, দর্শন ও সাহিত্য নিয়ে।"
-                  : "No algorithms, no clickbait, no sponsors. Twice a month, receive a single unhurried analytical letter covering post-fossil civilization, energy jurisprudence, philosophy, and curated books."}
+                {lang === "bn" ? siteProfile.newsletterPitchBn : siteProfile.newsletterPitchEn}
               </p>
 
               <div className="mt-6 flex flex-wrap items-center gap-4 text-xs text-cream/70">

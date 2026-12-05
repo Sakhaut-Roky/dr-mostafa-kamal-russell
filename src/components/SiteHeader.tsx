@@ -6,6 +6,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Search, Menu, X, Globe, BookOpen } from "lucide-react";
 import { useSite } from "@/context/SiteContext";
+import { useCms } from "@/context/CmsContext";
 
 const navLinks = [
   { href: "/essays", label: "Essays", labelBn: "প্রবন্ধ" },
@@ -18,6 +19,7 @@ const navLinks = [
 
 export function SiteHeader() {
   const { lang, setLang, setSearchOpen } = useSite();
+  const { siteProfile } = useCms();
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -31,11 +33,15 @@ export function SiteHeader() {
         <Link href="/" className="group flex min-w-0 shrink items-center gap-2.5 focus:outline-none sm:shrink-0 sm:gap-3">
           <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-sm border border-gold-sovereign/75 bg-navy-deep shadow-sm ring-1 ring-gold-bright/30 transition-transform duration-300 group-hover:scale-[1.05] sm:h-10 sm:w-10">
             <Image
-              src="/images/russell/logo-portrait.jpg"
-              alt="Dr. Engineer Advocate Mohammad Mostafa Kamal Russell"
+              src={siteProfile.logoImage}
+              alt={siteProfile.brandShortEn}
               width={44}
               height={44}
               priority
+              unoptimized={
+                siteProfile.logoImage.startsWith("data:") ||
+                siteProfile.logoImage.startsWith("http")
+              }
               className="h-full w-full object-cover object-top"
             />
           </div>
@@ -45,12 +51,10 @@ export function SiteHeader() {
                 lang === "bn" ? "font-editorial-bn text-sm sm:text-lg" : ""
               }`}
             >
-              {lang === "bn" ? "ড. মোস্তফা কামাল রাসেল" : "Dr. M. K. Russell"}
+              {lang === "bn" ? siteProfile.brandShortBn : siteProfile.brandShortEn}
             </p>
             <p className="hidden truncate text-[10px] font-medium uppercase tracking-[0.18em] text-navy-muted sm:block">
-              {lang === "bn"
-                ? "জ্বালানি বিজ্ঞান · আইন · সাহিত্য"
-                : "Energy Science · Law · Civilization"}
+              {lang === "bn" ? siteProfile.brandSubtitleBn : siteProfile.brandSubtitleEn}
             </p>
           </div>
         </Link>

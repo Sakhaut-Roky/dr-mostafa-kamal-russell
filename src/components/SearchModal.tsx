@@ -6,10 +6,7 @@ import Image from "next/image";
 import { Search, X, ArrowUpRight } from "lucide-react";
 import { useSite } from "@/context/SiteContext";
 import { useEssays } from "@/context/EssaysContext";
-import { researchFrameworks, policyWhitepapers } from "@/data/research";
-import { publishedBooks } from "@/data/books";
-import { keynoteEvents } from "@/data/engagement";
-import { curatedReadingList } from "@/data/readingList";
+import { useCms } from "@/context/CmsContext";
 
 type ResultKind = "Essay" | "Framework" | "Whitepaper" | "Book" | "Keynote" | "Reading List";
 
@@ -23,66 +20,6 @@ interface SearchEntry {
   searchBlob: string;
   meta: string;
 }
-
-const STATIC_ENTRIES: SearchEntry[] = [
-  ...researchFrameworks.map((f) => ({
-    id: `fw-${f.id}`,
-    kind: "Framework" as const,
-    title: f.title,
-    subtitle: `${f.domain} · ${f.titleBn}`,
-    href: `/research#${f.id}`,
-    image: f.image,
-    meta: f.status,
-    searchBlob: `${f.title} ${f.titleBn} ${f.subtitle} ${f.summary} ${f.domain} ${f.coreThesis}`.toLowerCase(),
-  })),
-  ...policyWhitepapers.map((w) => ({
-    id: `wp-${w.id}`,
-    kind: "Whitepaper" as const,
-    title: w.title,
-    subtitle: `${w.refCode} · ${w.category}`,
-    href: `/research#${w.id}`,
-    image:
-      w.id === "wp-2026-05"
-        ? "/images/russell/pink-hydrogen.jpg"
-        : w.id === "wp-2026-01"
-        ? "/images/russell/green-hydrogen-plant-200mw.jpg"
-        : w.id === "wp-2026-02"
-        ? "/images/russell/bangladesh-sovereign.jpg"
-        : "/images/russell/executive-law.jpg",
-    meta: `${w.pages} pp. PDF`,
-    searchBlob: `${w.title} ${w.titleBn} ${w.refCode} ${w.category} ${w.abstract} ${w.abstractBn}`.toLowerCase(),
-  })),
-  ...publishedBooks.map((b) => ({
-    id: `book-${b.id}`,
-    kind: "Book" as const,
-    title: b.title,
-    subtitle: `${b.category} · ${b.titleBn}`,
-    href: `/books#${b.id}`,
-    image: "/images/russell/polymath-portrait.jpg",
-    meta: `${b.year} · ${b.pages} pp.`,
-    searchBlob: `${b.title} ${b.titleBn} ${b.subtitle} ${b.synopsis} ${b.category} ${b.isbn}`.toLowerCase(),
-  })),
-  ...keynoteEvents.map((k) => ({
-    id: `keynote-${k.id}`,
-    kind: "Keynote" as const,
-    title: k.title,
-    subtitle: `${k.event} · ${k.location}`,
-    href: `/engagement#${k.id}`,
-    image: k.image,
-    meta: k.date,
-    searchBlob: `${k.title} ${k.titleBn} ${k.event} ${k.location} ${k.summary}`.toLowerCase(),
-  })),
-  ...curatedReadingList.map((r) => ({
-    id: `read-${r.id}`,
-    kind: "Reading List" as const,
-    title: `${r.title} — ${r.author}`,
-    subtitle: `${r.discipline} · Curated Review`,
-    href: `/reading-list#${r.id}`,
-    image: "/images/russell/curator-portrait.jpg",
-    meta: r.year,
-    searchBlob: `${r.title} ${r.author} ${r.discipline} ${r.russellReview} ${r.russellReviewBn}`.toLowerCase(),
-  })),
-];
 
 const SUGGESTED_TOPICS = [
   "Green Hydrogen",
@@ -99,6 +36,13 @@ const SUGGESTED_TOPICS = [
 export function SearchModal() {
   const { searchOpen, setSearchOpen, lang } = useSite();
   const { publishedEssays } = useEssays();
+  const {
+    researchFrameworks,
+    policyWhitepapers,
+    publishedBooks,
+    keynoteEvents,
+    curatedReadingList,
+  } = useCms();
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<ResultKind | "All">("All");
   const inputRef = useRef<HTMLInputElement>(null);
@@ -115,9 +59,65 @@ export function SearchModal() {
         meta: e.readTimeLabel,
         searchBlob: `${e.title} ${e.titleBn} ${e.subtitle} ${e.subtitleBn} ${e.excerpt} ${e.excerptBn} ${e.category} ${e.categoryBn} ${e.tags.join(" ")}`.toLowerCase(),
       })),
-      ...STATIC_ENTRIES,
+      ...researchFrameworks.map((f) => ({
+        id: `fw-${f.id}`,
+        kind: "Framework" as const,
+        title: f.title,
+        subtitle: `${f.domain} · ${f.titleBn}`,
+        href: `/research#${f.id}`,
+        image: f.image,
+        meta: f.status,
+        searchBlob: `${f.title} ${f.titleBn} ${f.subtitle} ${f.summary} ${f.domain} ${f.coreThesis}`.toLowerCase(),
+      })),
+      ...policyWhitepapers.map((w) => ({
+        id: `wp-${w.id}`,
+        kind: "Whitepaper" as const,
+        title: w.title,
+        subtitle: `${w.refCode} · ${w.category}`,
+        href: `/research#${w.id}`,
+        image:
+          w.id === "wp-2026-05"
+            ? "/images/russell/pink-hydrogen.jpg"
+            : w.id === "wp-2026-01"
+            ? "/images/russell/green-hydrogen-plant-200mw.jpg"
+            : w.id === "wp-2026-02"
+            ? "/images/russell/bangladesh-sovereign.jpg"
+            : "/images/russell/executive-law.jpg",
+        meta: `${w.pages} pp. PDF`,
+        searchBlob: `${w.title} ${w.titleBn} ${w.refCode} ${w.category} ${w.abstract} ${w.abstractBn}`.toLowerCase(),
+      })),
+      ...publishedBooks.map((b) => ({
+        id: `book-${b.id}`,
+        kind: "Book" as const,
+        title: b.title,
+        subtitle: `${b.category} · ${b.titleBn}`,
+        href: `/books#${b.id}`,
+        image: "/images/russell/polymath-portrait.jpg",
+        meta: `${b.year} · ${b.pages} pp.`,
+        searchBlob: `${b.title} ${b.titleBn} ${b.subtitle} ${b.synopsis} ${b.category} ${b.isbn}`.toLowerCase(),
+      })),
+      ...keynoteEvents.map((k) => ({
+        id: `keynote-${k.id}`,
+        kind: "Keynote" as const,
+        title: k.title,
+        subtitle: `${k.event} · ${k.location}`,
+        href: `/engagement#${k.id}`,
+        image: k.image,
+        meta: k.date,
+        searchBlob: `${k.title} ${k.titleBn} ${k.event} ${k.location} ${k.summary}`.toLowerCase(),
+      })),
+      ...curatedReadingList.map((r) => ({
+        id: `read-${r.id}`,
+        kind: "Reading List" as const,
+        title: `${r.title} — ${r.author}`,
+        subtitle: `${r.discipline} · Curated Review`,
+        href: `/reading-list#${r.id}`,
+        image: "/images/russell/curator-portrait.jpg",
+        meta: r.year,
+        searchBlob: `${r.title} ${r.author} ${r.discipline} ${r.russellReview} ${r.russellReviewBn}`.toLowerCase(),
+      })),
     ],
-    [publishedEssays]
+    [publishedEssays, researchFrameworks, policyWhitepapers, publishedBooks, keynoteEvents, curatedReadingList]
   );
 
   const handleClose = () => {

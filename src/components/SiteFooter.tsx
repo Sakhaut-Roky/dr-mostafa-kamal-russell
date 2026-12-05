@@ -5,9 +5,11 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { useSite } from "@/context/SiteContext";
+import { useCms } from "@/context/CmsContext";
 
 export function SiteFooter() {
   const { lang, setLang, setSearchOpen } = useSite();
+  const { siteProfile } = useCms();
 
   return (
     <footer className="border-t border-gold-sovereign/30 bg-navy-deep text-cream">
@@ -18,21 +20,23 @@ export function SiteFooter() {
             <div className="flex items-center gap-3.5">
               <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-sm border border-gold-bright/70 bg-navy-royal shadow-md ring-1 ring-gold-bright/25">
                 <Image
-                  src="/images/russell/logo-portrait.jpg"
-                  alt="Dr. Engineer Advocate Mohammad Mostafa Kamal Russell"
+                  src={siteProfile.logoImage}
+                  alt={siteProfile.brandShortEn}
                   width={48}
                   height={48}
+                  unoptimized={
+                    siteProfile.logoImage.startsWith("data:") ||
+                    siteProfile.logoImage.startsWith("http")
+                  }
                   className="h-full w-full object-cover object-top"
                 />
               </div>
               <div>
                 <p className="font-editorial-display text-2xl font-semibold tracking-tight text-cream">
-                  Dr. Engineer Advocate Mohammad Mostafa Kamal Russell
+                  {siteProfile.fullNamePrefixEn} {siteProfile.fullNameMainEn}
                 </p>
                 <p className="mt-0.5 text-[11px] uppercase tracking-[0.2em] text-gold-bright/90">
-                  {lang === "bn"
-                    ? "জ্বালানি বিজ্ঞানী · আন্তর্জাতিক জ্বালানি আইন বিশেষজ্ঞ · নীতিনির্ধারক · লেখক"
-                    : "Energy Scientist · International Energy Lawyer · Policymaker · Author"}
+                  {lang === "bn" ? siteProfile.credentialBn : siteProfile.credentialEn}
                 </p>
               </div>
             </div>
@@ -42,9 +46,7 @@ export function SiteFooter() {
                 lang === "bn" ? "font-editorial-bn" : "font-editorial-body text-base"
               }`}
             >
-              {lang === "bn"
-                ? "জীবাশ্ম জ্বালানি-পরবর্তী মানবসভ্যতা, জিরো-কার্বন অবকাঠামো, আন্তর্জাতিক জ্বালানি আইন এবং জ্ঞান ও যুক্তির সমন্বয়ে একটি বিজ্ঞাপনমুক্ত ও স্বাধীন বুদ্ধিবৃত্তিক প্ল্যাটফর্ম।"
-                : "An independent, ad-free intellectual sanctuary dedicated to post-fossil-fuel human civilization, zero-carbon infrastructure, international energy jurisprudence, and timeless literary inquiry."}
+              {lang === "bn" ? siteProfile.footerBioBn : siteProfile.footerBioEn}
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-3 text-xs text-cream/65">
@@ -156,9 +158,7 @@ export function SiteFooter() {
 
         {/* Bottom Colophon */}
         <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-cream/15 pt-7 text-xs text-cream/55 sm:flex-row sm:items-center">
-          <p>
-            © 2026 Dr. Engineer Advocate Mohammad Mostafa Kamal Russell. All intellectual rights reserved.
-          </p>
+          <p>{siteProfile.copyrightText}</p>
           <p className="font-editorial-body italic text-cream/65">
             Set in Cormorant Garamond, Newsreader &amp; Noto Serif Bengali — crafted for unhurried thought.
           </p>

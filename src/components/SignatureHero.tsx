@@ -16,6 +16,7 @@ import {
   Feather,
 } from "lucide-react";
 import { useSite } from "@/context/SiteContext";
+import { useCms } from "@/context/CmsContext";
 
 const POLYMATH_LENSES = [
   {
@@ -83,6 +84,7 @@ const PRESTIGE_STRIP = [
 
 export function SignatureHero() {
   const { lang } = useSite();
+  const { siteProfile } = useCms();
   const [activeLensIdx, setActiveLensIdx] = useState(0);
   const activeLens = POLYMATH_LENSES[activeLensIdx];
 
@@ -101,7 +103,7 @@ export function SignatureHero() {
               : "INDEPENDENT INTELLECTUAL & RESEARCH ARCHIVE · VOL. I (2026)"}
           </span>
           <span className="hidden text-navy-muted sm:inline">
-            BUET · PH.D. (ENERGY &amp; GEORESOURCES) · THE GLOBAL POLYMATH
+            {siteProfile.mastheadLocations}
           </span>
           <span className="text-gold-sovereign">
             {lang === "bn" ? "বিজ্ঞাপনমুক্ত · অ্যালগরিদমমুক্ত" : "AD-FREE · ALGORITHM-FREE"}
@@ -117,9 +119,7 @@ export function SignatureHero() {
             <div className="inline-flex flex-wrap items-center gap-2.5 rounded-sm border border-gold-sovereign/40 bg-ivory px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-navy-royal shadow-2xs">
               <Sparkles className="h-3.5 w-3.5 text-gold-sovereign" />
               <span className={lang === "bn" ? "font-editorial-bn tracking-normal text-xs" : ""}>
-                {lang === "bn"
-                  ? "জ্বালানি বিজ্ঞানী · আন্তর্জাতিক জ্বালানি আইন বিশেষজ্ঞ · নীতিনির্ধারক · লেখক"
-                  : "Energy Scientist · International Energy Lawyer · Policymaker · Author"}
+                {lang === "bn" ? siteProfile.credentialBn : siteProfile.credentialEn}
               </span>
             </div>
 
@@ -133,14 +133,14 @@ export function SignatureHero() {
             >
               {lang === "bn" ? (
                 <>
-                  ড. প্রকৌশলী অ্যাডভোকেট{" "}
-                  <span className="block text-navy-royal">মোহাম্মদ মোস্তফা কামাল রাসেল</span>
+                  {siteProfile.fullNamePrefixBn}{" "}
+                  <span className="block text-navy-royal">{siteProfile.fullNameMainBn}</span>
                 </>
               ) : (
                 <>
-                  Dr. Engineer Advocate{" "}
+                  {siteProfile.fullNamePrefixEn}{" "}
                   <span className="block bg-gradient-to-r from-navy-deep via-navy-royal to-gold-sovereign bg-clip-text text-transparent">
-                    Mohammad Mostafa Kamal Russell
+                    {siteProfile.fullNameMainEn}
                   </span>
                 </>
               )}
@@ -280,10 +280,14 @@ export function SignatureHero() {
 
                 <div className="relative aspect-[3/4] w-full overflow-hidden">
                   <Image
-                    src="/images/russell/hero-portrait.jpg"
-                    alt="Dr. Engineer Advocate Mohammad Mostafa Kamal Russell — Official Executive Portrait"
+                    src={siteProfile.heroPortraitImage}
+                    alt={`${siteProfile.fullNamePrefixEn} ${siteProfile.fullNameMainEn} — Official Executive Portrait`}
                     fill
                     priority
+                    unoptimized={
+                      siteProfile.heroPortraitImage.startsWith("data:") ||
+                      siteProfile.heroPortraitImage.startsWith("http")
+                    }
                     sizes="(max-width: 1024px) 100vw, 450px"
                     className="object-cover object-top transition-transform duration-1000 hover:scale-[1.03]"
                   />
@@ -342,7 +346,8 @@ export function SignatureHero() {
       {/* Bottom Institutional & Works Prestige Ribbon */}
       <div className="border-t border-border-hairline bg-navy-deep py-3.5 text-cream">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-6 gap-y-2 px-5 text-[10.5px] font-medium uppercase tracking-[0.16em] text-cream/85 sm:justify-between sm:px-8">
-          {PRESTIGE_STRIP.map((item, idx) => (
+          {(siteProfile.prestigeItems.length > 0 ? siteProfile.prestigeItems : PRESTIGE_STRIP).map(
+            (item, idx) => (
             <span key={item} className="inline-flex items-center gap-2.5">
               {idx > 0 && <span className="hidden h-1 w-1 rotate-45 bg-gold-bright sm:inline-block" />}
               <span className="transition-colors hover:text-gold-bright">{item}</span>

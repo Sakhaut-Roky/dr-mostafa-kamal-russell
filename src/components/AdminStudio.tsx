@@ -30,10 +30,19 @@ import {
   KeyRound,
   UserPlus,
   Server,
+  FlaskConical,
+  Globe2,
+  Bookmark,
+  LayoutDashboard,
 } from "lucide-react";
 import { useSite } from "@/context/SiteContext";
 import { useEssays, type ManagedEssay } from "@/context/EssaysContext";
 import { ESSAY_CATEGORIES, type EssayCategory, type EssaySection } from "@/data/essays";
+import { HeroProfileManager } from "@/components/admin/HeroProfileManager";
+import { ResearchCmsManager } from "@/components/admin/ResearchCmsManager";
+import { BooksCmsManager } from "@/components/admin/BooksCmsManager";
+import { EngagementCmsManager } from "@/components/admin/EngagementCmsManager";
+import { ReadingListCmsManager } from "@/components/admin/ReadingListCmsManager";
 import {
   HAS_PYTHON_BACKEND,
   API_BASE,
@@ -237,7 +246,18 @@ export function AdminStudio() {
   const [signingIn, setSigningIn] = useState(false);
 
   // Navigation & Filters
-  const [activeTab, setActiveTab] = useState<"posts" | "editor" | "media" | "subscribers" | "security">("posts");
+  const [activeTab, setActiveTab] = useState<
+    | "posts"
+    | "editor"
+    | "hero"
+    | "research"
+    | "books"
+    | "engagement"
+    | "reading"
+    | "media"
+    | "subscribers"
+    | "security"
+  >("posts");
   const [searchQuery, setSearchQuery] = useState("");
   const [categoryFilter, setCategoryFilter] = useState<"All" | EssayCategory>("All");
   const [statusFilter, setStatusFilter] = useState<"all" | "published" | "draft">("all");
@@ -890,7 +910,7 @@ export function AdminStudio() {
                   </span>
                 </div>
                 <h1 className="mt-1 font-editorial-display text-2xl font-semibold text-cream sm:text-3xl">
-                  Blog &amp; Essay Publishing Desk
+                  Full-Site CMS &amp; Editorial Publishing Desk
                 </h1>
                 {currentAdmin && (
                   <p className="mt-0.5 text-xs text-cream/70">
@@ -966,13 +986,18 @@ export function AdminStudio() {
           <div className="flex flex-wrap gap-2">
             {(
               [
-                { id: "posts", label: `All Essays (${allEssays.length})`, icon: FileText },
+                { id: "posts", label: `Essays (${allEssays.length})`, icon: FileText },
                 {
                   id: "editor",
-                  label: form.isEditingExisting ? "Edit Essay" : "Write New Essay",
+                  label: form.isEditingExisting ? "Edit Essay" : "Write Essay",
                   icon: Pencil,
                 },
-                { id: "media", label: `Media Library (${MEDIA_LIBRARY.length})`, icon: ImageIcon },
+                { id: "hero", label: "Hero & Identity", icon: LayoutDashboard },
+                { id: "research", label: "Research & H₂", icon: FlaskConical },
+                { id: "books", label: "3D Books", icon: BookOpen },
+                { id: "engagement", label: "Engagement", icon: Globe2 },
+                { id: "reading", label: "Reading List", icon: Bookmark },
+                { id: "media", label: "Media", icon: ImageIcon },
                 { id: "subscribers", label: `Subscribers (${subscribers.length})`, icon: Mail },
                 { id: "security", label: "Security & Admins", icon: ShieldCheck },
               ] as const
@@ -1804,6 +1829,13 @@ export function AdminStudio() {
             )}
           </div>
         )}
+
+        {/* ==================== FULL-SITE CMS MODULES ==================== */}
+        {activeTab === "hero" && <HeroProfileManager />}
+        {activeTab === "research" && <ResearchCmsManager />}
+        {activeTab === "books" && <BooksCmsManager />}
+        {activeTab === "engagement" && <EngagementCmsManager />}
+        {activeTab === "reading" && <ReadingListCmsManager />}
 
         {/* ==================== TAB 3: MEDIA LIBRARY ==================== */}
         {activeTab === "media" && (

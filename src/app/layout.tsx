@@ -7,6 +7,7 @@ import {
 } from "next/font/google";
 import "./globals.css";
 import { SiteProvider } from "@/context/SiteContext";
+import { CmsProvider } from "@/context/CmsContext";
 import { EssaysProvider } from "@/context/EssaysContext";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -62,13 +63,15 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col bg-cream text-navy-deep selection:bg-gold-sovereign/25">
         <SiteProvider>
-          <EssaysProvider>
-            <SiteHeader />
-            <SearchModal />
-            <main className="flex-1">{children}</main>
-            <SiteFooter />
-            <ScrollToTopButton />
-          </EssaysProvider>
+          <CmsProvider>
+            <EssaysProvider>
+              <SiteHeader />
+              <SearchModal />
+              <main className="flex-1">{children}</main>
+              <SiteFooter />
+              <ScrollToTopButton />
+            </EssaysProvider>
+          </CmsProvider>
         </SiteProvider>
       </body>
     </html>

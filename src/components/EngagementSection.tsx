@@ -15,7 +15,7 @@ import {
   ChevronUp,
 } from "lucide-react";
 import { useSite } from "@/context/SiteContext";
-import { keynoteEvents, advisoryProjects } from "@/data/engagement";
+import { useCms } from "@/context/CmsContext";
 import { EditorialReveal } from "@/components/EditorialReveal";
 
 const FORUM_PINS = [
@@ -27,9 +27,10 @@ const FORUM_PINS = [
 
 export function EngagementSection({ compact = false }: { compact?: boolean }) {
   const { lang } = useSite();
+  const { keynoteEvents, advisoryProjects } = useCms();
   const [activeTab, setActiveTab] = useState<"keynotes" | "advisory">("keynotes");
-  const [openSlidesId, setOpenSlidesId] = useState<string | null>(keynoteEvents[0].id);
-  const [highlightedEventId, setHighlightedEventId] = useState<string>(keynoteEvents[0].id);
+  const [openSlidesId, setOpenSlidesId] = useState<string | null>(keynoteEvents[0]?.id ?? null);
+  const [highlightedEventId, setHighlightedEventId] = useState<string>(keynoteEvents[0]?.id ?? "");
 
   const handlePinSelect = (eventId: string) => {
     setActiveTab("keynotes");

@@ -14,7 +14,8 @@ import {
   X,
 } from "lucide-react";
 import { useSite } from "@/context/SiteContext";
-import { publishedBooks, forthcomingWorks, type BookItem } from "@/data/books";
+import { useCms } from "@/context/CmsContext";
+import type { BookItem } from "@/data/books";
 import { EditorialReveal } from "@/components/EditorialReveal";
 
 function CoverEmblem({ type, color }: { type: BookItem["coverTheme"]["emblem"]; color: string }) {
@@ -162,7 +163,8 @@ function BookCover3D({
 
 export function BooksSection({ compact = false }: { compact?: boolean }) {
   const { lang, showToast } = useSite();
-  const [selectedBookId, setSelectedBookId] = useState<string>(publishedBooks[0].id);
+  const { publishedBooks, forthcomingWorks } = useCms();
+  const [selectedBookId, setSelectedBookId] = useState<string>(publishedBooks[0]?.id ?? "");
   const [notifiedIds, setNotifiedIds] = useState<string[]>([]);
   const [excerptModalOpen, setExcerptModalOpen] = useState(false);
 

@@ -5,7 +5,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { Bookmark, Quote, ArrowUpRight } from "lucide-react";
 import { useSite } from "@/context/SiteContext";
-import { curatedReadingList, type ReadingDiscipline } from "@/data/readingList";
+import { useCms } from "@/context/CmsContext";
+import type { ReadingDiscipline } from "@/data/readingList";
 
 const DISCIPLINES: ("All" | ReadingDiscipline)[] = [
   "All",
@@ -17,6 +18,7 @@ const DISCIPLINES: ("All" | ReadingDiscipline)[] = [
 
 export function ReadingListSection({ compact = false }: { compact?: boolean }) {
   const { lang } = useSite();
+  const { curatedReadingList } = useCms();
   const [discipline, setDiscipline] = useState<"All" | ReadingDiscipline>("All");
 
   const filtered = curatedReadingList.filter(

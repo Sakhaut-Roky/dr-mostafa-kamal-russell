@@ -6,10 +6,11 @@ import Image from "next/image";
 import { Search, ArrowUpRight, Hash } from "lucide-react";
 import { useSite } from "@/context/SiteContext";
 import { useEssays } from "@/context/EssaysContext";
+import { useCms } from "@/context/CmsContext";
 import type { Essay } from "@/data/essays";
-import { researchFrameworks, policyWhitepapers } from "@/data/research";
-import { publishedBooks } from "@/data/books";
-import { keynoteEvents } from "@/data/engagement";
+import type { ResearchFramework, PolicyWhitepaper } from "@/data/research";
+import type { BookItem } from "@/data/books";
+import type { KeynoteEvent } from "@/data/engagement";
 
 interface IndexItem {
   topic: string;
@@ -58,7 +59,13 @@ function getTopicThumbnail(topic: string): string {
   return "/images/russell/scholar-portrait.jpg";
 }
 
-function buildTopicIndex(liveEssays: Essay[]): IndexItem[] {
+function buildTopicIndex(
+  liveEssays: Essay[],
+  frameworks: ResearchFramework[],
+  whitepapers: PolicyWhitepaper[],
+  books: BookItem[],
+  keynotes: KeynoteEvent[]
+): IndexItem[] {
   const map = new Map<string, { title: string; kind: string; href: string }[]>();
 
   const add = (topic: string, entry: { title: string; kind: string; href: string }) => {
@@ -77,12 +84,12 @@ function buildTopicIndex(liveEssays: Essay[]): IndexItem[] {
     add(e.category, { title: e.title, kind: `Essay · ${e.readTimeLabel}`, href: `/essays/${e.slug}` });
   });
 
-  researchFrameworks.forEach((f) => {
+  frameworks.forEach((f) => {
     add(f.domain, { title: f.title, kind: "Research Framework", href: `/research#${f.id}` });
     add(f.title, { title: f.subtitle, kind: "Research Framework", href: `/research#${f.id}` });
   });
 
-  policyWhitepapers.forEach((w) => {
+  whitepapers.forEach((w) => {
     add(w.category, {
       title: `${w.refCode}: ${w.title}`,
       kind: "Policy Whitepaper PDF",
@@ -90,11 +97,11 @@ function buildTopicIndex(liveEssays: Essay[]): IndexItem[] {
     });
   });
 
-  publishedBooks.forEach((b) => {
+  books.forEach((b) => {
     add(b.category, { title: b.title, kind: `Monograph (${b.year})`, href: `/books#${b.id}` });
   });
 
-  keynoteEvents.forEach((k) => {
+  keynotes.forEach((k) => {
     add("International Conferences", {
       title: `${k.event} — ${k.title}`,
       kind: `Keynote (${k.location})`,
@@ -124,9 +131,20 @@ const QUICK_FILTERS = [
 export default function TopicIndexPage() {
   const { lang } = useSite();
   const { publishedEssays } = useEssays();
+  const { researchFrameworks, policyWhitepapers, publishedBooks, keynoteEvents } = useCms();
   const [filter, setFilter] = useState("");
 
-  const allTopics = useMemo(() => buildTopicIndex(publishedEssays), [publishedEssays]);
+  const allTopics = useMemo(
+    () =>
+      buildTopicIndex(
+        publishedEssays,
+        researchFrameworks,
+        policyWhitepapers,
+        publishedBooks,
+        keynoteEvents
+      ),
+    [publishedEssays, researchFrameworks, policyWhitepapers, publishedBooks, keynoteEvents]
+  );
 
   const filtered = useMemo(() => {
     const q = filter.trim().toLowerCase();

@@ -18,18 +18,15 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import { useSite } from "@/context/SiteContext";
-import {
-  hydrogenDivisions,
-  researchFrameworks,
-  policyWhitepapers,
-} from "@/data/research";
+import { useCms } from "@/context/CmsContext";
 import { triggerWhitepaperDownload } from "@/lib/pdfGenerator";
 import { EditorialReveal } from "@/components/EditorialReveal";
 
 export function ResearchSection({ compact = false }: { compact?: boolean }) {
   const { lang, showToast } = useSite();
-  const [selectedId, setSelectedId] = useState<string>(researchFrameworks[0].id);
-  const [expandedWp, setExpandedWp] = useState<string | null>(policyWhitepapers[0].id);
+  const { hydrogenDivisions, researchFrameworks, policyWhitepapers } = useCms();
+  const [selectedId, setSelectedId] = useState<string>(researchFrameworks[0]?.id ?? "");
+  const [expandedWp, setExpandedWp] = useState<string | null>(policyWhitepapers[0]?.id ?? null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
   const activeFramework =
