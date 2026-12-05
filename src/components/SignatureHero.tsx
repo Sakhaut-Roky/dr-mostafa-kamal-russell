@@ -284,6 +284,7 @@ export function SignatureHero() {
                     alt={`${siteProfile.fullNamePrefixEn} ${siteProfile.fullNameMainEn} — Official Executive Portrait`}
                     fill
                     priority
+                    fetchPriority="high"
                     unoptimized={
                       siteProfile.heroPortraitImage.startsWith("data:") ||
                       siteProfile.heroPortraitImage.startsWith("http")

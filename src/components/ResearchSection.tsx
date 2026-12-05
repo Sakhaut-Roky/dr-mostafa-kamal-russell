@@ -19,7 +19,6 @@ import {
 } from "lucide-react";
 import { useSite } from "@/context/SiteContext";
 import { useCms } from "@/context/CmsContext";
-import { triggerWhitepaperDownload } from "@/lib/pdfGenerator";
 import { EditorialReveal } from "@/components/EditorialReveal";
 
 export function ResearchSection({ compact = false }: { compact?: boolean }) {
@@ -581,7 +580,8 @@ export function ResearchSection({ compact = false }: { compact?: boolean }) {
                     <div className="flex flex-wrap items-center gap-2">
                       <button
                         type="button"
-                        onClick={() => {
+                        onClick={async () => {
+                          const { triggerWhitepaperDownload } = await import("@/lib/pdfGenerator");
                           triggerWhitepaperDownload(wp);
                           showToast(
                             lang === "bn"

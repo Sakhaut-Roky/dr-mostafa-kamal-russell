@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useMemo, useRef, useCallback } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import dynamic from "next/dynamic";
 import {
   Lock,
   LogOut,
@@ -38,11 +39,32 @@ import {
 import { useSite } from "@/context/SiteContext";
 import { useEssays, type ManagedEssay } from "@/context/EssaysContext";
 import { ESSAY_CATEGORIES, type EssayCategory, type EssaySection } from "@/data/essays";
-import { HeroProfileManager } from "@/components/admin/HeroProfileManager";
-import { ResearchCmsManager } from "@/components/admin/ResearchCmsManager";
-import { BooksCmsManager } from "@/components/admin/BooksCmsManager";
-import { EngagementCmsManager } from "@/components/admin/EngagementCmsManager";
-import { ReadingListCmsManager } from "@/components/admin/ReadingListCmsManager";
+const CmsTabLoader = () => (
+  <div className="mt-7 rounded-sm border border-border-hairline bg-ivory p-8 text-center text-xs uppercase tracking-[0.2em] text-navy-muted">
+    Loading CMS Module...
+  </div>
+);
+
+const HeroProfileManager = dynamic(
+  () => import("@/components/admin/HeroProfileManager").then((m) => m.HeroProfileManager),
+  { ssr: false, loading: CmsTabLoader }
+);
+const ResearchCmsManager = dynamic(
+  () => import("@/components/admin/ResearchCmsManager").then((m) => m.ResearchCmsManager),
+  { ssr: false, loading: CmsTabLoader }
+);
+const BooksCmsManager = dynamic(
+  () => import("@/components/admin/BooksCmsManager").then((m) => m.BooksCmsManager),
+  { ssr: false, loading: CmsTabLoader }
+);
+const EngagementCmsManager = dynamic(
+  () => import("@/components/admin/EngagementCmsManager").then((m) => m.EngagementCmsManager),
+  { ssr: false, loading: CmsTabLoader }
+);
+const ReadingListCmsManager = dynamic(
+  () => import("@/components/admin/ReadingListCmsManager").then((m) => m.ReadingListCmsManager),
+  { ssr: false, loading: CmsTabLoader }
+);
 import {
   HAS_PYTHON_BACKEND,
   API_BASE,

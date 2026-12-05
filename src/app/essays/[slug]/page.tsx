@@ -22,8 +22,29 @@ export async function generateMetadata({
     };
   }
   return {
-    title: `${essay.title} — Dr. Mohammad Mostafa Kamal Russell`,
+    title: essay.title,
     description: essay.excerpt,
+    alternates: {
+      canonical: `/essays/${essay.slug}`,
+    },
+    openGraph: {
+      type: "article",
+      title: essay.title,
+      description: essay.excerpt,
+      url: `/essays/${essay.slug}`,
+      images: [
+        {
+          url: essay.coverImage,
+          alt: essay.title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: essay.title,
+      description: essay.excerpt,
+      images: [essay.coverImage],
+    },
   };
 }
 

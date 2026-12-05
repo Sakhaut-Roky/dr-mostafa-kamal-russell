@@ -51,6 +51,12 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Below-the-fold paint virtualization for faster First Paint & TTI */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 760px;
+}
+
 ::selection {
   background-color: rgba(182, 141, 62, 0.25);
   color: var(--navy-deep);

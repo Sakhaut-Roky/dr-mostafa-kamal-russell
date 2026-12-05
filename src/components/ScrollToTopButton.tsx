@@ -10,7 +10,9 @@ export function ScrollToTopButton() {
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    const onScroll = () => {
+    let rafId: number | null = null;
+    const update = () => {
+      rafId = null;
       const scrollTop = window.scrollY || document.documentElement.scrollTop;
       const docHeight =
         document.documentElement.scrollHeight - document.documentElement.clientHeight;
@@ -19,9 +21,17 @@ export function ScrollToTopButton() {
       setVisible(scrollTop > 360);
       setProgress(pct);
     };
+    const onScroll = () => {
+      if (rafId === null) {
+        rafId = window.requestAnimationFrame(update);
+      }
+    };
 
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+    };
   }, []);
 
   const handleScrollTop = () => {

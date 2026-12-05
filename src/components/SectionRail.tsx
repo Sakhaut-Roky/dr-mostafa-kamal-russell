@@ -18,7 +18,9 @@ export function SectionRail() {
   const [activeId, setActiveId] = useState<string>("hero");
 
   useEffect(() => {
-    const handleScroll = () => {
+    let rafId: number | null = null;
+    const update = () => {
+      rafId = null;
       const scrollY = window.scrollY + 260;
       let current = "hero";
       for (const ch of CHAPTERS) {
@@ -27,12 +29,20 @@ export function SectionRail() {
           current = ch.id;
         }
       }
-      setActiveId(current);
+      setActiveId((prev) => (prev === current ? prev : current));
+    };
+    const handleScroll = () => {
+      if (rafId === null) {
+        rafId = window.requestAnimationFrame(update);
+      }
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
+    update();
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+    };
   }, []);
 
   return (
