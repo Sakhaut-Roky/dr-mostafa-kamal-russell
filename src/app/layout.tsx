@@ -13,6 +13,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SearchModal } from "@/components/SearchModal";
 import { ScrollToTopButton } from "@/components/ScrollToTopButton";
+import { KeynoteAnnouncementPopup } from "@/components/KeynoteAnnouncementPopup";
 
 const SITE_URL = "https://www.mostafakamalrussell.com";
 
@@ -178,6 +179,7 @@ export default function RootLayout({
               <main className="flex-1">{children}</main>
               <SiteFooter />
               <ScrollToTopButton />
+              <KeynoteAnnouncementPopup />
             </EssaysProvider>
           </CmsProvider>
         </SiteProvider>
