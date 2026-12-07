@@ -184,13 +184,13 @@ export function ResearchSection({ compact = false }: { compact?: boolean }) {
 
                     {/* Division Body */}
                     <div className="p-6 sm:p-7">
-                      <h4
+                      <h3
                         className={`text-2xl font-semibold sm:text-3xl ${
                           isGreen ? "text-emerald-300" : "text-pink-300"
                         } ${lang === "bn" ? "font-editorial-bn text-xl sm:text-2xl" : "font-editorial-display"}`}
                       >
                         {lang === "bn" ? div.titleBn : div.title}
-                      </h4>
+                      </h3>
                       <p
                         className={`mt-1.5 text-xs text-gold-bright/90 ${
                           lang === "bn" ? "font-editorial-bn text-sm" : "italic"
@@ -528,13 +528,13 @@ export function ResearchSection({ compact = false }: { compact?: boolean }) {
                       </div>
                     </div>
 
-                    <h4
+                    <h3
                       className={`mt-3 text-xl font-semibold leading-snug text-navy-deep ${
                         lang === "bn" ? "font-editorial-bn text-lg" : "font-editorial-display text-2xl"
                       }`}
                     >
                       {lang === "bn" ? wp.titleBn : wp.title}
-                    </h4>
+                    </h3>
 
                     <p
                       className={`mt-3 text-sm leading-relaxed text-navy-slate ${

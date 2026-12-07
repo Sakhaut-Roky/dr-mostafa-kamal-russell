@@ -123,12 +123,12 @@ function BookCover3D({
               >
                 {book.year} · MONOGRAPH
               </p>
-              <h4
+              <p
                 className="mt-2 font-editorial-display text-[17.5px] font-semibold leading-tight"
                 style={{ color: book.coverTheme.text }}
               >
                 {book.title}
-              </h4>
+              </p>
             </div>
 
             <div className="relative z-10 flex items-center justify-center py-1">

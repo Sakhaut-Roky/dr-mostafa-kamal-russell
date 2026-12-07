@@ -147,6 +147,21 @@ export function SiteFooter() {
                   </button>
                 </li>
                 <li>
+                  <Link href="/about" className="transition hover:text-gold-bright">
+                    {lang === "bn" ? "অফিশিয়াল জীবনী" : "About & Biography"}
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/contact" className="transition hover:text-gold-bright">
+                    {lang === "bn" ? "যোগাযোগ ও আমন্ত্রণ" : "Contact & Inquiries"}
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/privacy" className="transition hover:text-gold-bright">
+                    {lang === "bn" ? "প্রাইভেসি পলিসি" : "Privacy Policy"}
+                  </Link>
+                </li>
+                <li>
                   <Link href="/admin" className="text-gold-bright/90 transition hover:text-cream">
                     {lang === "bn" ? "অ্যাডমিন স্টুডিও (পোস্ট লিখুন)" : "Editorial Admin Studio →"}
                   </Link>

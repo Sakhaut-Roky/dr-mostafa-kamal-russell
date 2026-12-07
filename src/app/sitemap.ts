@@ -61,6 +61,25 @@ export default function sitemap(): MetadataRoute.Sitemap {
       images: [`${SITE_URL}/images/russell/banner-identity.jpg`],
     },
     {
+      url: `${SITE_URL}/about`,
+      lastModified: lastMod,
+      changeFrequency: "monthly",
+      priority: 0.9,
+      images: [`${SITE_URL}/images/russell/hero-portrait.jpg`],
+    },
+    {
+      url: `${SITE_URL}/contact`,
+      lastModified: lastMod,
+      changeFrequency: "monthly",
+      priority: 0.75,
+    },
+    {
+      url: `${SITE_URL}/privacy`,
+      lastModified: lastMod,
+      changeFrequency: "yearly",
+      priority: 0.5,
+    },
+    {
       url: `${SITE_URL}/llms.txt`,
       lastModified: lastMod,
       changeFrequency: "weekly",

@@ -181,7 +181,23 @@ export function buildGlobalGraphSchema() {
         "@id": ORG_ID,
         name: "Power–Energy International Research Centre",
         alternateName: "Power Energy International Center",
+        url: SITE_URL,
         founder: { "@id": PERSON_ID },
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "Dhaka",
+          addressRegion: "Dhaka Division",
+          addressCountry: "BD",
+        },
+        contactPoint: [
+          {
+            "@type": "ContactPoint",
+            contactType: "research, keynote and advisory inquiries",
+            email: "office@mostafakamalrussell.com",
+            url: `${SITE_URL}/contact`,
+            availableLanguage: ["English", "Bengali"],
+          },
+        ],
         areaServed: ["Bangladesh", "Singapore", "United Arab Emirates", "Global"],
         knowsAbout: [
           "Green Hydrogen",
