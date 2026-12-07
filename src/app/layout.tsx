@@ -14,8 +14,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SearchModal } from "@/components/SearchModal";
 import { ScrollToTopButton } from "@/components/ScrollToTopButton";
 import { KeynoteAnnouncementPopup } from "@/components/KeynoteAnnouncementPopup";
-
-const SITE_URL = "https://www.mostafakamalrussell.com";
+import { SITE_URL, buildGlobalGraphSchema } from "@/lib/seoSchema";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -62,35 +61,57 @@ export const metadata: Metadata = {
     template: "%s | Dr. Mohammad Mostafa Kamal Russell",
   },
   description:
-    "The official intellectual platform, Green & Pink Hydrogen research archive, international energy law whitepapers, bilingual evergreen essays, published books, and global engagements of Dr. Engineer Advocate Mohammad Mostafa Kamal Russell.",
+    "Official website of Dr. Engineer Advocate Mohammad Mostafa Kamal Russell (Mostafa Kamal Russell) — Energy Scientist (BUET, NUS, Stanford), International Energy Law Specialist (UCL), Founder of Power–Energy International Research Centre, Green & Pink Hydrogen Pioneer, Keynote Speaker at GFCLIMATE2027 Zurich, and Author.",
   keywords: [
     "Dr. Mohammad Mostafa Kamal Russell",
+    "Dr. Engineer Advocate Mohammad Mostafa Kamal Russell",
     "Mostafa Kamal Russell",
+    "Mohammad Mostafa Kamal Russell",
+    "Dr. M. K. Russell",
+    "ড. প্রকৌশলী অ্যাডভোকেট মোহাম্মদ মোস্তফা কামাল রাসেল",
+    "ড. মোহাম্মদ মোস্তফা কামাল রাসেল",
+    "মোস্তফা কামাল রাসেল",
+    "Power Energy International Research Centre",
     "Green Hydrogen",
     "Pink Hydrogen",
+    "Hydrogen Plasma Cell",
+    "REMN H2EM",
+    "Sovereign Ammonia",
     "International Energy Law",
     "Principia Energetica",
-    "Energy Scientist Bangladesh",
-    "Post-Fossil Civilization",
-    "Carbon Economy",
-    "Sufism and Philosophy",
+    "GFCLIMATE2027 Keynote Speaker",
+    "Carbon Economy of Bangladesh",
+    "The Global Polymath",
+    "The Russell Civilizations Review",
   ],
-  authors: [{ name: "Dr. Engineer Advocate Mohammad Mostafa Kamal Russell", url: SITE_URL }],
+  authors: [
+    {
+      name: "Dr. Engineer Advocate Mohammad Mostafa Kamal Russell",
+      url: SITE_URL,
+    },
+  ],
   creator: "Dr. Engineer Advocate Mohammad Mostafa Kamal Russell",
-  publisher: "DEV SOLUTIONS BD",
+  publisher: "Dr. Engineer Advocate Mohammad Mostafa Kamal Russell",
+  category: "Energy Science, International Energy Law, Policy & Literature",
   alternates: {
     canonical: "/",
+    types: {
+      "application/rss+xml": `${SITE_URL}/feed.xml`,
+    },
   },
   openGraph: {
-    type: "website",
+    type: "profile",
     locale: "en_US",
     alternateLocale: ["bn_BD"],
     url: SITE_URL,
-    siteName: "Dr. Engineer Advocate Mohammad Mostafa Kamal Russell",
+    siteName: "Dr. Mohammad Mostafa Kamal Russell",
+    firstName: "Mohammad Mostafa Kamal",
+    lastName: "Russell",
+    username: "mostafakamalrussell",
     title:
-      "Dr. Engineer Advocate Mohammad Mostafa Kamal Russell — Energy Scientist, International Energy Law Specialist & Author",
+      "Dr. Engineer Advocate Mohammad Mostafa Kamal Russell — Official Platform, Research & Publications",
     description:
-      "Official intellectual platform, Green & Pink Hydrogen research frameworks, downloadable policy whitepapers, bilingual essays, and published books.",
+      "Official intellectual platform, Green & Pink Hydrogen research archive, international energy law policy whitepapers, bilingual essays, published monographs, and GFCLIMATE2027 Zurich Keynote profile.",
     images: [
       {
         url: "/images/russell/hero-portrait.jpg",
@@ -104,7 +125,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Dr. Engineer Advocate Mohammad Mostafa Kamal Russell",
     description:
-      "Energy Scientist, International Energy Law Specialist, Policymaker & Author — Green & Pink Hydrogen, Law, Philosophy & Literature.",
+      "Energy Scientist (BUET, NUS, Stanford), International Energy Law Specialist (UCL), Green & Pink Hydrogen Pioneer, Keynote Speaker (GFCLIMATE2027 Zurich) & Author.",
     images: ["/images/russell/hero-portrait.jpg"],
   },
   robots: {
@@ -120,41 +141,7 @@ export const metadata: Metadata = {
   },
 };
 
-const STRUCTURED_DATA = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Person",
-      "@id": `${SITE_URL}/#person`,
-      name: "Dr. Engineer Advocate Mohammad Mostafa Kamal Russell",
-      alternateName: [
-        "Mostafa Kamal Russell",
-        "ড. প্রকৌশলী অ্যাডভোকেট মোহাম্মদ মোস্তফা কামাল রাসেল",
-      ],
-      url: SITE_URL,
-      image: `${SITE_URL}/images/russell/hero-portrait.jpg`,
-      jobTitle:
-        "Energy Scientist, International Energy Law Specialist, Policymaker & Author",
-      knowsAbout: [
-        "Green Hydrogen",
-        "Pink Hydrogen",
-        "International Energy Law",
-        "Carbon Economy",
-        "Nanomaterials & Metallurgy",
-        "Philosophy & Sufism",
-        "Bengali Literature",
-      ],
-    },
-    {
-      "@type": "WebSite",
-      "@id": `${SITE_URL}/#website`,
-      url: SITE_URL,
-      name: "Dr. Engineer Advocate Mohammad Mostafa Kamal Russell",
-      inLanguage: ["en", "bn"],
-      publisher: { "@id": `${SITE_URL}/#person` },
-    },
-  ],
-};
+const STRUCTURED_DATA = buildGlobalGraphSchema();
 
 export default function RootLayout({
   children,
@@ -166,6 +153,14 @@ export default function RootLayout({
       lang="en"
       className={`${cormorant.variable} ${newsreader.variable} ${jakarta.variable} ${notoBengali.variable} h-full antialiased`}
     >
+      <head>
+        <link
+          rel="alternate"
+          type="text/markdown"
+          href={`${SITE_URL}/llms.txt`}
+          title="Dr. Mohammad Mostafa Kamal Russell — AI & Citation Profile (llms.txt)"
+        />
+      </head>
       <body className="min-h-full flex flex-col bg-cream text-navy-deep selection:bg-gold-sovereign/25">
         <script
           type="application/ld+json"

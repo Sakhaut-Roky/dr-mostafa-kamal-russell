@@ -1,29 +1,83 @@
 import type { MetadataRoute } from "next";
 import { essays } from "@/data/essays";
-
-const SITE_URL = "https://www.mostafakamalrussell.com";
+import { SITE_URL } from "@/lib/seoSchema";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticRoutes = [
-    { path: "", priority: 1.0, changeFrequency: "weekly" as const },
-    { path: "/research", priority: 0.9, changeFrequency: "weekly" as const },
-    { path: "/essays", priority: 0.9, changeFrequency: "weekly" as const },
-    { path: "/books", priority: 0.85, changeFrequency: "monthly" as const },
-    { path: "/engagement", priority: 0.85, changeFrequency: "monthly" as const },
-    { path: "/reading-list", priority: 0.8, changeFrequency: "monthly" as const },
-    { path: "/topics", priority: 0.75, changeFrequency: "monthly" as const },
-  ].map((r) => ({
-    url: `${SITE_URL}${r.path}`,
-    lastModified: new Date("2026-12-06"),
-    changeFrequency: r.changeFrequency,
-    priority: r.priority,
-  }));
+  const lastMod = new Date("2026-12-07");
 
-  const essayRoutes = essays.map((essay) => ({
+  const staticRoutes: MetadataRoute.Sitemap = [
+    {
+      url: SITE_URL,
+      lastModified: lastMod,
+      changeFrequency: "weekly",
+      priority: 1.0,
+      images: [
+        `${SITE_URL}/images/russell/hero-portrait.jpg`,
+        `${SITE_URL}/images/russell/gfclimate-keynote-speaker.jpg`,
+      ],
+    },
+    {
+      url: `${SITE_URL}/research`,
+      lastModified: lastMod,
+      changeFrequency: "weekly",
+      priority: 0.95,
+      images: [
+        `${SITE_URL}/images/russell/green-hydrogen.jpg`,
+        `${SITE_URL}/images/russell/pink-hydrogen.jpg`,
+        `${SITE_URL}/images/russell/green-hydrogen-plant-200mw.jpg`,
+      ],
+    },
+    {
+      url: `${SITE_URL}/essays`,
+      lastModified: lastMod,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: `${SITE_URL}/books`,
+      lastModified: lastMod,
+      changeFrequency: "monthly",
+      priority: 0.9,
+      images: [`${SITE_URL}/images/monograph-study.jpg`],
+    },
+    {
+      url: `${SITE_URL}/engagement`,
+      lastModified: lastMod,
+      changeFrequency: "monthly",
+      priority: 0.85,
+      images: [`${SITE_URL}/images/russell/global-hydrogen-summit.jpg`],
+    },
+    {
+      url: `${SITE_URL}/reading-list`,
+      lastModified: lastMod,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: `${SITE_URL}/topics`,
+      lastModified: lastMod,
+      changeFrequency: "weekly",
+      priority: 0.8,
+      images: [`${SITE_URL}/images/russell/banner-identity.jpg`],
+    },
+    {
+      url: `${SITE_URL}/llms.txt`,
+      lastModified: lastMod,
+      changeFrequency: "weekly",
+      priority: 0.7,
+    },
+  ];
+
+  const essayRoutes: MetadataRoute.Sitemap = essays.map((essay) => ({
     url: `${SITE_URL}/essays/${essay.slug}`,
-    lastModified: new Date("2026-12-06"),
-    changeFrequency: "monthly" as const,
-    priority: essay.featured ? 0.85 : 0.75,
+    lastModified: lastMod,
+    changeFrequency: "monthly",
+    priority: essay.featured ? 0.9 : 0.8,
+    images: [
+      essay.coverImage.startsWith("http")
+        ? essay.coverImage
+        : `${SITE_URL}${essay.coverImage}`,
+    ],
   }));
 
   return [...staticRoutes, ...essayRoutes];

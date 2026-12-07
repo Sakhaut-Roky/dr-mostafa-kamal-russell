@@ -2,6 +2,7 @@ import React, { Suspense } from "react";
 import type { Metadata } from "next";
 import { essays, getEssayBySlug } from "@/data/essays";
 import { DynamicEssayLoader } from "@/components/DynamicEssayLoader";
+import { buildEssaySchema } from "@/lib/seoSchema";
 
 export function generateStaticParams() {
   return essays.map((e) => ({ slug: e.slug }));
@@ -16,7 +17,7 @@ export async function generateMetadata({
   const essay = getEssayBySlug(slug);
   if (!essay) {
     return {
-      title: "Essay — Dr. Mohammad Mostafa Kamal Russell",
+      title: "Essay",
       description:
         "Long-form bilingual essay from the intellectual archive of Dr. Engineer Advocate Mohammad Mostafa Kamal Russell.",
     };
@@ -24,6 +25,12 @@ export async function generateMetadata({
   return {
     title: essay.title,
     description: essay.excerpt,
+    keywords: [
+      ...essay.tags,
+      essay.category,
+      "Dr. Mohammad Mostafa Kamal Russell",
+      "Mostafa Kamal Russell",
+    ],
     alternates: {
       canonical: `/essays/${essay.slug}`,
     },
@@ -32,6 +39,10 @@ export async function generateMetadata({
       title: essay.title,
       description: essay.excerpt,
       url: `/essays/${essay.slug}`,
+      publishedTime: essay.publishedDate,
+      authors: ["Dr. Engineer Advocate Mohammad Mostafa Kamal Russell"],
+      section: essay.category,
+      tags: essay.tags,
       images: [
         {
           url: essay.coverImage,
@@ -51,7 +62,19 @@ export async function generateMetadata({
 async function EssayContent({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const staticEssay = getEssayBySlug(slug);
-  return <DynamicEssayLoader slug={slug} initialEssay={staticEssay} />;
+  return (
+    <>
+      {staticEssay && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(buildEssaySchema(staticEssay)),
+          }}
+        />
+      )}
+      <DynamicEssayLoader slug={slug} initialEssay={staticEssay} />
+    </>
+  );
 }
 
 export default function EssayDetailPage({
