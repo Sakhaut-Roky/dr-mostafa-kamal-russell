@@ -118,28 +118,118 @@ export function KeynoteAnnouncementPopup() {
 
   return (
     <>
-      {/* Subtle Re-Open Pill (Bottom-Left) after user closes modal */}
+      {/* Prestige Floating Keynote Spotlight Mini-Card (Bottom-Left) after closing main modal */}
       {!open && pillVisible && (
-        <div className="fixed bottom-6 left-4 z-40 flex items-center gap-1 rounded-full border border-gold-bright/50 bg-navy-deep/95 py-1.5 pl-3.5 pr-2 text-cream shadow-xl shadow-navy-deep/35 backdrop-blur-md transition hover:border-gold-bright sm:bottom-8 sm:left-6">
-          <button
-            type="button"
-            onClick={() => setOpen(true)}
-            className="inline-flex cursor-pointer items-center gap-2 text-left"
-          >
-            <span className="h-2 w-2 rounded-full bg-amber-400 animate-pulse" />
-            <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-gold-bright">
-              {lang === "bn" ? "জুরিখ ২০২৭ কিনোট স্পিকার" : "Zurich 2027 · Keynote"}
-            </span>
-          </button>
-          <button
-            type="button"
-            onClick={handleHidePill}
-            aria-label="Hide keynote badge"
-            className="ml-1 cursor-pointer rounded-full p-1 text-cream/60 transition hover:bg-white/10 hover:text-cream"
-          >
-            <X className="h-3 w-3" />
-          </button>
-        </div>
+        <aside
+          aria-label="GFCLIMATE2027 Keynote Speaker Spotlight"
+          className="fixed bottom-4 left-3 right-3 z-40 max-w-[395px] overflow-hidden rounded-sm border border-gold-bright/65 bg-navy-deep text-cream shadow-2xl shadow-navy-deep/55 ring-1 ring-gold-bright/20 transition-all duration-300 hover:border-gold-bright hover:shadow-gold-sovereign/20 sm:bottom-6 sm:left-6 sm:right-auto sm:w-[390px]"
+        >
+          {/* Top Sovereign Gold Accent Bar */}
+          <div className="h-[3px] w-full bg-gradient-to-r from-gold-sovereign via-gold-bright to-gold-sovereign" />
+
+          {/* Card Header Ribbon */}
+          <div className="flex items-center justify-between gap-2 border-b border-gold-bright/20 bg-navy-royal/85 px-3.5 py-2">
+            <div className="flex items-center gap-2 min-w-0">
+              <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-400 animate-pulse" />
+              <span className="truncate font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-gold-bright">
+                {lang === "bn"
+                  ? "কিনোট স্পিকার · GFCLIMATE2027"
+                  : "KEYNOTE SPEAKER · GFCLIMATE2027"}
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={handleHidePill}
+              aria-label={lang === "bn" ? "কার্ড বন্ধ করুন" : "Close keynote card"}
+              className="flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-full border border-gold-bright/25 bg-navy-deep/80 text-cream/75 transition hover:border-gold-bright hover:text-gold-bright"
+            >
+              <X className="h-3.5 w-3.5" />
+            </button>
+          </div>
+
+          {/* Card Body: Portrait + Conference Details */}
+          <div className="navy-blueprint flex items-stretch gap-3.5 p-3.5">
+            {/* Official Speaker Portrait */}
+            <button
+              type="button"
+              onClick={() => setOpen(true)}
+              aria-label="Open full Keynote announcement"
+              className="group relative w-[86px] shrink-0 cursor-pointer overflow-hidden rounded-sm border border-gold-bright/55 bg-cream shadow-md focus:outline-none"
+            >
+              <div className="relative h-[108px] w-full">
+                <Image
+                  src="/images/russell/gfclimate-keynote-speaker.jpg"
+                  alt="Dr. Mohammad Mostafa Kamal Russell — GFCLIMATE2027 Keynote Speaker"
+                  fill
+                  sizes="90px"
+                  className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                />
+              </div>
+              <div className="bg-amber-600/95 py-0.5 text-center font-mono text-[8.5px] font-bold uppercase tracking-[0.14em] text-white">
+                KEYNOTE
+              </div>
+            </button>
+
+            {/* Program & Event Highlights */}
+            <div className="flex min-w-0 flex-1 flex-col justify-between">
+              <div>
+                <p className="font-editorial-display text-[15px] font-semibold leading-snug text-gold-bright">
+                  Dr. Mohammad Mostafa Kamal Russell
+                </p>
+                <p
+                  className={`mt-1 line-clamp-2 text-[11.5px] font-medium leading-snug text-cream/95 ${
+                    lang === "bn" ? "font-editorial-bn" : ""
+                  }`}
+                >
+                  {lang === "bn"
+                    ? "২য় গ্লোবাল ফোরাম অন আর্থ সায়েন্স, ক্লাইমেট চেঞ্জ অ্যান্ড সাসটেইনেবিলিটি"
+                    : "2nd Global Forum on Earth Science, Climate Change & Sustainability"}
+                </p>
+
+                <div className="mt-2 space-y-1 text-[10.5px] text-cream/80">
+                  <div className="flex items-center gap-1.5">
+                    <Calendar className="h-3 w-3 shrink-0 text-gold-bright" />
+                    <span className="truncate font-medium">
+                      {lang === "bn" ? "২৪–২৫ জুন, ২০২৭ · VidKnox Group" : "June 24–25, 2027 · VidKnox Group"}
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    <MapPin className="h-3 w-3 shrink-0 text-gold-bright" />
+                    <span className="truncate">
+                      {lang === "bn" ? "জুরিখ, সুইজারল্যান্ড" : "Zurich, Switzerland"}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Compact Topic Strip */}
+              <p className="mt-2 truncate border-t border-gold-bright/15 pt-1.5 font-mono text-[9.5px] tracking-wide text-gold-pale/90">
+                Green H₂ · Plasma Cell · REMN–H₂EM · NH₃
+              </p>
+            </div>
+          </div>
+
+          {/* Card Footer Actions */}
+          <div className="flex items-center gap-2 border-t border-gold-bright/20 bg-navy-royal/95 px-3.5 py-2.5">
+            <button
+              type="button"
+              onClick={() => setOpen(true)}
+              className="inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-sm bg-gradient-to-r from-gold-sovereign to-gold-bright px-3 py-1.5 text-[10.5px] font-bold uppercase tracking-[0.12em] text-navy-deep shadow-sm transition hover:brightness-110"
+            >
+              <Sparkles className="h-3 w-3" />
+              <span>{lang === "bn" ? "বিস্তারিত দেখুন" : "View Full Details"}</span>
+            </button>
+            <a
+              href={OFFICIAL_SPEAKER_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-1 rounded-sm border border-gold-bright/45 bg-navy-deep px-3 py-1.5 text-[10.5px] font-semibold uppercase tracking-[0.1em] text-gold-bright transition hover:border-gold-bright hover:bg-navy-royal"
+            >
+              <span>{lang === "bn" ? "স্পিকার পেজ" : "Official Link"}</span>
+              <ExternalLink className="h-3 w-3" />
+            </a>
+          </div>
+        </aside>
       )}
 
       {/* Main Prestige Keynote Spotlight Modal */}
